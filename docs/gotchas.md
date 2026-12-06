@@ -109,6 +109,13 @@ and fallback paths such as `processMediaVideo()`.
 `level = L.silent` (logger system). Catch blocks that must leave a production
 trace need `logWarn`, not a debug-level log.
 
+Arguments are evaluated before the no-op call, so a hot debug message such as
+`logLog('PlaybackController', \`... ${formatTime(t)} ...\`)` still pays for the
+formatting every tick. Pass a thunk instead —
+`logLog('PlaybackController', () => \`... ${formatTime(t)} ...\`)` — because
+`resolveArgs()` invokes functions only when the level actually prints. Apply
+the same rule to telemetry payloads built inside `logInfo` calls.
+
 #### Unreadable records are quarantined, not fatal (v0.0.13)
 
 `Malformed IndexedDB value for key "<id>"` / `Malformed IndexedDB JSON for key "<id>"` means a row in `savedVideos` exists but its value cannot be read (not a string, not a serializable object, or not valid JSON). Before 0.0.13 that single row failed the whole `getAll()` transaction, so `keys()` returned `Cannot enumerate a complete video key set from durable storage` (saved-videos modal shows only the error state) and `getSyncData()` failed, killing every export and GitHub backup for the whole database.

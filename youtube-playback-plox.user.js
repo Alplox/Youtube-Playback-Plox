@@ -12239,7 +12239,8 @@ ytd-miniplayer-player-container:not(:has(.ytp-time-wrapper-delhi)) {
                 if (session && session.hasLoggedCompletion) {
                     logLog(logContext, `Replay detected for fixed time (${videoId}). Re-applying seek to ${sourceData.forceResumeTime}s`);
                     session.hasLoggedCompletion = false;
-                    PlaybackController.resume(player, videoId, videoEl, sourceData, session.type, session);
+                    void PlaybackController.resume(player, videoId, videoEl, sourceData, session.type, session)
+                        .catch(error => logWarn('PlaybackController', `Replay re-seek failed for ${videoId}`, error));
                     return { success: false, reason: 'replay_fixed_time_reapplied' };
                 }
             }
@@ -16639,10 +16640,9 @@ ytd-miniplayer-player-container:not(:has(.ytp-time-wrapper-delhi)) {
     const SessionTelemetry = (() => {
         let safeModeState = 'off';
         const emit = (event, payload = {}) => {
-            logInfo('sessionTelemetry', `[${event}]`, {
-                safeModeState,
-                ...payload
-            });
+            // resolveArgs() only evaluates thunks when logging is enabled;
+            // without this the merged payload is built and discarded every tick.
+            logInfo('sessionTelemetry', `[${event}]`, () => ({ safeModeState, ...payload }));
         };
         return {
             emit,
@@ -18755,7 +18755,8 @@ ytd-miniplayer-player-container:not(:has(.ytp-time-wrapper-delhi)) {
                         try {
                             VideoObserverManager.bootstrap(true);
                         } catch (_) {
-                            try { processMediaVideo(videoEl, 'preview'); } catch (_) { logWarn('SessionTick', 'Error in processMediaVideo fallback', _); }
+                            void processMediaVideo(videoEl, 'preview')
+                                .catch(error => logWarn('SessionTick', 'Error in processMediaVideo fallback', error));
                         }
                     }
                     return;
@@ -19590,7 +19591,7 @@ ytd-miniplayer-player-container:not(:has(.ytp-time-wrapper-delhi)) {
                         // began (paused before start, nothing loaded yet). Reporting it
                         // as a blocked save only produced a toast every N ticks.
                         if (isAwaitingFirstPlayback(videoEl, session)) {
-                            logInfo('saveStatus', `⏸️ ${videoId} is still at 0s awaiting first playback; keeping known progress ${formatTime(knownProgress)}`);
+                            logInfo('saveStatus', () => `⏸️ ${videoId} is still at 0s awaiting first playback; keeping known progress ${formatTime(knownProgress)}`);
                             return { success: false, reason: 'awaiting_first_playback' };
                         }
                         // Not a reset either: the video reached its end and YouTube
@@ -19617,7 +19618,7 @@ ytd-miniplayer-player-container:not(:has(.ytp-time-wrapper-delhi)) {
                         if (isCompletionReset) {
                             if (session && !session.completionResetLogged) {
                                 session.completionResetLogged = true;
-                                logInfo('saveStatus', `🔚 ${videoId} finished; keeping the known progress ${formatTime(knownProgress)} (no reset save)`);
+                                logInfo('saveStatus', () => `🔚 ${videoId} finished; keeping the known progress ${formatTime(knownProgress)} (no reset save)`);
                             }
                             return { success: false, reason: 'playback_completed_reset' };
                         }
@@ -19751,7 +19752,7 @@ ytd-miniplayer-player-container:not(:has(.ytp-time-wrapper-delhi)) {
                     return { success: false, reason: 'disabled_by_settings' };
                 }
 
-                logLog('PlaybackController', `Video info for ${videoId}: ${formatTime(currentTime)}/${formatTime(duration)} (${finalType}) ${options.isManual ? '[MANUAL]' : ''}`);
+                logLog('PlaybackController', () => `Video info for ${videoId}: ${formatTime(currentTime)}/${formatTime(duration)} (${finalType}) ${options.isManual ? '[MANUAL]' : ''}`);
                 SessionTelemetry.emit('saveDecision', {
                     sessionId: session?.sessionId,
                     context: finalType,
@@ -19903,10 +19904,16 @@ ytd-miniplayer-player-container:not(:has(.ytp-time-wrapper-delhi)) {
      */
     async function fetchInnerTubeJson(endpoint, payload, moduleName) {
         const config = getInnerTubeConfig();
-        if (!config) return null;
+        if (!config) {
+            logWarn('InnerTube', `${moduleName}: ytcfg is unavailable, skipping ${endpoint}`);
+            return null;
+        }
         const apiKey = config.get('INNERTUBE_API_KEY');
         const context = config.get('INNERTUBE_CONTEXT');
-        if (!apiKey || !context) return null;
+        if (!apiKey || !context) {
+            logWarn('InnerTube', `${moduleName}: INNERTUBE_API_KEY/INNERTUBE_CONTEXT is unavailable, skipping ${endpoint}`);
+            return null;
+        }
 
         const controller = new AbortController();
         const timeout = setTimeout(() => controller.abort(), 8000);
@@ -20373,6 +20380,11 @@ ytd-miniplayer-player-container:not(:has(.ytp-time-wrapper-delhi)) {
                 ? document.title.replace(/ - YouTube$/, '')
                 : ''
         );
+        if (!info.author) {
+            // finalizeInfo() validates author after this default is applied, so
+            // without an explicit warning a total waterfall failure looks healthy.
+            logWarn('getCascadedVideoInfo', `Author metadata missing for ${videoId}; using the fallback label`);
+        }
         info.author = info.author ?? t('unknown');
         info.authorId = info.authorId ?? '';
         info.published = info.published ?? 0;

@@ -5728,10 +5728,18 @@ ytd-miniplayer-player-container:not(:has(.ytp-time-wrapper-delhi)) {
     // ============================================================================================================
 
     /**
-     * Detects if YouTube is in dark mode
+     * Short-lived memo for isYouTubeDarkTheme(). getComputedStyle() forces a
+     * style resolution and callers run on every save tick; applyTheme() is the
+     * reaction to a real theme change and bypasses the cache.
+     */
+    let _themeDarkCache = { value: null, ts: 0 };
+    const THEME_CACHE_TTL_MS = 1000;
+
+    /**
+     * Uncached theme detection. Only applyTheme() should call this directly.
      * @returns {boolean} True if YouTube is in dark mode
      */
-    function isYouTubeDarkTheme() {
+    function computeYouTubeDarkTheme() {
         const htmlElement = document.documentElement;
         const computedStyle = getComputedStyle(htmlElement);
 
@@ -5746,12 +5754,29 @@ ytd-miniplayer-player-container:not(:has(.ytp-time-wrapper-delhi)) {
     }
 
     /**
+     * Detects if YouTube is in dark mode (memoized for THEME_CACHE_TTL_MS)
+     * @returns {boolean} True if YouTube is in dark mode
+     */
+    function isYouTubeDarkTheme() {
+        const now = Date.now();
+        if (_themeDarkCache.value !== null && (now - _themeDarkCache.ts) < THEME_CACHE_TTL_MS) {
+            return _themeDarkCache.value;
+        }
+        const isDark = computeYouTubeDarkTheme();
+        _themeDarkCache = { value: isDark, ts: now };
+        return isDark;
+    }
+
+    /**
      * Applies the data-theme attribute based on the YouTube theme.
      * This function must be called during initialization and when the theme changes.
      */
     function applyTheme() {
         const htmlElement = document.documentElement;
-        const isDark = isYouTubeDarkTheme();
+        const isDark = computeYouTubeDarkTheme();
+        // The observer just saw the real change: replace the memo instead of
+        // letting a value computed moments earlier re-apply the old theme.
+        _themeDarkCache = { value: isDark, ts: Date.now() };
 
         if (isDark) htmlElement.setAttribute('data-theme', 'dark');
         else htmlElement.removeAttribute('data-theme');
@@ -6194,9 +6219,11 @@ ytd-miniplayer-player-container:not(:has(.ytp-time-wrapper-delhi)) {
     function updateProgressBarGradient(currentTime, duration, type = 'watch', videoId = null, options = {}) {
         if (!cachedSettings.enableProgressBarGradient || type === 'live' || !duration || duration <= 0) return;
 
-        const { force = false, playerHint = null } = options;
+        const { force = false, playerHint = null, isLiveHint = null } = options;
 
-        if (isLivePlaybackForGradient(null, playerHint, videoId)) {
+        // Callers that already resolved liveness (saveStatus) pass it down so the
+        // DOM + player API probe is not repeated within the same save.
+        if (isLiveHint ?? isLivePlaybackForGradient(null, playerHint, videoId)) {
             resetProgressBarGradient('all');
             return;
         }
@@ -6279,7 +6306,8 @@ ytd-miniplayer-player-container:not(:has(.ytp-time-wrapper-delhi)) {
     function refreshProgressBarGradientForSession(videoEl, player, type, videoId, options = {}) {
         if (!videoEl || !cachedSettings.enableProgressBarGradient) return;
         const session = activeProcessingSessions.get(videoEl);
-        if (isLivePlaybackForGradient(videoEl, player, videoId, session)) {
+        const isLive = options.isLiveHint ?? isLivePlaybackForGradient(videoEl, player, videoId, session);
+        if (isLive) {
             resetProgressBarGradient('all');
             return;
         }
@@ -6291,7 +6319,8 @@ ytd-miniplayer-player-container:not(:has(.ytp-time-wrapper-delhi)) {
         if (!duration || duration <= 0 || !isFinite(currentTime) || currentTime < 0) return;
         updateProgressBarGradient(currentTime, duration, type, videoId, {
             force: options.force ?? true,
-            playerHint: player
+            playerHint: player,
+            isLiveHint: isLive
         });
     }
 
@@ -9524,6 +9553,8 @@ ytd-miniplayer-player-container:not(:has(.ytp-time-wrapper-delhi)) {
     let _lastAdRoot = null;
     let _lastAdResult = null;
     let _lastAdRootTime = 0;
+    /** Throttles the blocked-node warning: repeated checks during one ad would flood the console. */
+    let _lastBlockedWarnTs = 0;
 
     // Cheap pre-filter for findVisibleAdUi: same families as
     // ads.ui.activePlayer without the `:not(...)` qualifiers (plain
@@ -9609,7 +9640,11 @@ ytd-miniplayer-player-container:not(:has(.ytp-time-wrapper-delhi)) {
                 }
 
                 if (result) {
-                    logWarn('AdDetector', `🚫 Blocked node: detected in ad container.`);
+                    const warnNow = Date.now();
+                    if (warnNow - _lastBlockedWarnTs > 2000) {
+                        _lastBlockedWarnTs = warnNow;
+                        logWarn('AdDetector', `🚫 Blocked node: detected in ad container.`);
+                    }
                     return true;
                 }
 
@@ -13875,6 +13910,11 @@ ytd-miniplayer-player-container:not(:has(.ytp-time-wrapper-delhi)) {
                 if (resolvedPlayer) {
                     const playerContainer = resolvedPlayer;
                     destroy('miniplayer');
+                    // A hot-reloaded or duplicate instance may already own a display:
+                    // sandboxed userscript realms do not share window.__YPP__, so the
+                    // initialization guard cannot see each other. Adopt the existing
+                    // node by id instead of injecting a second history button.
+                    watchTimeDisplay ??= document.getElementById('ypp-time-display-indicator');
                     // Mobile web: a display created floating before YouTube built
                     // its time pill upgrades into the pill once it exists.
                     if (watchTimeDisplay?.classList.contains('ypp-floating') && watchTimeDisplay.isConnected && isMobileWatchDisplayFallback()) {
@@ -13992,6 +14032,8 @@ ytd-miniplayer-player-container:not(:has(.ytp-time-wrapper-delhi)) {
                 const resolvedPlayer = player || DOMHelpers.getMiniplayerElementActive() || DOMHelpers.getMiniplayerPlayer();
                 if (resolvedPlayer) {
                     const playerContainer = resolvedPlayer;
+                    // Same cross-instance adoption as the watch display.
+                    miniplayerTimeDisplay ??= document.getElementById('ypp-miniplayer-time-display');
                     if (hasTimeDisplayMessage(miniplayerTimeDisplay) && miniplayerTimeDisplay.isConnected) return getDisplay(context);
                     if (miniplayerTimeDisplay) { disposeDisplayNode(miniplayerTimeDisplay); miniplayerTimeDisplay = null; }
 
@@ -14011,6 +14053,8 @@ ytd-miniplayer-player-container:not(:has(.ytp-time-wrapper-delhi)) {
                 const resolvedPlayer = player || DOMHelpers.getInlinePreviewPlayer();
                 if (resolvedPlayer) {
                     const previewPlayerEl = resolvedPlayer;
+                    // Same cross-instance adoption as the watch display.
+                    inlinePreviewTimeDisplay ??= document.getElementById('ypp-inline-preview-time-display');
                     if (hasTimeDisplayMessage(inlinePreviewTimeDisplay) && inlinePreviewTimeDisplay.isConnected) return getDisplay(context);
                     if (inlinePreviewTimeDisplay) { disposeDisplayNode(inlinePreviewTimeDisplay); inlinePreviewTimeDisplay = null; }
 
@@ -16520,6 +16564,8 @@ ytd-miniplayer-player-container:not(:has(.ytp-time-wrapper-delhi)) {
         const SCORE_STICKINESS_MS = 220;
         const SCORE_DELTA_THRESHOLD = 2;
         let activeSelection = null;
+        /** Last lock-failure warning, throttled: logWarn ignores the global level and repeated reasons flood during ads. */
+        let lastLockWarn = { key: '', ts: 0 };
 
         /**
          * Finds the DOM root that owns a video element for a given context.
@@ -16625,7 +16671,12 @@ ytd-miniplayer-player-container:not(:has(.ytp-time-wrapper-delhi)) {
             const reason = !resolvedContext ? 'resolveReturnedNull'
                 : resolvedContext !== expectedContext ? `contextMismatch(resolved:${resolvedContext}≠expected:${expectedContext})`
                     : `canProcessFailed(${getIneligibilityReason(videoEl, expectedContext)})`;
-            logWarn('isContextLocked', `🔓 Not locked: ${reason} for [${expectedContext}]`);
+            const warnKey = `${expectedContext}|${reason}`;
+            const now = Date.now();
+            if (warnKey !== lastLockWarn.key || (now - lastLockWarn.ts) > 2000) {
+                lastLockWarn = { key: warnKey, ts: now };
+                logWarn('isContextLocked', `🔓 Not locked: ${reason} for [${expectedContext}]`);
+            }
             return false;
         };
 
@@ -16863,6 +16914,8 @@ ytd-miniplayer-player-container:not(:has(.ytp-time-wrapper-delhi)) {
                 if (m.type !== 'childList') continue;
                 for (const node of m.addedNodes) {
                     if (!(node instanceof Element)) continue;
+                    // A node with no element children cannot contain a <video>.
+                    if (node.tagName !== 'VIDEO' && !node.firstElementChild) continue;
                     const video = node.tagName === 'VIDEO' ? node : node.querySelector?.('video');
                     if (video && matchFn(video)) {
                         enqueueVideo(video, enqueueType);
@@ -17529,6 +17582,8 @@ ytd-miniplayer-player-container:not(:has(.ytp-time-wrapper-delhi)) {
 
                     Array.from(m.addedNodes).forEach(node => {
                         if (!(node instanceof Element)) return;
+                        // A node with no element children cannot contain a <video>.
+                        if (node.tagName !== 'VIDEO' && !node.firstElementChild) return;
 
                         const video =
                             node.tagName === 'VIDEO'
@@ -18546,6 +18601,11 @@ ytd-miniplayer-player-container:not(:has(.ytp-time-wrapper-delhi)) {
 
         const sessionTick = async () => {
             try {
+                // A tick must not duplicate the work of a save that is still in flight:
+                // saveStatus() already rejects concurrent saves, but the context/ad/player
+                // re-checks would still run for nothing. The age cap keeps a hung save
+                // from freezing the session forever.
+                if (sessionRef.isSaving && (Date.now() - (sessionRef.saveStartedAt || 0)) < 10000) return;
                 const currentSession = activeProcessingSessions.get(videoEl);
                 let isLocked = RouteContextResolver.isContextLocked(videoEl, type);
 
@@ -18761,6 +18821,17 @@ ytd-miniplayer-player-container:not(:has(.ytp-time-wrapper-delhi)) {
                     }
                     return;
                 }
+
+                // Nothing to persist while paused and the clock has not moved:
+                // saveStatus() would repeat the ad/context/player checks only to return
+                // paused_no_seek. The kill switch above already ran for this tick, and a
+                // seek made while paused changes the time, so it still reaches the save.
+                // Without a previous save, only a position past the start can be new data.
+                const hasLastSavedTime = videoEl.dataset.lastSavedTime !== undefined;
+                const timeSinceLastSave = hasLastSavedTime
+                    ? Math.abs(videoEl.currentTime - parseFloat(videoEl.dataset.lastSavedTime))
+                    : videoEl.currentTime;
+                if (videoEl.paused && !videoEl.seeking && timeSinceLastSave < (hasLastSavedTime ? 0.05 : 1)) return;
 
                 // Unified call to modular save controller using cached metadata
                 const session = activeProcessingSessions.get(videoEl);
@@ -19527,6 +19598,7 @@ ytd-miniplayer-player-container:not(:has(.ytp-time-wrapper-delhi)) {
             if (session) {
                 if (session.isSaving && !options.isManual) return { success: false, reason: 'already_saving' };
                 session.isSaving = true;
+                session.saveStartedAt = Date.now();
             }
 
             // Throttle marker captured before the async save; restored on failure so
@@ -19640,7 +19712,7 @@ ytd-miniplayer-player-container:not(:has(.ytp-time-wrapper-delhi)) {
                 if (isLiveSave) {
                     resetProgressBarGradient('all');
                 } else if (Math.abs(diff) >= CONFIG.minSeekDiff || options.isManual) {
-                    refreshProgressBarGradientForSession(videoEl, player, type, videoId);
+                    refreshProgressBarGradientForSession(videoEl, player, type, videoId, { isLiveHint: false });
                 }
 
                 // --- PROTECTION: Anti-Native Resume Overwrite ---
@@ -19738,7 +19810,7 @@ ytd-miniplayer-player-container:not(:has(.ytp-time-wrapper-delhi)) {
                 const finalType = videoInfo.isLive ? 'live' : actualType;
 
                 if (!isLiveSave) {
-                    updateProgressBarGradient(currentTime, duration, type, videoId, { playerHint: player });
+                    updateProgressBarGradient(currentTime, duration, type, videoId, { playerHint: player, isLiveHint: false });
                 }
 
                 // Check if save is enabled for this final type for AUTO mode
@@ -19844,7 +19916,10 @@ ytd-miniplayer-player-container:not(:has(.ytp-time-wrapper-delhi)) {
                 }
                 return { success: false, reason: 'exception', error: e.message };
             } finally {
-                if (session) session.isSaving = false;
+                if (session) {
+                    session.isSaving = false;
+                    session.saveStartedAt = 0;
+                }
             }
         },
     };

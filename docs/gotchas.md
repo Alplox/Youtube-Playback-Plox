@@ -670,3 +670,17 @@ const isSamePageContext = lastHandledPageType === null || newPageType === lastHa
 - **The action layout relies on wrapping, not on shrinking the message**: the message `<span>` gets `flex: 1 1 100%` and the action row `flex: 1 1 100%`, so buttons always occupy their own row. Removing those basis values brings back the original bug: the inline buttons squeeze the text column until `overflow: hidden` clips it (most visible with two long localized labels, e.g. Spanish "Descargar copia de respaldo" + "Deshacer").
 - **`.ypp-toast` is `content-box`, `.ypp-toast.has-actions` is `border-box` on purpose**: the plain toast caps content at 300px and the padding is outside it. The action layout must include its larger right padding (44px, reserved for the pinned close button) in the viewport cap, otherwise the toast overflows the left edge on narrow phones.
 - **`min-width: 0` + `overflow-wrap: anywhere` on the message span** is what allows unbreakable strings (URLs, file names) to wrap instead of being clipped by the toast's `overflow: hidden`.
+
+## Hot-path optimizations (2026-12-06)
+
+### Theme memo and `applyTheme`
+
+`isYouTubeDarkTheme()` memoizes its `getComputedStyle()` result for 1 s because the progress-bar color calls it on every save tick. `applyTheme()` is the reaction to the actual `dark` attribute change: it must call `computeYouTubeDarkTheme()` (bypassing the memo) and replace the cached value. Otherwise a theme toggle inside the memo window would re-apply the previous theme and no further event would correct it.
+
+### Paused tick skip
+
+`sessionTick` returns before `PlaybackController.saveStatus()` when the element is paused, not seeking, and the clock did not move. The kill switch (ad, id change, hidden miniplayer/preview ghost) still runs first. A seek made while paused changes `currentTime`, so it still reaches the save; manual saves use their own path and are unaffected.
+
+### Save in flight
+
+A tick backs off while `session.isSaving` (10 s cap measured from `saveStartedAt`). This only avoids duplicated pre-save checks: `saveStatus()` remains the authority that rejects concurrent writes, and `finalizeSession()` still clears the interval.

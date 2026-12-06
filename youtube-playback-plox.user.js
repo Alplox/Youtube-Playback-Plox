@@ -13390,6 +13390,34 @@ ytd-miniplayer-player-container:not(:has(.ytp-time-wrapper-delhi)) {
     }
 
     /**
+     * Updates the message span, reusing the icon markup when only the trailing
+     * text changed. The progress message is repainted every second and parsing
+     * its SVG icon again is the expensive part of the innerHTML update.
+     * @param {HTMLElement} messageEl - Message span owned by a display.
+     * @param {string} message - HTML/text to render.
+     */
+    function updateDisplayMessage(messageEl, message) {
+        if (messageEl._yppRenderedMessage === message) return;
+        const prev = messageEl._yppRenderedMessage;
+        const iconEnd = message.lastIndexOf('</svg>');
+        if (
+            typeof prev === 'string' &&
+            iconEnd !== -1 &&
+            prev.lastIndexOf('</svg>') === iconEnd &&
+            prev.slice(0, iconEnd) === message.slice(0, iconEnd)
+        ) {
+            const lastChild = messageEl.lastChild;
+            if (lastChild?.nodeType === Node.TEXT_NODE) {
+                lastChild.nodeValue = message.slice(iconEnd + '</svg>'.length);
+                messageEl._yppRenderedMessage = message;
+                return;
+            }
+        }
+        setInnerHTML(messageEl, message);
+        messageEl._yppRenderedMessage = message;
+    }
+
+    /**
      * Shows a message inside a display button group,
      * keeping the action buttons visible and showing the message span at the end.
      * @param {HTMLElement} displayEl - Display root element (.ypp-time-display).
@@ -13402,7 +13430,7 @@ ytd-miniplayer-player-container:not(:has(.ytp-time-wrapper-delhi)) {
         // logLog('showDisplayMessage', `displayEl existe: ${!!displayEl}, messageEl existe: ${!!messageEl}, mensaje: "${message}"`)
 
         if (messageEl) {
-            setInnerHTML(messageEl, message);
+            updateDisplayMessage(messageEl, message);
             messageEl.classList.remove('ypp-d-none');
         }
         displayEl.classList.remove('ypp-d-none');
@@ -16586,9 +16614,53 @@ ytd-miniplayer-player-container:not(:has(.ytp-time-wrapper-delhi)) {
             return rootSelectors[context]?.() ?? null;
         };
 
-        const computeContextScore = (videoEl, context) => {
+        /**
+         * Every root a context can resolve to, with the mobile/container
+         * fallbacks merged into their context afterwards.
+         * @type {Array<[string, string]>}
+         */
+        const CONTEXT_ROOT_TARGETS = [
+            ['watch', SELECTORS.player.movie],
+            ['shorts', SELECTORS.shorts.player],
+            ['miniplayer', SELECTORS.ELEMENTS.MINIPLAYER_ELEMENT],
+            ['preview', SELECTORS.inlinePreview.player],
+            ['shortsMobile', SELECTORS.ELEMENTS.MWEB_SHORTS_VIDEO],
+            ['previewContainer', SELECTORS.IDS.VIDEO_PREVIEW_CONTAINER]
+        ];
+        const CONTEXT_ROOT_COMBINED_SELECTOR = CONTEXT_ROOT_TARGETS.map(([, selector]) => selector).join(', ');
+
+        /**
+         * Resolves all context roots in a single ancestor walk. resolveContext()
+         * scores every context, so four separate closest() calls (plus two
+         * fallbacks) repeated the same traversal on each call.
+         * @param {HTMLVideoElement|null} videoEl - Video element to locate.
+         * @returns {Record<string, Element|null>} Root per context.
+         */
+        const getContextRoots = (videoEl) => {
+            const found = Object.create(null);
+            if (!videoEl) return found;
+            let remaining = CONTEXT_ROOT_TARGETS.length;
+            let current = videoEl;
+            while (current && remaining > 0) {
+                if (current instanceof Element && current.matches(CONTEXT_ROOT_COMBINED_SELECTOR)) {
+                    for (const [name, selector] of CONTEXT_ROOT_TARGETS) {
+                        if (found[name]) continue;
+                        if (current.matches(selector)) {
+                            found[name] = current;
+                            remaining--;
+                        }
+                    }
+                }
+                current = current.parentElement;
+            }
+            found.shorts ??= found.shortsMobile ?? null;
+            found.preview ??= found.previewContainer ?? null;
+            return found;
+        };
+
+        const computeContextScore = (videoEl, context, roots = null) => {
             if (!videoEl?.isConnected) return -999;
-            const root = getContextRoot(videoEl, context);
+            const root = roots ? roots[context] : getContextRoot(videoEl, context);
             if (!root) return -999;
 
             let score = 0;
@@ -16606,9 +16678,10 @@ ytd-miniplayer-player-container:not(:has(.ytp-time-wrapper-delhi)) {
         const resolveContext = (videoEl, preferredContext = null) => {
             if (!videoEl || !videoEl.isConnected) return null;
             const candidates = [];
+            const roots = getContextRoots(videoEl);
 
             for (const context of CONTEXTS) {
-                const score = computeContextScore(videoEl, context);
+                const score = computeContextScore(videoEl, context, roots);
                 if (score > -999) candidates.push({ context, score });
             }
 
@@ -16989,10 +17062,13 @@ ytd-miniplayer-player-container:not(:has(.ytp-time-wrapper-delhi)) {
             previewWatchdogId = setInterval(() => {
                 try {
                     if (currentPageType === 'watch' || currentPageType === 'shorts' || currentPageType === 'live') return;
-                    if (DOMHelpers.getMiniplayerPlayer()) return;
 
+                    // Cheap chained lookup first: most ticks have no preview at all, and the
+                    // miniplayer check can force layout (visibility) while this one is cached.
                     const previewVideo = DOMHelpers.getInlinePreviewPlayerVideo();
                     if (!previewVideo || !previewVideo.isConnected) return;
+
+                    if (DOMHelpers.getMiniplayerPlayer()) return;
 
                     const isActivePreview = isVisiblyDisplayed(previewVideo) || !previewVideo.paused;
                     if (!isActivePreview) return;

@@ -9769,6 +9769,15 @@ ytd-miniplayer-player-container:not(:has(.ytp-time-wrapper-delhi)) {
     // MARK: 🎯 VirtualScroller
     // ============================================================================================================
     /**
+     * Yields to the event loop so a batch of synchronous item renders cannot
+     * block the page for hundreds of milliseconds. A real macrotask is required:
+     * scheduler.yield() resolved almost immediately in Firefox and kept the
+     * render loop running back-to-back (measured: 10 yields = 1 ms).
+     * @returns {Promise<void>}
+     */
+    const yieldToMainThread = () => new Promise(resolve => setTimeout(resolve, 0));
+
+    /**
      * Virtualization system for large lists.
      * Only renders the items visible in the viewport plus a buffer,
      * dramatically reducing the number of DOM nodes.
@@ -10077,19 +10086,18 @@ ytd-miniplayer-player-container:not(:has(.ytp-time-wrapper-delhi)) {
             // item subtree until the modal closes, defeating the virtualization.
             this._evictOutsideRange(startIdx, endIdx);
 
-            // Render: add new items
-            const renderPromises = [];
+            // Render: add new items one by one, yielding to the event loop between
+            // them. Building the whole batch synchronously blocked the page for
+            // ~700 ms with 13 visible entries (measured on youtube.com); yielding
+            // lets the modal paint the first entries and keeps playback saves alive.
             const renderVersion = this.renderVersion;
             for (let i = startIdx; i < endIdx; i++) {
-                if (!this.renderedItems.has(i) && !this.renderingItems.has(i)) {
-                    this.renderingItems.add(i);
-                    this.renderingVersions.set(i, renderVersion);
-                    renderPromises.push(this._renderItemAt(i, renderVersion));
-                }
-            }
-
-            if (renderPromises.length > 0) {
-                await Promise.all(renderPromises);
+                if (this.renderedItems.has(i) || this.renderingItems.has(i)) continue;
+                if (this.destroyed || renderVersion !== this.renderVersion) return;
+                this.renderingItems.add(i);
+                this.renderingVersions.set(i, renderVersion);
+                await this._renderItemAt(i, renderVersion);
+                await yieldToMainThread();
             }
 
             if (this.destroyed || renderVersion !== this.renderVersion) return;
@@ -21170,53 +21178,6 @@ ytd-miniplayer-player-container:not(:has(.ytp-time-wrapper-delhi)) {
     /** @constant {number} Estimated height of each video item in px. Used to calculate positions in the virtual scroller. */
     const VIDEO_ITEM_HEIGHT = 120;
 
-    /**
-     * Loads video data from Storage in parallel batches for better performance.
-     * @param {string[]} keys - Keys to load
-     * @param {number} [batchSize=50] - Batch size
-     * @param {{strict?: boolean}} [options] - Whether failed reads reject the batch.
-     * @returns {Promise<Map<string, any>>}
-     */
-    async function batchLoadStorageData(keys, batchSize = 50, { strict = false } = {}) {
-        if (isBatchStorageCacheValid && cachedBatchStorageData) {
-            return cachedBatchStorageData;
-        }
-
-        const results = new Map();
-        const startingRevision = storageCacheRevision;
-        for (let i = 0; i < keys.length; i += batchSize) {
-            const batch = keys.slice(i, i + batchSize);
-            const promises = batch.map(async key => {
-                const data = await Storage.get(key, { throwOnError: strict });
-                return [key, data];
-            });
-
-            const settledResults = await Promise.allSettled(promises);
-            settledResults
-                .filter(r => r.status === 'fulfilled')
-                .map(r => r.value)
-                .forEach(([key, data]) => {
-                    if (data) results.set(key, data);
-                });
-            const rejectedResults = settledResults.filter(r => r.status === 'rejected');
-            rejectedResults.forEach(r => logWarn('batchLoad', 'Failed to load key in batch', r.reason));
-            if (strict && rejectedResults.length > 0) {
-                throw rejectedResults[0].reason;
-            }
-
-            // Yield to the event loop each batch to avoid blocking the UI
-            if (i + batchSize < keys.length) {
-                await new Promise(r => requestAnimationFrame(r));
-            }
-        }
-
-        if (startingRevision === storageCacheRevision) {
-            cachedBatchStorageData = results;
-            isBatchStorageCacheValid = true;
-        }
-        return results;
-    }
-
     // ============================================================================================================
     // MARK: 📁 Update Video List
     // ============================================================================================================
@@ -21322,10 +21283,11 @@ ytd-miniplayer-player-container:not(:has(.ytp-time-wrapper-delhi)) {
      * @returns {Promise<Array>}
      */
     async function loadVideoItems() {
-        const keys = await Storage.keys({ throwOnError: true, requireComplete: true });
-        const allData = await batchLoadStorageData(keys, 50, { strict: true });
+        // One queued cut + one backend inventory instead of a Storage.get() per
+        // key (2000 records: 626 ms of per-key overhead, measured on youtube.com).
+        const snapshot = await Storage.getCompleteVideoSnapshot();
         const items = [];
-        for (const [key, data] of allData) {
+        for (const [key, data] of snapshot) {
             if (!data) continue;
             const videoId = data.videoId || key;
             const playlistId = data.lastViewedPlaylistId || null;
@@ -21569,9 +21531,8 @@ ytd-miniplayer-player-container:not(:has(.ytp-time-wrapper-delhi)) {
      * @returns {Promise<{scroller: import('./virtual-scroller.js').VirtualScroller, scrollerContainer: HTMLElement}>}
      */
     async function initVirtualScroller(container, virtualItems, count, itemGap, isCurrent = () => true) {
-        // The skeleton overlay and the reserved container height must survive the
-        // await below: clearing them first would collapse the modal for the whole
-        // duration of the storage-usage lookup.
+        // Keep the skeleton overlay and the reserved container height until the
+        // scroller exists: clearing them first would collapse the modal.
         const loadingIndicator = container.querySelector('.ypp-skeleton-container');
         const statsHtml = `<span>${count} ${t('videos')}</span><span id="ypp-storage-usage" class="ypp-storage-usage"></span>`;
         const existingStatsBar = container.querySelector('#ypp-virtual-stats');
@@ -21587,7 +21548,11 @@ ytd-miniplayer-player-container:not(:has(.ytp-time-wrapper-delhi)) {
         }
 
         DOMHelpers.removeExact('ui:storageUsage');
-        try { await updateStorageUsageIndicator(); } catch (_) { logWarn('StorageUI', 'Error on createVirtualScroller updateStorageUsageIndicator', _); }
+        // The usage indicator reads the whole durable snapshot and serializes it:
+        // awaiting it delayed the first rendered item by ~700 ms with 2k records
+        // (measured on youtube.com). It fills its own span when ready; the list
+        // must not wait for it.
+        updateStorageUsageIndicator().catch((err) => logWarn('StorageUI', 'Storage usage indicator failed', err));
         if (!isCurrent() || listContainer !== container || !container.isConnected) return null;
 
         // A destroyed scroller leaves its container element behind: drop it so the

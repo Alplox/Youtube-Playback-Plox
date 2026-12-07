@@ -39,50 +39,50 @@
 31. [📢 Ad Caches](#ad-caches) - [line 9544](../youtube-playback-plox.user.js#L9544)
 32. [📢 Ad Detector](#ad-detector) - [line 9572](../youtube-playback-plox.user.js#L9572)
 33. [🎯 VirtualScroller](#virtualscroller) - [line 9769](../youtube-playback-plox.user.js#L9769)
-34. [📤 Import/Export JSON](#importexport-json) - [line 10275](../youtube-playback-plox.user.js#L10275)
-35. [☁️ GitHub Backup](#github-backup) - [line 10893](../youtube-playback-plox.user.js#L10893)
-36. [📤 Import/Export FreeTube options](#importexport-freetube-options) - [line 11436](../youtube-playback-plox.user.js#L11436)
-37. [🔄 Normalize Video Data](#normalize-video-data) - [line 11618](../youtube-playback-plox.user.js#L11618)
-38. [🔄 Convert To FreeTube](#convert-to-freetube) - [line 11720](../youtube-playback-plox.user.js#L11720)
-39. [Parse FreeTube DB](#parse-freetube-db) - [line 11811](../youtube-playback-plox.user.js#L11811)
-40. [🔄 Convert From FreeTube](#convert-from-freetube) - [line 11904](../youtube-playback-plox.user.js#L11904)
-41. [⬆ Export To FreeTube](#export-to-freetube) - [line 11934](../youtube-playback-plox.user.js#L11934)
-42. [⬇ Import From FreeTube](#import-from-freetube) - [line 11978](../youtube-playback-plox.user.js#L11978)
-43. [🔄 Insert Completion Event](#insert-completion-event) - [line 12044](../youtube-playback-plox.user.js#L12044)
-44. [💾 Save Video Generic](#save-video-generic) - [line 12091](../youtube-playback-plox.user.js#L12091)
-45. [📺 Helpers](#helpers) - [line 12358](../youtube-playback-plox.user.js#L12358)
-46. [📺 Gets saved video data](#gets-saved-video-data) - [line 12361](../youtube-playback-plox.user.js#L12361)
-47. [📺 Get Player Video ID](#get-player-video-id) - [line 12418](../youtube-playback-plox.user.js#L12418)
-48. [📺 Get YouTube Page Type](#get-youtube-page-type) - [line 12508](../youtube-playback-plox.user.js#L12508)
-49. [YouTube Resource URL Parser](#youtube-resource-url-parser) - [line 12713](../youtube-playback-plox.user.js#L12713)
-50. [📺 Get YouTube Video ID from URL](#get-youtube-video-id-from-url) - [line 12930](../youtube-playback-plox.user.js#L12930)
-51. [📺 Get YouTube Video Context from URL](#get-youtube-video-context-from-url) - [line 12952](../youtube-playback-plox.user.js#L12952)
-52. [📺 Get YouTube Playlist ID from URL](#get-youtube-playlist-id-from-url) - [line 12980](../youtube-playback-plox.user.js#L12980)
-53. [📺 get Playlist Name](#get-playlist-name) - [line 13025](../youtube-playback-plox.user.js#L13025)
-54. [🕒 Time Display](#time-display) - [line 13325](../youtube-playback-plox.user.js#L13325)
-55. [🖼️ Display Button Helpers](#display-button-helpers) - [line 13371](../youtube-playback-plox.user.js#L13371)
-56. [🍞 Toasts](#toasts) - [line 14332](../youtube-playback-plox.user.js#L14332)
-57. [⚙️ Settings UI Rendering Helpers](#settings-ui-rendering-helpers) - [line 14649](../youtube-playback-plox.user.js#L14649)
-58. [🗂️ Settings Schema - Data-Driven UI](#settings-schema---data-driven-ui) - [line 14696](../youtube-playback-plox.user.js#L14696)
-59. [⚙️ Settings UI](#settings-ui) - [line 15014](../youtube-playback-plox.user.js#L15014)
-60. [📢 Notify Seek or Progress](#notify-seek-or-progress) - [line 15525](../youtube-playback-plox.user.js#L15525)
-61. [🎵 Video Selection](#video-selection) - [line 15583](../youtube-playback-plox.user.js#L15583)
-62. [📺 Video Observer & Processing Manager](#video-observer-processing-manager) - [line 16575](../youtube-playback-plox.user.js#L16575)
-63. [📡 Video Observer Manager](#video-observer-manager) - [line 16930](../youtube-playback-plox.user.js#L16930)
-64. [Processing Functions](#processing-functions) - [line 17816](../youtube-playback-plox.user.js#L17816)
-65. [PlaybackController](#playbackcontroller) - [line 19306](../youtube-playback-plox.user.js#L19306)
-66. [📋 Get Cascaded Video Info](#get-cascaded-video-info) - [line 20004](../youtube-playback-plox.user.js#L20004)
-67. [📂 Sort UI](#sort-ui) - [line 20553](../youtube-playback-plox.user.js#L20553)
-68. [📂 Filters UI](#filters-ui) - [line 20755](../youtube-playback-plox.user.js#L20755)
-69. [📂 Video List UI](#video-list-ui) - [line 21043](../youtube-playback-plox.user.js#L21043)
-70. [📁 Update Video List](#update-video-list) - [line 21221](../youtube-playback-plox.user.js#L21221)
-71. [🔘 Floating Button](#floating-button) - [line 22129](../youtube-playback-plox.user.js#L22129)
-72. [📂 Show Saved Videos List](#show-saved-videos-list) - [line 22158](../youtube-playback-plox.user.js#L22158)
-73. [📂 Video Entry](#video-entry) - [line 22419](../youtube-playback-plox.user.js#L22419)
-74. [🗑️ Clear All Data](#clear-all-data) - [line 24440](../youtube-playback-plox.user.js#L24440)
-75. [⚙️ Menu Commands](#menu-commands) - [line 24792](../youtube-playback-plox.user.js#L24792)
-76. [🔄 Data Migration](#data-migration) - [line 24850](../youtube-playback-plox.user.js#L24850)
-77. [🚀 Init](#init) - [line 25353](../youtube-playback-plox.user.js#L25353)
+34. [📤 Import/Export JSON](#importexport-json) - [line 10283](../youtube-playback-plox.user.js#L10283)
+35. [☁️ GitHub Backup](#github-backup) - [line 10901](../youtube-playback-plox.user.js#L10901)
+36. [📤 Import/Export FreeTube options](#importexport-freetube-options) - [line 11444](../youtube-playback-plox.user.js#L11444)
+37. [🔄 Normalize Video Data](#normalize-video-data) - [line 11626](../youtube-playback-plox.user.js#L11626)
+38. [🔄 Convert To FreeTube](#convert-to-freetube) - [line 11728](../youtube-playback-plox.user.js#L11728)
+39. [Parse FreeTube DB](#parse-freetube-db) - [line 11819](../youtube-playback-plox.user.js#L11819)
+40. [🔄 Convert From FreeTube](#convert-from-freetube) - [line 11912](../youtube-playback-plox.user.js#L11912)
+41. [⬆ Export To FreeTube](#export-to-freetube) - [line 11942](../youtube-playback-plox.user.js#L11942)
+42. [⬇ Import From FreeTube](#import-from-freetube) - [line 11986](../youtube-playback-plox.user.js#L11986)
+43. [🔄 Insert Completion Event](#insert-completion-event) - [line 12052](../youtube-playback-plox.user.js#L12052)
+44. [💾 Save Video Generic](#save-video-generic) - [line 12099](../youtube-playback-plox.user.js#L12099)
+45. [📺 Helpers](#helpers) - [line 12366](../youtube-playback-plox.user.js#L12366)
+46. [📺 Gets saved video data](#gets-saved-video-data) - [line 12369](../youtube-playback-plox.user.js#L12369)
+47. [📺 Get Player Video ID](#get-player-video-id) - [line 12426](../youtube-playback-plox.user.js#L12426)
+48. [📺 Get YouTube Page Type](#get-youtube-page-type) - [line 12516](../youtube-playback-plox.user.js#L12516)
+49. [YouTube Resource URL Parser](#youtube-resource-url-parser) - [line 12721](../youtube-playback-plox.user.js#L12721)
+50. [📺 Get YouTube Video ID from URL](#get-youtube-video-id-from-url) - [line 12938](../youtube-playback-plox.user.js#L12938)
+51. [📺 Get YouTube Video Context from URL](#get-youtube-video-context-from-url) - [line 12960](../youtube-playback-plox.user.js#L12960)
+52. [📺 Get YouTube Playlist ID from URL](#get-youtube-playlist-id-from-url) - [line 12988](../youtube-playback-plox.user.js#L12988)
+53. [📺 get Playlist Name](#get-playlist-name) - [line 13033](../youtube-playback-plox.user.js#L13033)
+54. [🕒 Time Display](#time-display) - [line 13333](../youtube-playback-plox.user.js#L13333)
+55. [🖼️ Display Button Helpers](#display-button-helpers) - [line 13379](../youtube-playback-plox.user.js#L13379)
+56. [🍞 Toasts](#toasts) - [line 14340](../youtube-playback-plox.user.js#L14340)
+57. [⚙️ Settings UI Rendering Helpers](#settings-ui-rendering-helpers) - [line 14657](../youtube-playback-plox.user.js#L14657)
+58. [🗂️ Settings Schema - Data-Driven UI](#settings-schema---data-driven-ui) - [line 14704](../youtube-playback-plox.user.js#L14704)
+59. [⚙️ Settings UI](#settings-ui) - [line 15022](../youtube-playback-plox.user.js#L15022)
+60. [📢 Notify Seek or Progress](#notify-seek-or-progress) - [line 15533](../youtube-playback-plox.user.js#L15533)
+61. [🎵 Video Selection](#video-selection) - [line 15591](../youtube-playback-plox.user.js#L15591)
+62. [📺 Video Observer & Processing Manager](#video-observer-processing-manager) - [line 16583](../youtube-playback-plox.user.js#L16583)
+63. [📡 Video Observer Manager](#video-observer-manager) - [line 16938](../youtube-playback-plox.user.js#L16938)
+64. [Processing Functions](#processing-functions) - [line 17824](../youtube-playback-plox.user.js#L17824)
+65. [PlaybackController](#playbackcontroller) - [line 19314](../youtube-playback-plox.user.js#L19314)
+66. [📋 Get Cascaded Video Info](#get-cascaded-video-info) - [line 20012](../youtube-playback-plox.user.js#L20012)
+67. [📂 Sort UI](#sort-ui) - [line 20561](../youtube-playback-plox.user.js#L20561)
+68. [📂 Filters UI](#filters-ui) - [line 20763](../youtube-playback-plox.user.js#L20763)
+69. [📂 Video List UI](#video-list-ui) - [line 21051](../youtube-playback-plox.user.js#L21051)
+70. [📁 Update Video List](#update-video-list) - [line 21182](../youtube-playback-plox.user.js#L21182)
+71. [🔘 Floating Button](#floating-button) - [line 22094](../youtube-playback-plox.user.js#L22094)
+72. [📂 Show Saved Videos List](#show-saved-videos-list) - [line 22123](../youtube-playback-plox.user.js#L22123)
+73. [📂 Video Entry](#video-entry) - [line 22384](../youtube-playback-plox.user.js#L22384)
+74. [🗑️ Clear All Data](#clear-all-data) - [line 24405](../youtube-playback-plox.user.js#L24405)
+75. [⚙️ Menu Commands](#menu-commands) - [line 24757](../youtube-playback-plox.user.js#L24757)
+76. [🔄 Data Migration](#data-migration) - [line 24815](../youtube-playback-plox.user.js#L24815)
+77. [🚀 Init](#init) - [line 25318](../youtube-playback-plox.user.js#L25318)
 
 ---
 
@@ -447,660 +447,660 @@ _No relevant functions or constants detected._
 
 | Type | Name | Line |
 |---|---|---|
-| `class` | [`VirtualScroller`](../youtube-playback-plox.user.js#L9786) | [9786](../youtube-playback-plox.user.js#L9786) |
+| `fn` | [`yieldToMainThread`](../youtube-playback-plox.user.js#L9778) | [9778](../youtube-playback-plox.user.js#L9778) |
+| `class` | [`VirtualScroller`](../youtube-playback-plox.user.js#L9795) | [9795](../youtube-playback-plox.user.js#L9795) |
 
-## [📤 Import/Export JSON](../youtube-playback-plox.user.js#L10275)
-> [Line 10275](../youtube-playback-plox.user.js#L10275)
-
-| Type | Name | Line |
-|---|---|---|
-| `fn` | [`getSyncData`](../youtube-playback-plox.user.js#L10284) | [10284](../youtube-playback-plox.user.js#L10284) |
-| `fn` | [`exportDataToFile`](../youtube-playback-plox.user.js#L10315) | [10315](../youtube-playback-plox.user.js#L10315) |
-| `fn` | [`exportStorageDamageReport`](../youtube-playback-plox.user.js#L10368) | [10368](../youtube-playback-plox.user.js#L10368) |
-| `fn` | [`runStorageRepairFlow`](../youtube-playback-plox.user.js#L10407) | [10407](../youtube-playback-plox.user.js#L10407) |
-| `fn` | [`renderStorageDamageNotice`](../youtube-playback-plox.user.js#L10474) | [10474](../youtube-playback-plox.user.js#L10474) |
-| `fn` | [`copyExportDataToClipboard`](../youtube-playback-plox.user.js#L10535) | [10535](../youtube-playback-plox.user.js#L10535) |
-| `fn` | [`mergeImportedVideoData`](../youtube-playback-plox.user.js#L10590) | [10590](../youtube-playback-plox.user.js#L10590) |
-| `fn` | [`detectImportFormat`](../youtube-playback-plox.user.js#L10651) | [10651](../youtube-playback-plox.user.js#L10651) |
-| `fn` | [`hasImportableRecords`](../youtube-playback-plox.user.js#L10665) | [10665](../youtube-playback-plox.user.js#L10665) |
-| `fn` | [`looksLikeFreeTubeExport`](../youtube-playback-plox.user.js#L10682) | [10682](../youtube-playback-plox.user.js#L10682) |
-| `fn` | [`parseImportPayload`](../youtube-playback-plox.user.js#L10695) | [10695](../youtube-playback-plox.user.js#L10695) |
-| `fn` | [`createImportCommitGuard`](../youtube-playback-plox.user.js#L10734) | [10734](../youtube-playback-plox.user.js#L10734) |
-| `fn` | [`commitImportedEntries`](../youtube-playback-plox.user.js#L10752) | [10752](../youtube-playback-plox.user.js#L10752) |
-| `fn` | [`importDataFromFile`](../youtube-playback-plox.user.js#L10799) | [10799](../youtube-playback-plox.user.js#L10799) |
-
-## [☁️ GitHub Backup](../youtube-playback-plox.user.js#L10893)
-> [Line 10893](../youtube-playback-plox.user.js#L10893)
+## [📤 Import/Export JSON](../youtube-playback-plox.user.js#L10283)
+> [Line 10283](../youtube-playback-plox.user.js#L10283)
 
 | Type | Name | Line |
 |---|---|---|
-| `fn` | [`getGitHubErrorMsg`](../youtube-playback-plox.user.js#L10896) | [10896](../youtube-playback-plox.user.js#L10896) |
-| `fn` | [`backupToGitHubGist`](../youtube-playback-plox.user.js#L10908) | [10908](../youtube-playback-plox.user.js#L10908) |
-| `fn` | [`gistId`](../youtube-playback-plox.user.js#L10938) | [10938](../youtube-playback-plox.user.js#L10938) |
-| `fn` | [`cleanToken`](../youtube-playback-plox.user.js#L10939) | [10939](../youtube-playback-plox.user.js#L10939) |
-| `fn` | [`sendGistRequest`](../youtube-playback-plox.user.js#L10961) | [10961](../youtube-playback-plox.user.js#L10961) |
-| `fn` | [`backupToGithubRepository`](../youtube-playback-plox.user.js#L11057) | [11057](../youtube-playback-plox.user.js#L11057) |
-| `fn` | [`finish`](../youtube-playback-plox.user.js#L11067) | [11067](../youtube-playback-plox.user.js#L11067) |
-| `fn` | [`cleanToken`](../youtube-playback-plox.user.js#L11081) | [11081](../youtube-playback-plox.user.js#L11081) |
-| `fn` | [`performRemoteBackup`](../youtube-playback-plox.user.js#L11267) | [11267](../youtube-playback-plox.user.js#L11267) |
-| `fn` | [`cleanToken`](../youtube-playback-plox.user.js#L11288) | [11288](../youtube-playback-plox.user.js#L11288) |
-| `fn` | [`checkGitHubBackup`](../youtube-playback-plox.user.js#L11367) | [11367](../youtube-playback-plox.user.js#L11367) |
-| `fn` | [`intervalMs`](../youtube-playback-plox.user.js#L11403) | [11403](../youtube-playback-plox.user.js#L11403) |
+| `fn` | [`getSyncData`](../youtube-playback-plox.user.js#L10292) | [10292](../youtube-playback-plox.user.js#L10292) |
+| `fn` | [`exportDataToFile`](../youtube-playback-plox.user.js#L10323) | [10323](../youtube-playback-plox.user.js#L10323) |
+| `fn` | [`exportStorageDamageReport`](../youtube-playback-plox.user.js#L10376) | [10376](../youtube-playback-plox.user.js#L10376) |
+| `fn` | [`runStorageRepairFlow`](../youtube-playback-plox.user.js#L10415) | [10415](../youtube-playback-plox.user.js#L10415) |
+| `fn` | [`renderStorageDamageNotice`](../youtube-playback-plox.user.js#L10482) | [10482](../youtube-playback-plox.user.js#L10482) |
+| `fn` | [`copyExportDataToClipboard`](../youtube-playback-plox.user.js#L10543) | [10543](../youtube-playback-plox.user.js#L10543) |
+| `fn` | [`mergeImportedVideoData`](../youtube-playback-plox.user.js#L10598) | [10598](../youtube-playback-plox.user.js#L10598) |
+| `fn` | [`detectImportFormat`](../youtube-playback-plox.user.js#L10659) | [10659](../youtube-playback-plox.user.js#L10659) |
+| `fn` | [`hasImportableRecords`](../youtube-playback-plox.user.js#L10673) | [10673](../youtube-playback-plox.user.js#L10673) |
+| `fn` | [`looksLikeFreeTubeExport`](../youtube-playback-plox.user.js#L10690) | [10690](../youtube-playback-plox.user.js#L10690) |
+| `fn` | [`parseImportPayload`](../youtube-playback-plox.user.js#L10703) | [10703](../youtube-playback-plox.user.js#L10703) |
+| `fn` | [`createImportCommitGuard`](../youtube-playback-plox.user.js#L10742) | [10742](../youtube-playback-plox.user.js#L10742) |
+| `fn` | [`commitImportedEntries`](../youtube-playback-plox.user.js#L10760) | [10760](../youtube-playback-plox.user.js#L10760) |
+| `fn` | [`importDataFromFile`](../youtube-playback-plox.user.js#L10807) | [10807](../youtube-playback-plox.user.js#L10807) |
 
-## [📤 Import/Export FreeTube options](../youtube-playback-plox.user.js#L11436)
-> [Line 11436](../youtube-playback-plox.user.js#L11436)
-
-| Type | Name | Line |
-|---|---|---|
-| `fn` | [`exportToFreeTube`](../youtube-playback-plox.user.js#L11437) | [11437](../youtube-playback-plox.user.js#L11437) |
-| `fn` | [`importFromFreeTube`](../youtube-playback-plox.user.js#L11476) | [11476](../youtube-playback-plox.user.js#L11476) |
-
-## [🔄 Normalize Video Data](../youtube-playback-plox.user.js#L11618)
-> [Line 11618](../youtube-playback-plox.user.js#L11618)
+## [☁️ GitHub Backup](../youtube-playback-plox.user.js#L10901)
+> [Line 10901](../youtube-playback-plox.user.js#L10901)
 
 | Type | Name | Line |
 |---|---|---|
-| `fn` | [`normalizeCompletionHistory`](../youtube-playback-plox.user.js#L11626) | [11626](../youtube-playback-plox.user.js#L11626) |
-| `fn` | [`normalizeVideoData`](../youtube-playback-plox.user.js#L11654) | [11654](../youtube-playback-plox.user.js#L11654) |
-| `fn` | [`safeText`](../youtube-playback-plox.user.js#L11657) | [11657](../youtube-playback-plox.user.js#L11657) |
-| `fn` | [`safeNumber`](../youtube-playback-plox.user.js#L11662) | [11662](../youtube-playback-plox.user.js#L11662) |
-| `fn` | [`safeNullableText`](../youtube-playback-plox.user.js#L11666) | [11666](../youtube-playback-plox.user.js#L11666) |
+| `fn` | [`getGitHubErrorMsg`](../youtube-playback-plox.user.js#L10904) | [10904](../youtube-playback-plox.user.js#L10904) |
+| `fn` | [`backupToGitHubGist`](../youtube-playback-plox.user.js#L10916) | [10916](../youtube-playback-plox.user.js#L10916) |
+| `fn` | [`gistId`](../youtube-playback-plox.user.js#L10946) | [10946](../youtube-playback-plox.user.js#L10946) |
+| `fn` | [`cleanToken`](../youtube-playback-plox.user.js#L10947) | [10947](../youtube-playback-plox.user.js#L10947) |
+| `fn` | [`sendGistRequest`](../youtube-playback-plox.user.js#L10969) | [10969](../youtube-playback-plox.user.js#L10969) |
+| `fn` | [`backupToGithubRepository`](../youtube-playback-plox.user.js#L11065) | [11065](../youtube-playback-plox.user.js#L11065) |
+| `fn` | [`finish`](../youtube-playback-plox.user.js#L11075) | [11075](../youtube-playback-plox.user.js#L11075) |
+| `fn` | [`cleanToken`](../youtube-playback-plox.user.js#L11089) | [11089](../youtube-playback-plox.user.js#L11089) |
+| `fn` | [`performRemoteBackup`](../youtube-playback-plox.user.js#L11275) | [11275](../youtube-playback-plox.user.js#L11275) |
+| `fn` | [`cleanToken`](../youtube-playback-plox.user.js#L11296) | [11296](../youtube-playback-plox.user.js#L11296) |
+| `fn` | [`checkGitHubBackup`](../youtube-playback-plox.user.js#L11375) | [11375](../youtube-playback-plox.user.js#L11375) |
+| `fn` | [`intervalMs`](../youtube-playback-plox.user.js#L11411) | [11411](../youtube-playback-plox.user.js#L11411) |
 
-## [🔄 Convert To FreeTube](../youtube-playback-plox.user.js#L11720)
-> [Line 11720](../youtube-playback-plox.user.js#L11720)
-
-| Type | Name | Line |
-|---|---|---|
-| `fn` | [`toFreeTubeFormat`](../youtube-playback-plox.user.js#L11726) | [11726](../youtube-playback-plox.user.js#L11726) |
-
-## [Parse FreeTube DB](../youtube-playback-plox.user.js#L11811)
-> [Line 11811](../youtube-playback-plox.user.js#L11811)
-
-| Type | Name | Line |
-|---|---|---|
-| `fn` | [`parseFreeTubeDB`](../youtube-playback-plox.user.js#L11817) | [11817](../youtube-playback-plox.user.js#L11817) |
-
-## [🔄 Convert From FreeTube](../youtube-playback-plox.user.js#L11904)
-> [Line 11904](../youtube-playback-plox.user.js#L11904)
+## [📤 Import/Export FreeTube options](../youtube-playback-plox.user.js#L11444)
+> [Line 11444](../youtube-playback-plox.user.js#L11444)
 
 | Type | Name | Line |
 |---|---|---|
-| `fn` | [`fromFreeTubeFormat`](../youtube-playback-plox.user.js#L11910) | [11910](../youtube-playback-plox.user.js#L11910) |
-| `fn` | [`progressPercent`](../youtube-playback-plox.user.js#L11919) | [11919](../youtube-playback-plox.user.js#L11919) |
+| `fn` | [`exportToFreeTube`](../youtube-playback-plox.user.js#L11445) | [11445](../youtube-playback-plox.user.js#L11445) |
+| `fn` | [`importFromFreeTube`](../youtube-playback-plox.user.js#L11484) | [11484](../youtube-playback-plox.user.js#L11484) |
 
-## [⬆ Export To FreeTube](../youtube-playback-plox.user.js#L11934)
-> [Line 11934](../youtube-playback-plox.user.js#L11934)
-
-| Type | Name | Line |
-|---|---|---|
-| `fn` | [`exportToFreeTubeFormat`](../youtube-playback-plox.user.js#L11939) | [11939](../youtube-playback-plox.user.js#L11939) |
-
-## [⬇ Import From FreeTube](../youtube-playback-plox.user.js#L11978)
-> [Line 11978](../youtube-playback-plox.user.js#L11978)
+## [🔄 Normalize Video Data](../youtube-playback-plox.user.js#L11626)
+> [Line 11626](../youtube-playback-plox.user.js#L11626)
 
 | Type | Name | Line |
 |---|---|---|
-| `fn` | [`importFromFreeTubeFormat`](../youtube-playback-plox.user.js#L11984) | [11984](../youtube-playback-plox.user.js#L11984) |
+| `fn` | [`normalizeCompletionHistory`](../youtube-playback-plox.user.js#L11634) | [11634](../youtube-playback-plox.user.js#L11634) |
+| `fn` | [`normalizeVideoData`](../youtube-playback-plox.user.js#L11662) | [11662](../youtube-playback-plox.user.js#L11662) |
+| `fn` | [`safeText`](../youtube-playback-plox.user.js#L11665) | [11665](../youtube-playback-plox.user.js#L11665) |
+| `fn` | [`safeNumber`](../youtube-playback-plox.user.js#L11670) | [11670](../youtube-playback-plox.user.js#L11670) |
+| `fn` | [`safeNullableText`](../youtube-playback-plox.user.js#L11674) | [11674](../youtube-playback-plox.user.js#L11674) |
 
-## [🔄 Insert Completion Event](../youtube-playback-plox.user.js#L12044)
-> [Line 12044](../youtube-playback-plox.user.js#L12044)
-
-| Type | Name | Line |
-|---|---|---|
-| `fn` | [`insertCompletionEvent`](../youtube-playback-plox.user.js#L12052) | [12052](../youtube-playback-plox.user.js#L12052) |
-| `fn` | [`pickVideoInfoFields`](../youtube-playback-plox.user.js#L12080) | [12080](../youtube-playback-plox.user.js#L12080) |
-
-## [💾 Save Video Generic](../youtube-playback-plox.user.js#L12091)
-> [Line 12091](../youtube-playback-plox.user.js#L12091)
+## [🔄 Convert To FreeTube](../youtube-playback-plox.user.js#L11728)
+> [Line 11728](../youtube-playback-plox.user.js#L11728)
 
 | Type | Name | Line |
 |---|---|---|
-| `fn` | [`resetCompletionOnLoop`](../youtube-playback-plox.user.js#L12101) | [12101](../youtube-playback-plox.user.js#L12101) |
-| `fn` | [`internalSaveVideoGeneric`](../youtube-playback-plox.user.js#L12119) | [12119](../youtube-playback-plox.user.js#L12119) |
-| `fn` | [`isExpectedSessionCurrent`](../youtube-playback-plox.user.js#L12129) | [12129](../youtube-playback-plox.user.js#L12129) |
-| `fn` | [`isDestructiveEpochCurrent`](../youtube-playback-plox.user.js#L12135) | [12135](../youtube-playback-plox.user.js#L12135) |
-| `fn` | [`commitGuard`](../youtube-playback-plox.user.js#L12138) | [12138](../youtube-playback-plox.user.js#L12138) |
-| `fn` | [`defaultPercent`](../youtube-playback-plox.user.js#L12226) | [12226](../youtube-playback-plox.user.js#L12226) |
+| `fn` | [`toFreeTubeFormat`](../youtube-playback-plox.user.js#L11734) | [11734](../youtube-playback-plox.user.js#L11734) |
 
-## [📺 Helpers](../youtube-playback-plox.user.js#L12358)
-> [Line 12358](../youtube-playback-plox.user.js#L12358)
+## [Parse FreeTube DB](../youtube-playback-plox.user.js#L11819)
+> [Line 11819](../youtube-playback-plox.user.js#L11819)
+
+| Type | Name | Line |
+|---|---|---|
+| `fn` | [`parseFreeTubeDB`](../youtube-playback-plox.user.js#L11825) | [11825](../youtube-playback-plox.user.js#L11825) |
+
+## [🔄 Convert From FreeTube](../youtube-playback-plox.user.js#L11912)
+> [Line 11912](../youtube-playback-plox.user.js#L11912)
+
+| Type | Name | Line |
+|---|---|---|
+| `fn` | [`fromFreeTubeFormat`](../youtube-playback-plox.user.js#L11918) | [11918](../youtube-playback-plox.user.js#L11918) |
+| `fn` | [`progressPercent`](../youtube-playback-plox.user.js#L11927) | [11927](../youtube-playback-plox.user.js#L11927) |
+
+## [⬆ Export To FreeTube](../youtube-playback-plox.user.js#L11942)
+> [Line 11942](../youtube-playback-plox.user.js#L11942)
+
+| Type | Name | Line |
+|---|---|---|
+| `fn` | [`exportToFreeTubeFormat`](../youtube-playback-plox.user.js#L11947) | [11947](../youtube-playback-plox.user.js#L11947) |
+
+## [⬇ Import From FreeTube](../youtube-playback-plox.user.js#L11986)
+> [Line 11986](../youtube-playback-plox.user.js#L11986)
+
+| Type | Name | Line |
+|---|---|---|
+| `fn` | [`importFromFreeTubeFormat`](../youtube-playback-plox.user.js#L11992) | [11992](../youtube-playback-plox.user.js#L11992) |
+
+## [🔄 Insert Completion Event](../youtube-playback-plox.user.js#L12052)
+> [Line 12052](../youtube-playback-plox.user.js#L12052)
+
+| Type | Name | Line |
+|---|---|---|
+| `fn` | [`insertCompletionEvent`](../youtube-playback-plox.user.js#L12060) | [12060](../youtube-playback-plox.user.js#L12060) |
+| `fn` | [`pickVideoInfoFields`](../youtube-playback-plox.user.js#L12088) | [12088](../youtube-playback-plox.user.js#L12088) |
+
+## [💾 Save Video Generic](../youtube-playback-plox.user.js#L12099)
+> [Line 12099](../youtube-playback-plox.user.js#L12099)
+
+| Type | Name | Line |
+|---|---|---|
+| `fn` | [`resetCompletionOnLoop`](../youtube-playback-plox.user.js#L12109) | [12109](../youtube-playback-plox.user.js#L12109) |
+| `fn` | [`internalSaveVideoGeneric`](../youtube-playback-plox.user.js#L12127) | [12127](../youtube-playback-plox.user.js#L12127) |
+| `fn` | [`isExpectedSessionCurrent`](../youtube-playback-plox.user.js#L12137) | [12137](../youtube-playback-plox.user.js#L12137) |
+| `fn` | [`isDestructiveEpochCurrent`](../youtube-playback-plox.user.js#L12143) | [12143](../youtube-playback-plox.user.js#L12143) |
+| `fn` | [`commitGuard`](../youtube-playback-plox.user.js#L12146) | [12146](../youtube-playback-plox.user.js#L12146) |
+| `fn` | [`defaultPercent`](../youtube-playback-plox.user.js#L12234) | [12234](../youtube-playback-plox.user.js#L12234) |
+
+## [📺 Helpers](../youtube-playback-plox.user.js#L12366)
+> [Line 12366](../youtube-playback-plox.user.js#L12366)
 
 _No relevant functions or constants detected._
 
-## [📺 Gets saved video data](../youtube-playback-plox.user.js#L12361)
-> [Line 12361](../youtube-playback-plox.user.js#L12361)
+## [📺 Gets saved video data](../youtube-playback-plox.user.js#L12369)
+> [Line 12369](../youtube-playback-plox.user.js#L12369)
 
 | Type | Name | Line |
 |---|---|---|
-| `fn` | [`getSavedVideoData`](../youtube-playback-plox.user.js#L12370) | [12370](../youtube-playback-plox.user.js#L12370) |
+| `fn` | [`getSavedVideoData`](../youtube-playback-plox.user.js#L12378) | [12378](../youtube-playback-plox.user.js#L12378) |
 
-## [📺 Get Player Video ID](../youtube-playback-plox.user.js#L12418)
-> [Line 12418](../youtube-playback-plox.user.js#L12418)
-
-| Type | Name | Line |
-|---|---|---|
-| `fn` | [`getPlayerVideoId`](../youtube-playback-plox.user.js#L12454) | [12454](../youtube-playback-plox.user.js#L12454) |
-| `fn` | [`invalidatePlayerVideoIdCache`](../youtube-playback-plox.user.js#L12504) | [12504](../youtube-playback-plox.user.js#L12504) |
-
-## [📺 Get YouTube Page Type](../youtube-playback-plox.user.js#L12508)
-> [Line 12508](../youtube-playback-plox.user.js#L12508)
+## [📺 Get Player Video ID](../youtube-playback-plox.user.js#L12426)
+> [Line 12426](../youtube-playback-plox.user.js#L12426)
 
 | Type | Name | Line |
 |---|---|---|
-| `fn` | [`getTypeFromPageManager`](../youtube-playback-plox.user.js#L12531) | [12531](../youtube-playback-plox.user.js#L12531) |
-| `fn` | [`getTypeFromYtApp`](../youtube-playback-plox.user.js#L12571) | [12571](../youtube-playback-plox.user.js#L12571) |
-| `fn` | [`detectFromURL`](../youtube-playback-plox.user.js#L12597) | [12597](../youtube-playback-plox.user.js#L12597) |
-| `fn` | [`cachePageType`](../youtube-playback-plox.user.js#L12669) | [12669](../youtube-playback-plox.user.js#L12669) |
-| `fn` | [`getYouTubePageType`](../youtube-playback-plox.user.js#L12688) | [12688](../youtube-playback-plox.user.js#L12688) |
+| `fn` | [`getPlayerVideoId`](../youtube-playback-plox.user.js#L12462) | [12462](../youtube-playback-plox.user.js#L12462) |
+| `fn` | [`invalidatePlayerVideoIdCache`](../youtube-playback-plox.user.js#L12512) | [12512](../youtube-playback-plox.user.js#L12512) |
 
-## [YouTube Resource URL Parser](../youtube-playback-plox.user.js#L12713)
-> [Line 12713](../youtube-playback-plox.user.js#L12713)
+## [📺 Get YouTube Page Type](../youtube-playback-plox.user.js#L12516)
+> [Line 12516](../youtube-playback-plox.user.js#L12516)
 
 | Type | Name | Line |
 |---|---|---|
-| `fn` | [`_parseYouTubeResourceImpl`](../youtube-playback-plox.user.js#L12773) | [12773](../youtube-playback-plox.user.js#L12773) |
-| `fn` | [`buildContext`](../youtube-playback-plox.user.js#L12809) | [12809](../youtube-playback-plox.user.js#L12809) |
-| `fn` | [`parseYouTubeResource`](../youtube-playback-plox.user.js#L12920) | [12920](../youtube-playback-plox.user.js#L12920) |
+| `fn` | [`getTypeFromPageManager`](../youtube-playback-plox.user.js#L12539) | [12539](../youtube-playback-plox.user.js#L12539) |
+| `fn` | [`getTypeFromYtApp`](../youtube-playback-plox.user.js#L12579) | [12579](../youtube-playback-plox.user.js#L12579) |
+| `fn` | [`detectFromURL`](../youtube-playback-plox.user.js#L12605) | [12605](../youtube-playback-plox.user.js#L12605) |
+| `fn` | [`cachePageType`](../youtube-playback-plox.user.js#L12677) | [12677](../youtube-playback-plox.user.js#L12677) |
+| `fn` | [`getYouTubePageType`](../youtube-playback-plox.user.js#L12696) | [12696](../youtube-playback-plox.user.js#L12696) |
 
-## [📺 Get YouTube Video ID from URL](../youtube-playback-plox.user.js#L12930)
-> [Line 12930](../youtube-playback-plox.user.js#L12930)
-
-| Type | Name | Line |
-|---|---|---|
-| `fn` | [`extractYouTubeVideoIdFromUrl`](../youtube-playback-plox.user.js#L12940) | [12940](../youtube-playback-plox.user.js#L12940) |
-
-## [📺 Get YouTube Video Context from URL](../youtube-playback-plox.user.js#L12952)
-> [Line 12952](../youtube-playback-plox.user.js#L12952)
+## [YouTube Resource URL Parser](../youtube-playback-plox.user.js#L12721)
+> [Line 12721](../youtube-playback-plox.user.js#L12721)
 
 | Type | Name | Line |
 |---|---|---|
-| `fn` | [`getYouTubeVideoContextFromUrl`](../youtube-playback-plox.user.js#L12964) | [12964](../youtube-playback-plox.user.js#L12964) |
+| `fn` | [`_parseYouTubeResourceImpl`](../youtube-playback-plox.user.js#L12781) | [12781](../youtube-playback-plox.user.js#L12781) |
+| `fn` | [`buildContext`](../youtube-playback-plox.user.js#L12817) | [12817](../youtube-playback-plox.user.js#L12817) |
+| `fn` | [`parseYouTubeResource`](../youtube-playback-plox.user.js#L12928) | [12928](../youtube-playback-plox.user.js#L12928) |
 
-## [📺 Get YouTube Playlist ID from URL](../youtube-playback-plox.user.js#L12980)
-> [Line 12980](../youtube-playback-plox.user.js#L12980)
-
-| Type | Name | Line |
-|---|---|---|
-| `fn` | [`extractYouTubePlaylistIdFromUrl`](../youtube-playback-plox.user.js#L12988) | [12988](../youtube-playback-plox.user.js#L12988) |
-| `fn` | [`classifyPlaylist`](../youtube-playback-plox.user.js#L13012) | [13012](../youtube-playback-plox.user.js#L13012) |
-
-## [📺 get Playlist Name](../youtube-playback-plox.user.js#L13025)
-> [Line 13025](../youtube-playback-plox.user.js#L13025)
+## [📺 Get YouTube Video ID from URL](../youtube-playback-plox.user.js#L12938)
+> [Line 12938](../youtube-playback-plox.user.js#L12938)
 
 | Type | Name | Line |
 |---|---|---|
-| `fn` | [`shouldThrottlePlaylistNameFetch`](../youtube-playback-plox.user.js#L13046) | [13046](../youtube-playback-plox.user.js#L13046) |
-| `fn` | [`extractYtInitialData`](../youtube-playback-plox.user.js#L13083) | [13083](../youtube-playback-plox.user.js#L13083) |
-| `fn` | [`getPlaylistName`](../youtube-playback-plox.user.js#L13189) | [13189](../youtube-playback-plox.user.js#L13189) |
-| `fn` | [`requestPromise`](../youtube-playback-plox.user.js#L13205) | [13205](../youtube-playback-plox.user.js#L13205) |
-| `fn` | [`resolved`](../youtube-playback-plox.user.js#L13298) | [13298](../youtube-playback-plox.user.js#L13298) |
+| `fn` | [`extractYouTubeVideoIdFromUrl`](../youtube-playback-plox.user.js#L12948) | [12948](../youtube-playback-plox.user.js#L12948) |
 
-## [🕒 Time Display](../youtube-playback-plox.user.js#L13325)
-> [Line 13325](../youtube-playback-plox.user.js#L13325)
+## [📺 Get YouTube Video Context from URL](../youtube-playback-plox.user.js#L12960)
+> [Line 12960](../youtube-playback-plox.user.js#L12960)
 
 | Type | Name | Line |
 |---|---|---|
-| `fn` | [`cancelPendingDisplayClear`](../youtube-playback-plox.user.js#L13349) | [13349](../youtube-playback-plox.user.js#L13349) |
-| `fn` | [`scheduleDisplayClear`](../youtube-playback-plox.user.js#L13362) | [13362](../youtube-playback-plox.user.js#L13362) |
+| `fn` | [`getYouTubeVideoContextFromUrl`](../youtube-playback-plox.user.js#L12972) | [12972](../youtube-playback-plox.user.js#L12972) |
 
-## [🖼️ Display Button Helpers](../youtube-playback-plox.user.js#L13371)
-> [Line 13371](../youtube-playback-plox.user.js#L13371)
-
-| Type | Name | Line |
-|---|---|---|
-| `fn` | [`getTimeDisplayMessage`](../youtube-playback-plox.user.js#L13379) | [13379](../youtube-playback-plox.user.js#L13379) |
-| `fn` | [`hasTimeDisplayMessage`](../youtube-playback-plox.user.js#L13388) | [13388](../youtube-playback-plox.user.js#L13388) |
-| `fn` | [`updateDisplayMessage`](../youtube-playback-plox.user.js#L13399) | [13399](../youtube-playback-plox.user.js#L13399) |
-| `fn` | [`showDisplayMessage`](../youtube-playback-plox.user.js#L13426) | [13426](../youtube-playback-plox.user.js#L13426) |
-| `fn` | [`restoreDisplayButtons`](../youtube-playback-plox.user.js#L13444) | [13444](../youtube-playback-plox.user.js#L13444) |
-| `fn` | [`createSplitButtonGroup`](../youtube-playback-plox.user.js#L13475) | [13475](../youtube-playback-plox.user.js#L13475) |
-| `fn` | [`getDisplayContextVideo`](../youtube-playback-plox.user.js#L13500) | [13500](../youtube-playback-plox.user.js#L13500) |
-| `fn` | [`getDisplayContextPlayer`](../youtube-playback-plox.user.js#L13515) | [13515](../youtube-playback-plox.user.js#L13515) |
-| `fn` | [`getPlaybackNotificationKind`](../youtube-playback-plox.user.js#L13530) | [13530](../youtube-playback-plox.user.js#L13530) |
-| `fn` | [`buildPlaybackNotificationMessage`](../youtube-playback-plox.user.js#L13547) | [13547](../youtube-playback-plox.user.js#L13547) |
-| `fn` | [`setupManualSaveButton`](../youtube-playback-plox.user.js#L13585) | [13585](../youtube-playback-plox.user.js#L13585) |
-| `fn` | [`getActiveShortsControlsContainer`](../youtube-playback-plox.user.js#L13645) | [13645](../youtube-playback-plox.user.js#L13645) |
-| `fn` | [`PlaybackDisplayManager`](../youtube-playback-plox.user.js#L13690) | [13690](../youtube-playback-plox.user.js#L13690) |
-| `module` | [`PlaybackDisplayManager`](../youtube-playback-plox.user.js#L13690) | [13690](../youtube-playback-plox.user.js#L13690) |
-| `fn` | [`getDisplayDisposables`](../youtube-playback-plox.user.js#L13712) | [13712](../youtube-playback-plox.user.js#L13712) |
-| `fn` | [`disposeDisplayNode`](../youtube-playback-plox.user.js#L13725) | [13725](../youtube-playback-plox.user.js#L13725) |
-| `fn` | [`getDisplay`](../youtube-playback-plox.user.js#L13732) | [13732](../youtube-playback-plox.user.js#L13732) |
-| `fn` | [`matchesIdentity`](../youtube-playback-plox.user.js#L13742) | [13742](../youtube-playback-plox.user.js#L13742) |
-| `fn` | [`getContextFromVideo`](../youtube-playback-plox.user.js#L13750) | [13750](../youtube-playback-plox.user.js#L13750) |
-| `fn` | [`getFixedTimeMessage`](../youtube-playback-plox.user.js#L13758) | [13758](../youtube-playback-plox.user.js#L13758) |
-| `fn` | [`releasePlayListener`](../youtube-playback-plox.user.js#L13781) | [13781](../youtube-playback-plox.user.js#L13781) |
-| `fn` | [`addPlayClearListener`](../youtube-playback-plox.user.js#L13793) | [13793](../youtube-playback-plox.user.js#L13793) |
-| `fn` | [`handlePlay`](../youtube-playback-plox.user.js#L13796) | [13796](../youtube-playback-plox.user.js#L13796) |
-| `fn` | [`clearMessageContent`](../youtube-playback-plox.user.js#L13806) | [13806](../youtube-playback-plox.user.js#L13806) |
-| `fn` | [`applySavedStateToDisplay`](../youtube-playback-plox.user.js#L13811) | [13811](../youtube-playback-plox.user.js#L13811) |
-| `fn` | [`applyFixedStateToDisplay`](../youtube-playback-plox.user.js#L13834) | [13834](../youtube-playback-plox.user.js#L13834) |
-| `fn` | [`scheduleShortsFrame`](../youtube-playback-plox.user.js#L13854) | [13854](../youtube-playback-plox.user.js#L13854) |
-| `fn` | [`reanchorShortsDisplay`](../youtube-playback-plox.user.js#L13863) | [13863](../youtube-playback-plox.user.js#L13863) |
-| `fn` | [`reattach`](../youtube-playback-plox.user.js#L13872) | [13872](../youtube-playback-plox.user.js#L13872) |
-| `fn` | [`isMobileWatchDisplayFallback`](../youtube-playback-plox.user.js#L13920) | [13920](../youtube-playback-plox.user.js#L13920) |
-| `fn` | [`ensure`](../youtube-playback-plox.user.js#L13934) | [13934](../youtube-playback-plox.user.js#L13934) |
-| `fn` | [`target`](../youtube-playback-plox.user.js#L14047) | [14047](../youtube-playback-plox.user.js#L14047) |
-| `fn` | [`show`](../youtube-playback-plox.user.js#L14107) | [14107](../youtube-playback-plox.user.js#L14107) |
-| `fn` | [`clear`](../youtube-playback-plox.user.js#L14178) | [14178](../youtube-playback-plox.user.js#L14178) |
-| `fn` | [`destroy`](../youtube-playback-plox.user.js#L14200) | [14200](../youtube-playback-plox.user.js#L14200) |
-| `fn` | [`bind`](../youtube-playback-plox.user.js#L14214) | [14214](../youtube-playback-plox.user.js#L14214) |
-| `fn` | [`release`](../youtube-playback-plox.user.js#L14218) | [14218](../youtube-playback-plox.user.js#L14218) |
-| `fn` | [`syncFixedTime`](../youtube-playback-plox.user.js#L14225) | [14225](../youtube-playback-plox.user.js#L14225) |
-| `fn` | [`syncSavedState`](../youtube-playback-plox.user.js#L14243) | [14243](../youtube-playback-plox.user.js#L14243) |
-| `fn` | [`startShortsPanelObserver`](../youtube-playback-plox.user.js#L14257) | [14257](../youtube-playback-plox.user.js#L14257) |
-| `fn` | [`stopShortsPanelObserver`](../youtube-playback-plox.user.js#L14305) | [14305](../youtube-playback-plox.user.js#L14305) |
-
-## [🍞 Toasts](../youtube-playback-plox.user.js#L14332)
-> [Line 14332](../youtube-playback-plox.user.js#L14332)
+## [📺 Get YouTube Playlist ID from URL](../youtube-playback-plox.user.js#L12988)
+> [Line 12988](../youtube-playback-plox.user.js#L12988)
 
 | Type | Name | Line |
 |---|---|---|
-| `fn` | [`disposeToastRuntime`](../youtube-playback-plox.user.js#L14344) | [14344](../youtube-playback-plox.user.js#L14344) |
-| `fn` | [`registerToastRuntime`](../youtube-playback-plox.user.js#L14372) | [14372](../youtube-playback-plox.user.js#L14372) |
-| `fn` | [`cleanup`](../youtube-playback-plox.user.js#L14373) | [14373](../youtube-playback-plox.user.js#L14373) |
-| `fn` | [`createToastContainer`](../youtube-playback-plox.user.js#L14389) | [14389](../youtube-playback-plox.user.js#L14389) |
-| `fn` | [`fadeAndRemoveToast`](../youtube-playback-plox.user.js#L14422) | [14422](../youtube-playback-plox.user.js#L14422) |
-| `fn` | [`onTransitionEnd`](../youtube-playback-plox.user.js#L14443) | [14443](../youtube-playback-plox.user.js#L14443) |
-| `fn` | [`cleanup`](../youtube-playback-plox.user.js#L14467) | [14467](../youtube-playback-plox.user.js#L14467) |
-| `fn` | [`showFloatingToast`](../youtube-playback-plox.user.js#L14491) | [14491](../youtube-playback-plox.user.js#L14491) |
+| `fn` | [`extractYouTubePlaylistIdFromUrl`](../youtube-playback-plox.user.js#L12996) | [12996](../youtube-playback-plox.user.js#L12996) |
+| `fn` | [`classifyPlaylist`](../youtube-playback-plox.user.js#L13020) | [13020](../youtube-playback-plox.user.js#L13020) |
 
-## [⚙️ Settings UI Rendering Helpers](../youtube-playback-plox.user.js#L14649)
-> [Line 14649](../youtube-playback-plox.user.js#L14649)
+## [📺 get Playlist Name](../youtube-playback-plox.user.js#L13033)
+> [Line 13033](../youtube-playback-plox.user.js#L13033)
 
 | Type | Name | Line |
 |---|---|---|
-| `fn` | [`renderLanguageSection`](../youtube-playback-plox.user.js#L14652) | [14652](../youtube-playback-plox.user.js#L14652) |
+| `fn` | [`shouldThrottlePlaylistNameFetch`](../youtube-playback-plox.user.js#L13054) | [13054](../youtube-playback-plox.user.js#L13054) |
+| `fn` | [`extractYtInitialData`](../youtube-playback-plox.user.js#L13091) | [13091](../youtube-playback-plox.user.js#L13091) |
+| `fn` | [`getPlaylistName`](../youtube-playback-plox.user.js#L13197) | [13197](../youtube-playback-plox.user.js#L13197) |
+| `fn` | [`requestPromise`](../youtube-playback-plox.user.js#L13213) | [13213](../youtube-playback-plox.user.js#L13213) |
+| `fn` | [`resolved`](../youtube-playback-plox.user.js#L13306) | [13306](../youtube-playback-plox.user.js#L13306) |
 
-## [🗂️ Settings Schema - Data-Driven UI](../youtube-playback-plox.user.js#L14696)
-> [Line 14696](../youtube-playback-plox.user.js#L14696)
-
-| Type | Name | Line |
-|---|---|---|
-| `fn` | [`getSchemaField`](../youtube-playback-plox.user.js#L14736) | [14736](../youtube-playback-plox.user.js#L14736) |
-| `fn` | [`getSchemaFieldsBySection`](../youtube-playback-plox.user.js#L14742) | [14742](../youtube-playback-plox.user.js#L14742) |
-| `fn` | [`createFormField`](../youtube-playback-plox.user.js#L14750) | [14750](../youtube-playback-plox.user.js#L14750) |
-| `fn` | [`renderFields`](../youtube-playback-plox.user.js#L14796) | [14796](../youtube-playback-plox.user.js#L14796) |
-| `fn` | [`renderGeneralSettingSection`](../youtube-playback-plox.user.js#L14800) | [14800](../youtube-playback-plox.user.js#L14800) |
-| `fn` | [`renderManualSavingOptionsSection`](../youtube-playback-plox.user.js#L14803) | [14803](../youtube-playback-plox.user.js#L14803) |
-| `fn` | [`renderAutomaticSavingOptionsSection`](../youtube-playback-plox.user.js#L14819) | [14819](../youtube-playback-plox.user.js#L14819) |
-| `fn` | [`renderNotificationSettingsSection`](../youtube-playback-plox.user.js#L14828) | [14828](../youtube-playback-plox.user.js#L14828) |
-| `fn` | [`renderAutoCleanupSection`](../youtube-playback-plox.user.js#L14858) | [14858](../youtube-playback-plox.user.js#L14858) |
-| `fn` | [`renderGitHubBackupSection`](../youtube-playback-plox.user.js#L14872) | [14872](../youtube-playback-plox.user.js#L14872) |
-| `fn` | [`renderTabContent`](../youtube-playback-plox.user.js#L14876) | [14876](../youtube-playback-plox.user.js#L14876) |
-
-## [⚙️ Settings UI](../youtube-playback-plox.user.js#L15014)
-> [Line 15014](../youtube-playback-plox.user.js#L15014)
+## [🕒 Time Display](../youtube-playback-plox.user.js#L13333)
+> [Line 13333](../youtube-playback-plox.user.js#L13333)
 
 | Type | Name | Line |
 |---|---|---|
-| `fn` | [`showSettingsUI`](../youtube-playback-plox.user.js#L15017) | [15017](../youtube-playback-plox.user.js#L15017) |
-| `fn` | [`closeModal`](../youtube-playback-plox.user.js#L15048) | [15048](../youtube-playback-plox.user.js#L15048) |
-| `fn` | [`onSettingsKeyDown`](../youtube-playback-plox.user.js#L15070) | [15070](../youtube-playback-plox.user.js#L15070) |
-| `fn` | [`updateAlertPreview`](../youtube-playback-plox.user.js#L15153) | [15153](../youtube-playback-plox.user.js#L15153) |
-| `fn` | [`getVal`](../youtube-playback-plox.user.js#L15240) | [15240](../youtube-playback-plox.user.js#L15240) |
-| `fn` | [`isChecked`](../youtube-playback-plox.user.js#L15241) | [15241](../youtube-playback-plox.user.js#L15241) |
-| `fn` | [`getVal`](../youtube-playback-plox.user.js#L15330) | [15330](../youtube-playback-plox.user.js#L15330) |
-| `fn` | [`isChecked`](../youtube-playback-plox.user.js#L15331) | [15331](../youtube-playback-plox.user.js#L15331) |
-| `fn` | [`getInnerTubeClientVersion`](../youtube-playback-plox.user.js#L15363) | [15363](../youtube-playback-plox.user.js#L15363) |
-| `fn` | [`idbDiag`](../youtube-playback-plox.user.js#L15392) | [15392](../youtube-playback-plox.user.js#L15392) |
-| `fn` | [`safeModeActive`](../youtube-playback-plox.user.js#L15410) | [15410](../youtube-playback-plox.user.js#L15410) |
-| `fn` | [`activeSessions`](../youtube-playback-plox.user.js#L15411) | [15411](../youtube-playback-plox.user.js#L15411) |
+| `fn` | [`cancelPendingDisplayClear`](../youtube-playback-plox.user.js#L13357) | [13357](../youtube-playback-plox.user.js#L13357) |
+| `fn` | [`scheduleDisplayClear`](../youtube-playback-plox.user.js#L13370) | [13370](../youtube-playback-plox.user.js#L13370) |
 
-## [📢 Notify Seek or Progress](../youtube-playback-plox.user.js#L15525)
-> [Line 15525](../youtube-playback-plox.user.js#L15525)
+## [🖼️ Display Button Helpers](../youtube-playback-plox.user.js#L13379)
+> [Line 13379](../youtube-playback-plox.user.js#L13379)
 
 | Type | Name | Line |
 |---|---|---|
-| `fn` | [`notifySeekOrProgress`](../youtube-playback-plox.user.js#L15527) | [15527](../youtube-playback-plox.user.js#L15527) |
+| `fn` | [`getTimeDisplayMessage`](../youtube-playback-plox.user.js#L13387) | [13387](../youtube-playback-plox.user.js#L13387) |
+| `fn` | [`hasTimeDisplayMessage`](../youtube-playback-plox.user.js#L13396) | [13396](../youtube-playback-plox.user.js#L13396) |
+| `fn` | [`updateDisplayMessage`](../youtube-playback-plox.user.js#L13407) | [13407](../youtube-playback-plox.user.js#L13407) |
+| `fn` | [`showDisplayMessage`](../youtube-playback-plox.user.js#L13434) | [13434](../youtube-playback-plox.user.js#L13434) |
+| `fn` | [`restoreDisplayButtons`](../youtube-playback-plox.user.js#L13452) | [13452](../youtube-playback-plox.user.js#L13452) |
+| `fn` | [`createSplitButtonGroup`](../youtube-playback-plox.user.js#L13483) | [13483](../youtube-playback-plox.user.js#L13483) |
+| `fn` | [`getDisplayContextVideo`](../youtube-playback-plox.user.js#L13508) | [13508](../youtube-playback-plox.user.js#L13508) |
+| `fn` | [`getDisplayContextPlayer`](../youtube-playback-plox.user.js#L13523) | [13523](../youtube-playback-plox.user.js#L13523) |
+| `fn` | [`getPlaybackNotificationKind`](../youtube-playback-plox.user.js#L13538) | [13538](../youtube-playback-plox.user.js#L13538) |
+| `fn` | [`buildPlaybackNotificationMessage`](../youtube-playback-plox.user.js#L13555) | [13555](../youtube-playback-plox.user.js#L13555) |
+| `fn` | [`setupManualSaveButton`](../youtube-playback-plox.user.js#L13593) | [13593](../youtube-playback-plox.user.js#L13593) |
+| `fn` | [`getActiveShortsControlsContainer`](../youtube-playback-plox.user.js#L13653) | [13653](../youtube-playback-plox.user.js#L13653) |
+| `fn` | [`PlaybackDisplayManager`](../youtube-playback-plox.user.js#L13698) | [13698](../youtube-playback-plox.user.js#L13698) |
+| `module` | [`PlaybackDisplayManager`](../youtube-playback-plox.user.js#L13698) | [13698](../youtube-playback-plox.user.js#L13698) |
+| `fn` | [`getDisplayDisposables`](../youtube-playback-plox.user.js#L13720) | [13720](../youtube-playback-plox.user.js#L13720) |
+| `fn` | [`disposeDisplayNode`](../youtube-playback-plox.user.js#L13733) | [13733](../youtube-playback-plox.user.js#L13733) |
+| `fn` | [`getDisplay`](../youtube-playback-plox.user.js#L13740) | [13740](../youtube-playback-plox.user.js#L13740) |
+| `fn` | [`matchesIdentity`](../youtube-playback-plox.user.js#L13750) | [13750](../youtube-playback-plox.user.js#L13750) |
+| `fn` | [`getContextFromVideo`](../youtube-playback-plox.user.js#L13758) | [13758](../youtube-playback-plox.user.js#L13758) |
+| `fn` | [`getFixedTimeMessage`](../youtube-playback-plox.user.js#L13766) | [13766](../youtube-playback-plox.user.js#L13766) |
+| `fn` | [`releasePlayListener`](../youtube-playback-plox.user.js#L13789) | [13789](../youtube-playback-plox.user.js#L13789) |
+| `fn` | [`addPlayClearListener`](../youtube-playback-plox.user.js#L13801) | [13801](../youtube-playback-plox.user.js#L13801) |
+| `fn` | [`handlePlay`](../youtube-playback-plox.user.js#L13804) | [13804](../youtube-playback-plox.user.js#L13804) |
+| `fn` | [`clearMessageContent`](../youtube-playback-plox.user.js#L13814) | [13814](../youtube-playback-plox.user.js#L13814) |
+| `fn` | [`applySavedStateToDisplay`](../youtube-playback-plox.user.js#L13819) | [13819](../youtube-playback-plox.user.js#L13819) |
+| `fn` | [`applyFixedStateToDisplay`](../youtube-playback-plox.user.js#L13842) | [13842](../youtube-playback-plox.user.js#L13842) |
+| `fn` | [`scheduleShortsFrame`](../youtube-playback-plox.user.js#L13862) | [13862](../youtube-playback-plox.user.js#L13862) |
+| `fn` | [`reanchorShortsDisplay`](../youtube-playback-plox.user.js#L13871) | [13871](../youtube-playback-plox.user.js#L13871) |
+| `fn` | [`reattach`](../youtube-playback-plox.user.js#L13880) | [13880](../youtube-playback-plox.user.js#L13880) |
+| `fn` | [`isMobileWatchDisplayFallback`](../youtube-playback-plox.user.js#L13928) | [13928](../youtube-playback-plox.user.js#L13928) |
+| `fn` | [`ensure`](../youtube-playback-plox.user.js#L13942) | [13942](../youtube-playback-plox.user.js#L13942) |
+| `fn` | [`target`](../youtube-playback-plox.user.js#L14055) | [14055](../youtube-playback-plox.user.js#L14055) |
+| `fn` | [`show`](../youtube-playback-plox.user.js#L14115) | [14115](../youtube-playback-plox.user.js#L14115) |
+| `fn` | [`clear`](../youtube-playback-plox.user.js#L14186) | [14186](../youtube-playback-plox.user.js#L14186) |
+| `fn` | [`destroy`](../youtube-playback-plox.user.js#L14208) | [14208](../youtube-playback-plox.user.js#L14208) |
+| `fn` | [`bind`](../youtube-playback-plox.user.js#L14222) | [14222](../youtube-playback-plox.user.js#L14222) |
+| `fn` | [`release`](../youtube-playback-plox.user.js#L14226) | [14226](../youtube-playback-plox.user.js#L14226) |
+| `fn` | [`syncFixedTime`](../youtube-playback-plox.user.js#L14233) | [14233](../youtube-playback-plox.user.js#L14233) |
+| `fn` | [`syncSavedState`](../youtube-playback-plox.user.js#L14251) | [14251](../youtube-playback-plox.user.js#L14251) |
+| `fn` | [`startShortsPanelObserver`](../youtube-playback-plox.user.js#L14265) | [14265](../youtube-playback-plox.user.js#L14265) |
+| `fn` | [`stopShortsPanelObserver`](../youtube-playback-plox.user.js#L14313) | [14313](../youtube-playback-plox.user.js#L14313) |
 
-## [🎵 Video Selection](../youtube-playback-plox.user.js#L15583)
-> [Line 15583](../youtube-playback-plox.user.js#L15583)
-
-| Type | Name | Line |
-|---|---|---|
-| `fn` | [`toggleManagementMode`](../youtube-playback-plox.user.js#L15598) | [15598](../youtube-playback-plox.user.js#L15598) |
-| `fn` | [`buildSkipParts`](../youtube-playback-plox.user.js#L15617) | [15617](../youtube-playback-plox.user.js#L15617) |
-| `fn` | [`updateFooterButtons`](../youtube-playback-plox.user.js#L15631) | [15631](../youtube-playback-plox.user.js#L15631) |
-| `fn` | [`getCurrentlyOpenFooterMenu`](../youtube-playback-plox.user.js#L15708) | [15708](../youtube-playback-plox.user.js#L15708) |
-| `fn` | [`setCurrentlyOpenFooterMenu`](../youtube-playback-plox.user.js#L15715) | [15715](../youtube-playback-plox.user.js#L15715) |
-| `fn` | [`createFooterActionMenu`](../youtube-playback-plox.user.js#L15757) | [15757](../youtube-playback-plox.user.js#L15757) |
-| `fn` | [`onOutsideClick`](../youtube-playback-plox.user.js#L15787) | [15787](../youtube-playback-plox.user.js#L15787) |
-| `fn` | [`closeMenu`](../youtube-playback-plox.user.js#L15791) | [15791](../youtube-playback-plox.user.js#L15791) |
-| `fn` | [`openMenu`](../youtube-playback-plox.user.js#L15800) | [15800](../youtube-playback-plox.user.js#L15800) |
-| `fn` | [`closeImportMenu`](../youtube-playback-plox.user.js#L15896) | [15896](../youtube-playback-plox.user.js#L15896) |
-| `fn` | [`onImportOutsideClick`](../youtube-playback-plox.user.js#L15905) | [15905](../youtube-playback-plox.user.js#L15905) |
-| `fn` | [`refreshPlaylistState`](../youtube-playback-plox.user.js#L16307) | [16307](../youtube-playback-plox.user.js#L16307) |
-| `fn` | [`updateManagementFooterState`](../youtube-playback-plox.user.js#L16369) | [16369](../youtube-playback-plox.user.js#L16369) |
-| `fn` | [`togglePlaylistCreationMode`](../youtube-playback-plox.user.js#L16399) | [16399](../youtube-playback-plox.user.js#L16399) |
-| `fn` | [`copyToClipboard`](../youtube-playback-plox.user.js#L16418) | [16418](../youtube-playback-plox.user.js#L16418) |
-| `fn` | [`showSuccess`](../youtube-playback-plox.user.js#L16431) | [16431](../youtube-playback-plox.user.js#L16431) |
-| `fn` | [`syncSelectionCheckboxes`](../youtube-playback-plox.user.js#L16512) | [16512](../youtube-playback-plox.user.js#L16512) |
-| `fn` | [`createClearSelectionButton`](../youtube-playback-plox.user.js#L16525) | [16525](../youtube-playback-plox.user.js#L16525) |
-| `fn` | [`toggleVideoSelection`](../youtube-playback-plox.user.js#L16543) | [16543](../youtube-playback-plox.user.js#L16543) |
-
-## [📺 Video Observer & Processing Manager](../youtube-playback-plox.user.js#L16575)
-> [Line 16575](../youtube-playback-plox.user.js#L16575)
-
-| Type | Name | Line |
-|---|---|---|
-| `fn` | [`RouteContextResolver`](../youtube-playback-plox.user.js#L16581) | [16581](../youtube-playback-plox.user.js#L16581) |
-| `module` | [`RouteContextResolver`](../youtube-playback-plox.user.js#L16581) | [16581](../youtube-playback-plox.user.js#L16581) |
-| `fn` | [`isMiniplayerBlockingPreview`](../youtube-playback-plox.user.js#L16582) | [16582](../youtube-playback-plox.user.js#L16582) |
-| `module` | [`CONTEXTS`](../youtube-playback-plox.user.js#L16591) | [16591](../youtube-playback-plox.user.js#L16591) |
-| `fn` | [`getContextRoot`](../youtube-playback-plox.user.js#L16606) | [16606](../youtube-playback-plox.user.js#L16606) |
-| `fn` | [`getContextRoots`](../youtube-playback-plox.user.js#L16639) | [16639](../youtube-playback-plox.user.js#L16639) |
-| `fn` | [`computeContextScore`](../youtube-playback-plox.user.js#L16661) | [16661](../youtube-playback-plox.user.js#L16661) |
-| `fn` | [`resolveContext`](../youtube-playback-plox.user.js#L16678) | [16678](../youtube-playback-plox.user.js#L16678) |
-| `fn` | [`getIneligibilityReason`](../youtube-playback-plox.user.js#L16713) | [16713](../youtube-playback-plox.user.js#L16713) |
-| `fn` | [`canProcessContext`](../youtube-playback-plox.user.js#L16738) | [16738](../youtube-playback-plox.user.js#L16738) |
-| `fn` | [`isContextLocked`](../youtube-playback-plox.user.js#L16740) | [16740](../youtube-playback-plox.user.js#L16740) |
-| `fn` | [`SessionTelemetry`](../youtube-playback-plox.user.js#L16764) | [16764](../youtube-playback-plox.user.js#L16764) |
-| `module` | [`SessionTelemetry`](../youtube-playback-plox.user.js#L16764) | [16764](../youtube-playback-plox.user.js#L16764) |
-| `fn` | [`emit`](../youtube-playback-plox.user.js#L16766) | [16766](../youtube-playback-plox.user.js#L16766) |
-| `fn` | [`logRoutingDecision`](../youtube-playback-plox.user.js#L16789) | [16789](../youtube-playback-plox.user.js#L16789) |
-| `fn` | [`shouldDropVideoEvent`](../youtube-playback-plox.user.js#L16798) | [16798](../youtube-playback-plox.user.js#L16798) |
-| `fn` | [`FailSafeManager`](../youtube-playback-plox.user.js#L16807) | [16807](../youtube-playback-plox.user.js#L16807) |
-| `module` | [`FailSafeManager`](../youtube-playback-plox.user.js#L16807) | [16807](../youtube-playback-plox.user.js#L16807) |
-| `fn` | [`prune`](../youtube-playback-plox.user.js#L16818) | [16818](../youtube-playback-plox.user.js#L16818) |
-| `fn` | [`getTotal`](../youtube-playback-plox.user.js#L16823) | [16823](../youtube-playback-plox.user.js#L16823) |
-| `fn` | [`track`](../youtube-playback-plox.user.js#L16828) | [16828](../youtube-playback-plox.user.js#L16828) |
-| `fn` | [`note`](../youtube-playback-plox.user.js#L16848) | [16848](../youtube-playback-plox.user.js#L16848) |
-| `fn` | [`maybeExit`](../youtube-playback-plox.user.js#L16852) | [16852](../youtube-playback-plox.user.js#L16852) |
-| `fn` | [`SessionFallbackManager`](../youtube-playback-plox.user.js#L16870) | [16870](../youtube-playback-plox.user.js#L16870) |
-| `module` | [`SessionFallbackManager`](../youtube-playback-plox.user.js#L16870) | [16870](../youtube-playback-plox.user.js#L16870) |
-| `fn` | [`clear`](../youtube-playback-plox.user.js#L16872) | [16872](../youtube-playback-plox.user.js#L16872) |
-| `fn` | [`ensureForSession`](../youtube-playback-plox.user.js#L16880) | [16880](../youtube-playback-plox.user.js#L16880) |
-
-## [📡 Video Observer Manager](../youtube-playback-plox.user.js#L16930)
-> [Line 16930](../youtube-playback-plox.user.js#L16930)
+## [🍞 Toasts](../youtube-playback-plox.user.js#L14340)
+> [Line 14340](../youtube-playback-plox.user.js#L14340)
 
 | Type | Name | Line |
 |---|---|---|
-| `fn` | [`VideoObserverManager`](../youtube-playback-plox.user.js#L16943) | [16943](../youtube-playback-plox.user.js#L16943) |
-| `module` | [`VideoObserverManager`](../youtube-playback-plox.user.js#L16943) | [16943](../youtube-playback-plox.user.js#L16943) |
-| `fn` | [`resetSessionAndEnqueue`](../youtube-playback-plox.user.js#L16965) | [16965](../youtube-playback-plox.user.js#L16965) |
-| `fn` | [`processMutationsForVideo`](../youtube-playback-plox.user.js#L16985) | [16985](../youtube-playback-plox.user.js#L16985) |
-| `fn` | [`processBatch`](../youtube-playback-plox.user.js#L17013) | [17013](../youtube-playback-plox.user.js#L17013) |
-| `fn` | [`ensurePreviewWatchdog`](../youtube-playback-plox.user.js#L17060) | [17060](../youtube-playback-plox.user.js#L17060) |
-| `fn` | [`clearWatchPlayerWait`](../youtube-playback-plox.user.js#L17093) | [17093](../youtube-playback-plox.user.js#L17093) |
-| `fn` | [`waitForWatchPlayerReactive`](../youtube-playback-plox.user.js#L17115) | [17115](../youtube-playback-plox.user.js#L17115) |
-| `fn` | [`tryProcess`](../youtube-playback-plox.user.js#L17135) | [17135](../youtube-playback-plox.user.js#L17135) |
-| `fn` | [`bootstrap`](../youtube-playback-plox.user.js#L17191) | [17191](../youtube-playback-plox.user.js#L17191) |
-| `fn` | [`scheduleAdRecovery`](../youtube-playback-plox.user.js#L17259) | [17259](../youtube-playback-plox.user.js#L17259) |
-| `fn` | [`cleanup`](../youtube-playback-plox.user.js#L17269) | [17269](../youtube-playback-plox.user.js#L17269) |
-| `fn` | [`onAdWait`](../youtube-playback-plox.user.js#L17280) | [17280](../youtube-playback-plox.user.js#L17280) |
-| `fn` | [`enqueueVideo`](../youtube-playback-plox.user.js#L17312) | [17312](../youtube-playback-plox.user.js#L17312) |
-| `fn` | [`enqueueWithResolver`](../youtube-playback-plox.user.js#L17360) | [17360](../youtube-playback-plox.user.js#L17360) |
-| `fn` | [`requeueMiniplayer`](../youtube-playback-plox.user.js#L17371) | [17371](../youtube-playback-plox.user.js#L17371) |
-| `fn` | [`initObservers`](../youtube-playback-plox.user.js#L17395) | [17395](../youtube-playback-plox.user.js#L17395) |
-| `fn` | [`clearPlayerCache`](../youtube-playback-plox.user.js#L17521) | [17521](../youtube-playback-plox.user.js#L17521) |
-| `fn` | [`cleanup`](../youtube-playback-plox.user.js#L17745) | [17745](../youtube-playback-plox.user.js#L17745) |
-| `fn` | [`clearCache`](../youtube-playback-plox.user.js#L17786) | [17786](../youtube-playback-plox.user.js#L17786) |
+| `fn` | [`disposeToastRuntime`](../youtube-playback-plox.user.js#L14352) | [14352](../youtube-playback-plox.user.js#L14352) |
+| `fn` | [`registerToastRuntime`](../youtube-playback-plox.user.js#L14380) | [14380](../youtube-playback-plox.user.js#L14380) |
+| `fn` | [`cleanup`](../youtube-playback-plox.user.js#L14381) | [14381](../youtube-playback-plox.user.js#L14381) |
+| `fn` | [`createToastContainer`](../youtube-playback-plox.user.js#L14397) | [14397](../youtube-playback-plox.user.js#L14397) |
+| `fn` | [`fadeAndRemoveToast`](../youtube-playback-plox.user.js#L14430) | [14430](../youtube-playback-plox.user.js#L14430) |
+| `fn` | [`onTransitionEnd`](../youtube-playback-plox.user.js#L14451) | [14451](../youtube-playback-plox.user.js#L14451) |
+| `fn` | [`cleanup`](../youtube-playback-plox.user.js#L14475) | [14475](../youtube-playback-plox.user.js#L14475) |
+| `fn` | [`showFloatingToast`](../youtube-playback-plox.user.js#L14499) | [14499](../youtube-playback-plox.user.js#L14499) |
 
-## [Processing Functions](../youtube-playback-plox.user.js#L17816)
-> [Line 17816](../youtube-playback-plox.user.js#L17816)
+## [⚙️ Settings UI Rendering Helpers](../youtube-playback-plox.user.js#L14657)
+> [Line 14657](../youtube-playback-plox.user.js#L14657)
 
 | Type | Name | Line |
 |---|---|---|
-| `fn` | [`isSessionStale`](../youtube-playback-plox.user.js#L17833) | [17833](../youtube-playback-plox.user.js#L17833) |
-| `fn` | [`scheduleIdMismatchRetry`](../youtube-playback-plox.user.js#L17859) | [17859](../youtube-playback-plox.user.js#L17859) |
-| `fn` | [`createSessionTimeout`](../youtube-playback-plox.user.js#L17903) | [17903](../youtube-playback-plox.user.js#L17903) |
-| `fn` | [`clearSessionTimeouts`](../youtube-playback-plox.user.js#L17930) | [17930](../youtube-playback-plox.user.js#L17930) |
-| `fn` | [`SessionOrchestrator`](../youtube-playback-plox.user.js#L17940) | [17940](../youtube-playback-plox.user.js#L17940) |
-| `module` | [`SessionOrchestrator`](../youtube-playback-plox.user.js#L17940) | [17940](../youtube-playback-plox.user.js#L17940) |
-| `fn` | [`clearPendingRecovery`](../youtube-playback-plox.user.js#L17960) | [17960](../youtube-playback-plox.user.js#L17960) |
-| `fn` | [`buildSessionId`](../youtube-playback-plox.user.js#L17965) | [17965](../youtube-playback-plox.user.js#L17965) |
-| `fn` | [`buildIdentityKey`](../youtube-playback-plox.user.js#L17970) | [17970](../youtube-playback-plox.user.js#L17970) |
-| `fn` | [`canTransition`](../youtube-playback-plox.user.js#L17977) | [17977](../youtube-playback-plox.user.js#L17977) |
-| `fn` | [`transitionState`](../youtube-playback-plox.user.js#L17983) | [17983](../youtube-playback-plox.user.js#L17983) |
-| `fn` | [`startSession`](../youtube-playback-plox.user.js#L18001) | [18001](../youtube-playback-plox.user.js#L18001) |
-| `fn` | [`finalizeSession`](../youtube-playback-plox.user.js#L18099) | [18099](../youtube-playback-plox.user.js#L18099) |
-| `fn` | [`handoffSession`](../youtube-playback-plox.user.js#L18163) | [18163](../youtube-playback-plox.user.js#L18163) |
-| `fn` | [`shouldSkipResumeForActivePlayback`](../youtube-playback-plox.user.js#L18209) | [18209](../youtube-playback-plox.user.js#L18209) |
-| `fn` | [`isAwaitingFirstPlayback`](../youtube-playback-plox.user.js#L18241) | [18241](../youtube-playback-plox.user.js#L18241) |
-| `fn` | [`isProgressInCompletionZone`](../youtube-playback-plox.user.js#L18260) | [18260](../youtube-playback-plox.user.js#L18260) |
-| `fn` | [`finishPercent`](../youtube-playback-plox.user.js#L18264) | [18264](../youtube-playback-plox.user.js#L18264) |
-| `fn` | [`isPlayerReportingEnd`](../youtube-playback-plox.user.js#L18277) | [18277](../youtube-playback-plox.user.js#L18277) |
-| `fn` | [`isResumeAtCompletionZone`](../youtube-playback-plox.user.js#L18294) | [18294](../youtube-playback-plox.user.js#L18294) |
-| `fn` | [`finishPercent`](../youtube-playback-plox.user.js#L18305) | [18305](../youtube-playback-plox.user.js#L18305) |
-| `fn` | [`stopAllSessions`](../youtube-playback-plox.user.js#L18317) | [18317](../youtube-playback-plox.user.js#L18317) |
-| `fn` | [`absorbSaveResult`](../youtube-playback-plox.user.js#L18350) | [18350](../youtube-playback-plox.user.js#L18350) |
-| `fn` | [`startProcessingSession`](../youtube-playback-plox.user.js#L18364) | [18364](../youtube-playback-plox.user.js#L18364) |
-| `fn` | [`fastPlaylistId`](../youtube-playback-plox.user.js#L18439) | [18439](../youtube-playback-plox.user.js#L18439) |
-| `fn` | [`handleNaturalEnd`](../youtube-playback-plox.user.js#L18464) | [18464](../youtube-playback-plox.user.js#L18464) |
-| `fn` | [`persistCompletion`](../youtube-playback-plox.user.js#L18473) | [18473](../youtube-playback-plox.user.js#L18473) |
-| `fn` | [`handleSeekingForGradient`](../youtube-playback-plox.user.js#L18504) | [18504](../youtube-playback-plox.user.js#L18504) |
-| `fn` | [`handleSeekedForGradient`](../youtube-playback-plox.user.js#L18514) | [18514](../youtube-playback-plox.user.js#L18514) |
-| `fn` | [`canValidateStandalone`](../youtube-playback-plox.user.js#L18653) | [18653](../youtube-playback-plox.user.js#L18653) |
-| `fn` | [`sessionTick`](../youtube-playback-plox.user.js#L18678) | [18678](../youtube-playback-plox.user.js#L18678) |
-| `fn` | [`isHiddenGhost`](../youtube-playback-plox.user.js#L18812) | [18812](../youtube-playback-plox.user.js#L18812) |
-| `module` | [`PROCESS_MEDIA_VIDEO_CONFIG`](../youtube-playback-plox.user.js#L19023) | [19023](../youtube-playback-plox.user.js#L19023) |
-| `fn` | [`helperVideoId`](../youtube-playback-plox.user.js#L19136) | [19136](../youtube-playback-plox.user.js#L19136) |
-| `fn` | [`processMediaVideo`](../youtube-playback-plox.user.js#L19251) | [19251](../youtube-playback-plox.user.js#L19251) |
+| `fn` | [`renderLanguageSection`](../youtube-playback-plox.user.js#L14660) | [14660](../youtube-playback-plox.user.js#L14660) |
 
-## [PlaybackController](../youtube-playback-plox.user.js#L19306)
-> [Line 19306](../youtube-playback-plox.user.js#L19306)
+## [🗂️ Settings Schema - Data-Driven UI](../youtube-playback-plox.user.js#L14704)
+> [Line 14704](../youtube-playback-plox.user.js#L14704)
 
 | Type | Name | Line |
 |---|---|---|
-| `fn` | [`mapLiveAbsoluteToWindow`](../youtube-playback-plox.user.js#L19321) | [19321](../youtube-playback-plox.user.js#L19321) |
-| `fn` | [`applySeek`](../youtube-playback-plox.user.js#L19347) | [19347](../youtube-playback-plox.user.js#L19347) |
-| `fn` | [`getExpectedDuration`](../youtube-playback-plox.user.js#L19402) | [19402](../youtube-playback-plox.user.js#L19402) |
-| `fn` | [`isReady`](../youtube-playback-plox.user.js#L19419) | [19419](../youtube-playback-plox.user.js#L19419) |
-| `fn` | [`removeMetadataListener`](../youtube-playback-plox.user.js#L19443) | [19443](../youtube-playback-plox.user.js#L19443) |
-| `fn` | [`removeCanPlayListener`](../youtube-playback-plox.user.js#L19444) | [19444](../youtube-playback-plox.user.js#L19444) |
-| `fn` | [`removeAbortListener`](../youtube-playback-plox.user.js#L19445) | [19445](../youtube-playback-plox.user.js#L19445) |
-| `fn` | [`cleanup`](../youtube-playback-plox.user.js#L19446) | [19446](../youtube-playback-plox.user.js#L19446) |
-| `fn` | [`rejectAsStale`](../youtube-playback-plox.user.js#L19452) | [19452](../youtube-playback-plox.user.js#L19452) |
-| `fn` | [`onReady`](../youtube-playback-plox.user.js#L19456) | [19456](../youtube-playback-plox.user.js#L19456) |
-| `fn` | [`onAbort`](../youtube-playback-plox.user.js#L19465) | [19465](../youtube-playback-plox.user.js#L19465) |
-| `fn` | [`restoreThrottleMarker`](../youtube-playback-plox.user.js#L19683) | [19683](../youtube-playback-plox.user.js#L19683) |
-| `fn` | [`readApiNumber`](../youtube-playback-plox.user.js#L19698) | [19698](../youtube-playback-plox.user.js#L19698) |
-| `fn` | [`cooldownElapsed`](../youtube-playback-plox.user.js#L19853) | [19853](../youtube-playback-plox.user.js#L19853) |
+| `fn` | [`getSchemaField`](../youtube-playback-plox.user.js#L14744) | [14744](../youtube-playback-plox.user.js#L14744) |
+| `fn` | [`getSchemaFieldsBySection`](../youtube-playback-plox.user.js#L14750) | [14750](../youtube-playback-plox.user.js#L14750) |
+| `fn` | [`createFormField`](../youtube-playback-plox.user.js#L14758) | [14758](../youtube-playback-plox.user.js#L14758) |
+| `fn` | [`renderFields`](../youtube-playback-plox.user.js#L14804) | [14804](../youtube-playback-plox.user.js#L14804) |
+| `fn` | [`renderGeneralSettingSection`](../youtube-playback-plox.user.js#L14808) | [14808](../youtube-playback-plox.user.js#L14808) |
+| `fn` | [`renderManualSavingOptionsSection`](../youtube-playback-plox.user.js#L14811) | [14811](../youtube-playback-plox.user.js#L14811) |
+| `fn` | [`renderAutomaticSavingOptionsSection`](../youtube-playback-plox.user.js#L14827) | [14827](../youtube-playback-plox.user.js#L14827) |
+| `fn` | [`renderNotificationSettingsSection`](../youtube-playback-plox.user.js#L14836) | [14836](../youtube-playback-plox.user.js#L14836) |
+| `fn` | [`renderAutoCleanupSection`](../youtube-playback-plox.user.js#L14866) | [14866](../youtube-playback-plox.user.js#L14866) |
+| `fn` | [`renderGitHubBackupSection`](../youtube-playback-plox.user.js#L14880) | [14880](../youtube-playback-plox.user.js#L14880) |
+| `fn` | [`renderTabContent`](../youtube-playback-plox.user.js#L14884) | [14884](../youtube-playback-plox.user.js#L14884) |
 
-## [📋 Get Cascaded Video Info](../youtube-playback-plox.user.js#L20004)
-> [Line 20004](../youtube-playback-plox.user.js#L20004)
+## [⚙️ Settings UI](../youtube-playback-plox.user.js#L15022)
+> [Line 15022](../youtube-playback-plox.user.js#L15022)
 
 | Type | Name | Line |
 |---|---|---|
-| `fn` | [`getInnerTubeConfig`](../youtube-playback-plox.user.js#L20041) | [20041](../youtube-playback-plox.user.js#L20041) |
-| `fn` | [`fetchInnerTubeJson`](../youtube-playback-plox.user.js#L20056) | [20056](../youtube-playback-plox.user.js#L20056) |
-| `fn` | [`fetchShortsViews`](../youtube-playback-plox.user.js#L20096) | [20096](../youtube-playback-plox.user.js#L20096) |
-| `fn` | [`fetchPlaylistTitle`](../youtube-playback-plox.user.js#L20109) | [20109](../youtube-playback-plox.user.js#L20109) |
-| `fn` | [`getCascadedVideoInfo`](../youtube-playback-plox.user.js#L20119) | [20119](../youtube-playback-plox.user.js#L20119) |
-| `fn` | [`finalizeInfo`](../youtube-playback-plox.user.js#L20164) | [20164](../youtube-playback-plox.user.js#L20164) |
+| `fn` | [`showSettingsUI`](../youtube-playback-plox.user.js#L15025) | [15025](../youtube-playback-plox.user.js#L15025) |
+| `fn` | [`closeModal`](../youtube-playback-plox.user.js#L15056) | [15056](../youtube-playback-plox.user.js#L15056) |
+| `fn` | [`onSettingsKeyDown`](../youtube-playback-plox.user.js#L15078) | [15078](../youtube-playback-plox.user.js#L15078) |
+| `fn` | [`updateAlertPreview`](../youtube-playback-plox.user.js#L15161) | [15161](../youtube-playback-plox.user.js#L15161) |
+| `fn` | [`getVal`](../youtube-playback-plox.user.js#L15248) | [15248](../youtube-playback-plox.user.js#L15248) |
+| `fn` | [`isChecked`](../youtube-playback-plox.user.js#L15249) | [15249](../youtube-playback-plox.user.js#L15249) |
+| `fn` | [`getVal`](../youtube-playback-plox.user.js#L15338) | [15338](../youtube-playback-plox.user.js#L15338) |
+| `fn` | [`isChecked`](../youtube-playback-plox.user.js#L15339) | [15339](../youtube-playback-plox.user.js#L15339) |
+| `fn` | [`getInnerTubeClientVersion`](../youtube-playback-plox.user.js#L15371) | [15371](../youtube-playback-plox.user.js#L15371) |
+| `fn` | [`idbDiag`](../youtube-playback-plox.user.js#L15400) | [15400](../youtube-playback-plox.user.js#L15400) |
+| `fn` | [`safeModeActive`](../youtube-playback-plox.user.js#L15418) | [15418](../youtube-playback-plox.user.js#L15418) |
+| `fn` | [`activeSessions`](../youtube-playback-plox.user.js#L15419) | [15419](../youtube-playback-plox.user.js#L15419) |
 
-## [📂 Sort UI](../youtube-playback-plox.user.js#L20553)
-> [Line 20553](../youtube-playback-plox.user.js#L20553)
-
-| Type | Name | Line |
-|---|---|---|
-| `fn` | [`createCustomDropdown`](../youtube-playback-plox.user.js#L20571) | [20571](../youtube-playback-plox.user.js#L20571) |
-| `fn` | [`findOption`](../youtube-playback-plox.user.js#L20582) | [20582](../youtube-playback-plox.user.js#L20582) |
-| `fn` | [`openList`](../youtube-playback-plox.user.js#L20658) | [20658](../youtube-playback-plox.user.js#L20658) |
-| `fn` | [`closeList`](../youtube-playback-plox.user.js#L20674) | [20674](../youtube-playback-plox.user.js#L20674) |
-| `fn` | [`onOutsideClick`](../youtube-playback-plox.user.js#L20682) | [20682](../youtube-playback-plox.user.js#L20682) |
-| `fn` | [`createSortSelector`](../youtube-playback-plox.user.js#L20699) | [20699](../youtube-playback-plox.user.js#L20699) |
-| `fn` | [`updateActive`](../youtube-playback-plox.user.js#L20702) | [20702](../youtube-playback-plox.user.js#L20702) |
-
-## [📂 Filters UI](../youtube-playback-plox.user.js#L20755)
-> [Line 20755](../youtube-playback-plox.user.js#L20755)
+## [📢 Notify Seek or Progress](../youtube-playback-plox.user.js#L15533)
+> [Line 15533](../youtube-playback-plox.user.js#L15533)
 
 | Type | Name | Line |
 |---|---|---|
-| `fn` | [`createFilterSelector`](../youtube-playback-plox.user.js#L20764) | [20764](../youtube-playback-plox.user.js#L20764) |
-| `fn` | [`updateActive`](../youtube-playback-plox.user.js#L20767) | [20767](../youtube-playback-plox.user.js#L20767) |
-| `fn` | [`createRangeFilter`](../youtube-playback-plox.user.js#L20812) | [20812](../youtube-playback-plox.user.js#L20812) |
-| `fn` | [`isDefault`](../youtube-playback-plox.user.js#L20815) | [20815](../youtube-playback-plox.user.js#L20815) |
-| `fn` | [`getProgressIcon`](../youtube-playback-plox.user.js#L20821) | [20821](../youtube-playback-plox.user.js#L20821) |
-| `fn` | [`updateActive`](../youtube-playback-plox.user.js#L20842) | [20842](../youtube-playback-plox.user.js#L20842) |
-| `fn` | [`updateFromInputs`](../youtube-playback-plox.user.js#L20963) | [20963](../youtube-playback-plox.user.js#L20963) |
-| `fn` | [`createSearchInput`](../youtube-playback-plox.user.js#L21018) | [21018](../youtube-playback-plox.user.js#L21018) |
+| `fn` | [`notifySeekOrProgress`](../youtube-playback-plox.user.js#L15535) | [15535](../youtube-playback-plox.user.js#L15535) |
 
-## [📂 Video List UI](../youtube-playback-plox.user.js#L21043)
-> [Line 21043](../youtube-playback-plox.user.js#L21043)
+## [🎵 Video Selection](../youtube-playback-plox.user.js#L15591)
+> [Line 15591](../youtube-playback-plox.user.js#L15591)
 
 | Type | Name | Line |
 |---|---|---|
-| `fn` | [`acquireBodyOverflow`](../youtube-playback-plox.user.js#L21071) | [21071](../youtube-playback-plox.user.js#L21071) |
-| `fn` | [`releaseBodyOverflow`](../youtube-playback-plox.user.js#L21085) | [21085](../youtube-playback-plox.user.js#L21085) |
-| `fn` | [`getVirtualScrollerVideoItems`](../youtube-playback-plox.user.js#L21151) | [21151](../youtube-playback-plox.user.js#L21151) |
-| `fn` | [`batchLoadStorageData`](../youtube-playback-plox.user.js#L21180) | [21180](../youtube-playback-plox.user.js#L21180) |
+| `fn` | [`toggleManagementMode`](../youtube-playback-plox.user.js#L15606) | [15606](../youtube-playback-plox.user.js#L15606) |
+| `fn` | [`buildSkipParts`](../youtube-playback-plox.user.js#L15625) | [15625](../youtube-playback-plox.user.js#L15625) |
+| `fn` | [`updateFooterButtons`](../youtube-playback-plox.user.js#L15639) | [15639](../youtube-playback-plox.user.js#L15639) |
+| `fn` | [`getCurrentlyOpenFooterMenu`](../youtube-playback-plox.user.js#L15716) | [15716](../youtube-playback-plox.user.js#L15716) |
+| `fn` | [`setCurrentlyOpenFooterMenu`](../youtube-playback-plox.user.js#L15723) | [15723](../youtube-playback-plox.user.js#L15723) |
+| `fn` | [`createFooterActionMenu`](../youtube-playback-plox.user.js#L15765) | [15765](../youtube-playback-plox.user.js#L15765) |
+| `fn` | [`onOutsideClick`](../youtube-playback-plox.user.js#L15795) | [15795](../youtube-playback-plox.user.js#L15795) |
+| `fn` | [`closeMenu`](../youtube-playback-plox.user.js#L15799) | [15799](../youtube-playback-plox.user.js#L15799) |
+| `fn` | [`openMenu`](../youtube-playback-plox.user.js#L15808) | [15808](../youtube-playback-plox.user.js#L15808) |
+| `fn` | [`closeImportMenu`](../youtube-playback-plox.user.js#L15904) | [15904](../youtube-playback-plox.user.js#L15904) |
+| `fn` | [`onImportOutsideClick`](../youtube-playback-plox.user.js#L15913) | [15913](../youtube-playback-plox.user.js#L15913) |
+| `fn` | [`refreshPlaylistState`](../youtube-playback-plox.user.js#L16315) | [16315](../youtube-playback-plox.user.js#L16315) |
+| `fn` | [`updateManagementFooterState`](../youtube-playback-plox.user.js#L16377) | [16377](../youtube-playback-plox.user.js#L16377) |
+| `fn` | [`togglePlaylistCreationMode`](../youtube-playback-plox.user.js#L16407) | [16407](../youtube-playback-plox.user.js#L16407) |
+| `fn` | [`copyToClipboard`](../youtube-playback-plox.user.js#L16426) | [16426](../youtube-playback-plox.user.js#L16426) |
+| `fn` | [`showSuccess`](../youtube-playback-plox.user.js#L16439) | [16439](../youtube-playback-plox.user.js#L16439) |
+| `fn` | [`syncSelectionCheckboxes`](../youtube-playback-plox.user.js#L16520) | [16520](../youtube-playback-plox.user.js#L16520) |
+| `fn` | [`createClearSelectionButton`](../youtube-playback-plox.user.js#L16533) | [16533](../youtube-playback-plox.user.js#L16533) |
+| `fn` | [`toggleVideoSelection`](../youtube-playback-plox.user.js#L16551) | [16551](../youtube-playback-plox.user.js#L16551) |
 
-## [📁 Update Video List](../youtube-playback-plox.user.js#L21221)
-> [Line 21221](../youtube-playback-plox.user.js#L21221)
-
-| Type | Name | Line |
-|---|---|---|
-| `fn` | [`getSortValue`](../youtube-playback-plox.user.js#L21228) | [21228](../youtube-playback-plox.user.js#L21228) |
-| `fn` | [`prog`](../youtube-playback-plox.user.js#L21240) | [21240](../youtube-playback-plox.user.js#L21240) |
-| `fn` | [`prog`](../youtube-playback-plox.user.js#L21244) | [21244](../youtube-playback-plox.user.js#L21244) |
-| `fn` | [`showLoadingState`](../youtube-playback-plox.user.js#L21261) | [21261](../youtube-playback-plox.user.js#L21261) |
-| `fn` | [`loadVideoItems`](../youtube-playback-plox.user.js#L21324) | [21324](../youtube-playback-plox.user.js#L21324) |
-| `fn` | [`resolvePlaylistTitles`](../youtube-playback-plox.user.js#L21348) | [21348](../youtube-playback-plox.user.js#L21348) |
-| `fn` | [`filterItems`](../youtube-playback-plox.user.js#L21380) | [21380](../youtube-playback-plox.user.js#L21380) |
-| `fn` | [`buildVirtualItems`](../youtube-playback-plox.user.js#L21424) | [21424](../youtube-playback-plox.user.js#L21424) |
-| `fn` | [`flushRowChunk`](../youtube-playback-plox.user.js#L21436) | [21436](../youtube-playback-plox.user.js#L21436) |
-| `fn` | [`headerTitle`](../youtube-playback-plox.user.js#L21457) | [21457](../youtube-playback-plox.user.js#L21457) |
-| `fn` | [`showEmptyState`](../youtube-playback-plox.user.js#L21487) | [21487](../youtube-playback-plox.user.js#L21487) |
-| `fn` | [`showListLoadErrorState`](../youtube-playback-plox.user.js#L21520) | [21520](../youtube-playback-plox.user.js#L21520) |
-| `fn` | [`updateVirtualScroller`](../youtube-playback-plox.user.js#L21541) | [21541](../youtube-playback-plox.user.js#L21541) |
-| `fn` | [`initVirtualScroller`](../youtube-playback-plox.user.js#L21571) | [21571](../youtube-playback-plox.user.js#L21571) |
-| `fn` | [`itemWidth`](../youtube-playback-plox.user.js#L21617) | [21617](../youtube-playback-plox.user.js#L21617) |
-| `fn` | [`resolveGridCols`](../youtube-playback-plox.user.js#L21692) | [21692](../youtube-playback-plox.user.js#L21692) |
-| `fn` | [`destroyVirtualScroller`](../youtube-playback-plox.user.js#L21705) | [21705](../youtube-playback-plox.user.js#L21705) |
-| `fn` | [`disconnectVirtualScrollerObserver`](../youtube-playback-plox.user.js#L21719) | [21719](../youtube-playback-plox.user.js#L21719) |
-| `fn` | [`connectResizeObserver`](../youtube-playback-plox.user.js#L21734) | [21734](../youtube-playback-plox.user.js#L21734) |
-| `fn` | [`updateVideoList`](../youtube-playback-plox.user.js#L21767) | [21767](../youtube-playback-plox.user.js#L21767) |
-| `fn` | [`isCurrentRender`](../youtube-playback-plox.user.js#L21772) | [21772](../youtube-playback-plox.user.js#L21772) |
-| `fn` | [`requestVideoListUpdate`](../youtube-playback-plox.user.js#L21858) | [21858](../youtube-playback-plox.user.js#L21858) |
-| `fn` | [`closeModalVideos`](../youtube-playback-plox.user.js#L21869) | [21869](../youtube-playback-plox.user.js#L21869) |
-| `fn` | [`formatBytes`](../youtube-playback-plox.user.js#L21949) | [21949](../youtube-playback-plox.user.js#L21949) |
-| `fn` | [`calculateScriptStorageUsage`](../youtube-playback-plox.user.js#L21966) | [21966](../youtube-playback-plox.user.js#L21966) |
-| `fn` | [`updateStorageUsageIndicator`](../youtube-playback-plox.user.js#L21994) | [21994](../youtube-playback-plox.user.js#L21994) |
-
-## [🔘 Floating Button](../youtube-playback-plox.user.js#L22129)
-> [Line 22129](../youtube-playback-plox.user.js#L22129)
+## [📺 Video Observer & Processing Manager](../youtube-playback-plox.user.js#L16583)
+> [Line 16583](../youtube-playback-plox.user.js#L16583)
 
 | Type | Name | Line |
 |---|---|---|
-| `fn` | [`createFloatingButton`](../youtube-playback-plox.user.js#L22132) | [22132](../youtube-playback-plox.user.js#L22132) |
-| `fn` | [`updateVisibility`](../youtube-playback-plox.user.js#L22147) | [22147](../youtube-playback-plox.user.js#L22147) |
+| `fn` | [`RouteContextResolver`](../youtube-playback-plox.user.js#L16589) | [16589](../youtube-playback-plox.user.js#L16589) |
+| `module` | [`RouteContextResolver`](../youtube-playback-plox.user.js#L16589) | [16589](../youtube-playback-plox.user.js#L16589) |
+| `fn` | [`isMiniplayerBlockingPreview`](../youtube-playback-plox.user.js#L16590) | [16590](../youtube-playback-plox.user.js#L16590) |
+| `module` | [`CONTEXTS`](../youtube-playback-plox.user.js#L16599) | [16599](../youtube-playback-plox.user.js#L16599) |
+| `fn` | [`getContextRoot`](../youtube-playback-plox.user.js#L16614) | [16614](../youtube-playback-plox.user.js#L16614) |
+| `fn` | [`getContextRoots`](../youtube-playback-plox.user.js#L16647) | [16647](../youtube-playback-plox.user.js#L16647) |
+| `fn` | [`computeContextScore`](../youtube-playback-plox.user.js#L16669) | [16669](../youtube-playback-plox.user.js#L16669) |
+| `fn` | [`resolveContext`](../youtube-playback-plox.user.js#L16686) | [16686](../youtube-playback-plox.user.js#L16686) |
+| `fn` | [`getIneligibilityReason`](../youtube-playback-plox.user.js#L16721) | [16721](../youtube-playback-plox.user.js#L16721) |
+| `fn` | [`canProcessContext`](../youtube-playback-plox.user.js#L16746) | [16746](../youtube-playback-plox.user.js#L16746) |
+| `fn` | [`isContextLocked`](../youtube-playback-plox.user.js#L16748) | [16748](../youtube-playback-plox.user.js#L16748) |
+| `fn` | [`SessionTelemetry`](../youtube-playback-plox.user.js#L16772) | [16772](../youtube-playback-plox.user.js#L16772) |
+| `module` | [`SessionTelemetry`](../youtube-playback-plox.user.js#L16772) | [16772](../youtube-playback-plox.user.js#L16772) |
+| `fn` | [`emit`](../youtube-playback-plox.user.js#L16774) | [16774](../youtube-playback-plox.user.js#L16774) |
+| `fn` | [`logRoutingDecision`](../youtube-playback-plox.user.js#L16797) | [16797](../youtube-playback-plox.user.js#L16797) |
+| `fn` | [`shouldDropVideoEvent`](../youtube-playback-plox.user.js#L16806) | [16806](../youtube-playback-plox.user.js#L16806) |
+| `fn` | [`FailSafeManager`](../youtube-playback-plox.user.js#L16815) | [16815](../youtube-playback-plox.user.js#L16815) |
+| `module` | [`FailSafeManager`](../youtube-playback-plox.user.js#L16815) | [16815](../youtube-playback-plox.user.js#L16815) |
+| `fn` | [`prune`](../youtube-playback-plox.user.js#L16826) | [16826](../youtube-playback-plox.user.js#L16826) |
+| `fn` | [`getTotal`](../youtube-playback-plox.user.js#L16831) | [16831](../youtube-playback-plox.user.js#L16831) |
+| `fn` | [`track`](../youtube-playback-plox.user.js#L16836) | [16836](../youtube-playback-plox.user.js#L16836) |
+| `fn` | [`note`](../youtube-playback-plox.user.js#L16856) | [16856](../youtube-playback-plox.user.js#L16856) |
+| `fn` | [`maybeExit`](../youtube-playback-plox.user.js#L16860) | [16860](../youtube-playback-plox.user.js#L16860) |
+| `fn` | [`SessionFallbackManager`](../youtube-playback-plox.user.js#L16878) | [16878](../youtube-playback-plox.user.js#L16878) |
+| `module` | [`SessionFallbackManager`](../youtube-playback-plox.user.js#L16878) | [16878](../youtube-playback-plox.user.js#L16878) |
+| `fn` | [`clear`](../youtube-playback-plox.user.js#L16880) | [16880](../youtube-playback-plox.user.js#L16880) |
+| `fn` | [`ensureForSession`](../youtube-playback-plox.user.js#L16888) | [16888](../youtube-playback-plox.user.js#L16888) |
 
-## [📂 Show Saved Videos List](../youtube-playback-plox.user.js#L22158)
-> [Line 22158](../youtube-playback-plox.user.js#L22158)
-
-| Type | Name | Line |
-|---|---|---|
-| `fn` | [`showSavedVideosList`](../youtube-playback-plox.user.js#L22161) | [22161](../youtube-playback-plox.user.js#L22161) |
-| `fn` | [`toggleAdvanced`](../youtube-playback-plox.user.js#L22299) | [22299](../youtube-playback-plox.user.js#L22299) |
-| `fn` | [`updateActiveFilterBadge`](../youtube-playback-plox.user.js#L22309) | [22309](../youtube-playback-plox.user.js#L22309) |
-| `fn` | [`handleOverlayClick`](../youtube-playback-plox.user.js#L22379) | [22379](../youtube-playback-plox.user.js#L22379) |
-| `fn` | [`onSavedVideosKeyDown`](../youtube-playback-plox.user.js#L22388) | [22388](../youtube-playback-plox.user.js#L22388) |
-
-## [📂 Video Entry](../youtube-playback-plox.user.js#L22419)
-> [Line 22419](../youtube-playback-plox.user.js#L22419)
-
-| Type | Name | Line |
-|---|---|---|
-| `fn` | [`pickPlaylistVariant`](../youtube-playback-plox.user.js#L22428) | [22428](../youtube-playback-plox.user.js#L22428) |
-| `fn` | [`generatePlaylistColor`](../youtube-playback-plox.user.js#L22455) | [22455](../youtube-playback-plox.user.js#L22455) |
-| `fn` | [`generatePlaylistBorderColor`](../youtube-playback-plox.user.js#L22468) | [22468](../youtube-playback-plox.user.js#L22468) |
-| `fn` | [`handleForceTimeAction`](../youtube-playback-plox.user.js#L22472) | [22472](../youtube-playback-plox.user.js#L22472) |
-| `fn` | [`handleUnlinkPlaylistAction`](../youtube-playback-plox.user.js#L22538) | [22538](../youtube-playback-plox.user.js#L22538) |
-| `fn` | [`handleDeleteEntryAction`](../youtube-playback-plox.user.js#L22560) | [22560](../youtube-playback-plox.user.js#L22560) |
-| `fn` | [`undoDelete`](../youtube-playback-plox.user.js#L22593) | [22593](../youtube-playback-plox.user.js#L22593) |
-| `fn` | [`handleToggleProtectionAction`](../youtube-playback-plox.user.js#L22622) | [22622](../youtube-playback-plox.user.js#L22622) |
-| `fn` | [`cleanTitleForSpotifySearch`](../youtube-playback-plox.user.js#L22663) | [22663](../youtube-playback-plox.user.js#L22663) |
-| `fn` | [`savedVideoActionIdToAttrSuffix`](../youtube-playback-plox.user.js#L22711) | [22711](../youtube-playback-plox.user.js#L22711) |
-| `fn` | [`closeSavedVideoOverflowMenu`](../youtube-playback-plox.user.js#L22717) | [22717](../youtube-playback-plox.user.js#L22717) |
-| `fn` | [`rowElToSavedVideoActionContext`](../youtube-playback-plox.user.js#L22736) | [22736](../youtube-playback-plox.user.js#L22736) |
-| `fn` | [`openSavedVideosRowActionMenu`](../youtube-playback-plox.user.js#L22770) | [22770](../youtube-playback-plox.user.js#L22770) |
-| `fn` | [`applySavedVideoActionDatasetToVideosContainer`](../youtube-playback-plox.user.js#L22822) | [22822](../youtube-playback-plox.user.js#L22822) |
-| `fn` | [`entryButtonsShown`](../youtube-playback-plox.user.js#L22837) | [22837](../youtube-playback-plox.user.js#L22837) |
-| `fn` | [`generateVideoObsidianMarkdown`](../youtube-playback-plox.user.js#L22878) | [22878](../youtube-playback-plox.user.js#L22878) |
-| `fn` | [`formatDate`](../youtube-playback-plox.user.js#L22911) | [22911](../youtube-playback-plox.user.js#L22911) |
-| `fn` | [`formatRelativeDate`](../youtube-playback-plox.user.js#L22917) | [22917](../youtube-playback-plox.user.js#L22917) |
-| `fn` | [`formatDuration`](../youtube-playback-plox.user.js#L22933) | [22933](../youtube-playback-plox.user.js#L22933) |
-| `fn` | [`watchPercent`](../youtube-playback-plox.user.js#L22943) | [22943](../youtube-playback-plox.user.js#L22943) |
-| `fn` | [`progressBar`](../youtube-playback-plox.user.js#L22951) | [22951](../youtube-playback-plox.user.js#L22951) |
-| `fn` | [`escYaml`](../youtube-playback-plox.user.js#L22956) | [22956](../youtube-playback-plox.user.js#L22956) |
-| `fn` | [`escMd`](../youtube-playback-plox.user.js#L22963) | [22963](../youtube-playback-plox.user.js#L22963) |
-| `fn` | [`oneLine`](../youtube-playback-plox.user.js#L22966) | [22966](../youtube-playback-plox.user.js#L22966) |
-| `fn` | [`formatDescription`](../youtube-playback-plox.user.js#L22970) | [22970](../youtube-playback-plox.user.js#L22970) |
-| `fn` | [`normHistory`](../youtube-playback-plox.user.js#L23016) | [23016](../youtube-playback-plox.user.js#L23016) |
-| `module` | [`normHistory`](../youtube-playback-plox.user.js#L23016) | [23016](../youtube-playback-plox.user.js#L23016) |
-| `fn` | [`validEvents`](../youtube-playback-plox.user.js#L23030) | [23030](../youtube-playback-plox.user.js#L23030) |
-| `fn` | [`createModeSelector`](../youtube-playback-plox.user.js#L23304) | [23304](../youtube-playback-plox.user.js#L23304) |
-| `fn` | [`sync`](../youtube-playback-plox.user.js#L23305) | [23305](../youtube-playback-plox.user.js#L23305) |
-| `fn` | [`createViewModeSelector`](../youtube-playback-plox.user.js#L23337) | [23337](../youtube-playback-plox.user.js#L23337) |
-| `fn` | [`syncGridOptionsVisibility`](../youtube-playback-plox.user.js#L23354) | [23354](../youtube-playback-plox.user.js#L23354) |
-| `fn` | [`isGrid`](../youtube-playback-plox.user.js#L23355) | [23355](../youtube-playback-plox.user.js#L23355) |
-| `fn` | [`syncViewModeBtn`](../youtube-playback-plox.user.js#L23371) | [23371](../youtube-playback-plox.user.js#L23371) |
-| `fn` | [`isGrid`](../youtube-playback-plox.user.js#L23372) | [23372](../youtube-playback-plox.user.js#L23372) |
-| `fn` | [`syncExpModeBtn`](../youtube-playback-plox.user.js#L23421) | [23421](../youtube-playback-plox.user.js#L23421) |
-| `fn` | [`createOverflowToggle`](../youtube-playback-plox.user.js#L23452) | [23452](../youtube-playback-plox.user.js#L23452) |
-| `fn` | [`makeToolbarGroup`](../youtube-playback-plox.user.js#L23491) | [23491](../youtube-playback-plox.user.js#L23491) |
-| `fn` | [`makeDisplayToggle`](../youtube-playback-plox.user.js#L23513) | [23513](../youtube-playback-plox.user.js#L23513) |
-| `fn` | [`mountSavedVideosModalActionsToolbar`](../youtube-playback-plox.user.js#L23547) | [23547](../youtube-playback-plox.user.js#L23547) |
-| `fn` | [`syncSectionExpanded`](../youtube-playback-plox.user.js#L23570) | [23570](../youtube-playback-plox.user.js#L23570) |
-| `fn` | [`makeToggleRow`](../youtube-playback-plox.user.js#L23584) | [23584](../youtube-playback-plox.user.js#L23584) |
-| `fn` | [`makeModeRow`](../youtube-playback-plox.user.js#L23730) | [23730](../youtube-playback-plox.user.js#L23730) |
-| `fn` | [`setupModalEventDelegation`](../youtube-playback-plox.user.js#L23880) | [23880](../youtube-playback-plox.user.js#L23880) |
-| `fn` | [`applyThumbnailToImage`](../youtube-playback-plox.user.js#L23936) | [23936](../youtube-playback-plox.user.js#L23936) |
-| `fn` | [`removeLoadListener`](../youtube-playback-plox.user.js#L23945) | [23945](../youtube-playback-plox.user.js#L23945) |
-| `fn` | [`removeErrorListener`](../youtube-playback-plox.user.js#L23946) | [23946](../youtube-playback-plox.user.js#L23946) |
-| `fn` | [`finish`](../youtube-playback-plox.user.js#L23952) | [23952](../youtube-playback-plox.user.js#L23952) |
-| `fn` | [`loadCandidate`](../youtube-playback-plox.user.js#L23967) | [23967](../youtube-playback-plox.user.js#L23967) |
-| `fn` | [`createVideoGridRow`](../youtube-playback-plox.user.js#L24002) | [24002](../youtube-playback-plox.user.js#L24002) |
-| `fn` | [`thumbClass`](../youtube-playback-plox.user.js#L24019) | [24019](../youtube-playback-plox.user.js#L24019) |
-| `fn` | [`scheduleHeightUpdate`](../youtube-playback-plox.user.js#L24068) | [24068](../youtube-playback-plox.user.js#L24068) |
-| `fn` | [`rowItemsElements`](../youtube-playback-plox.user.js#L24115) | [24115](../youtube-playback-plox.user.js#L24115) |
-| `fn` | [`createVideoEntry`](../youtube-playback-plox.user.js#L24129) | [24129](../youtube-playback-plox.user.js#L24129) |
-| `fn` | [`createButtonForId`](../youtube-playback-plox.user.js#L24358) | [24358](../youtube-playback-plox.user.js#L24358) |
-| `fn` | [`qaButtons`](../youtube-playback-plox.user.js#L24381) | [24381](../youtube-playback-plox.user.js#L24381) |
-| `fn` | [`actButtons`](../youtube-playback-plox.user.js#L24382) | [24382](../youtube-playback-plox.user.js#L24382) |
-
-## [🗑️ Clear All Data](../youtube-playback-plox.user.js#L24440)
-> [Line 24440](../youtube-playback-plox.user.js#L24440)
+## [📡 Video Observer Manager](../youtube-playback-plox.user.js#L16938)
+> [Line 16938](../youtube-playback-plox.user.js#L16938)
 
 | Type | Name | Line |
 |---|---|---|
-| `fn` | [`restoreDeletedRecordIfUnchanged`](../youtube-playback-plox.user.js#L24459) | [24459](../youtube-playback-plox.user.js#L24459) |
-| `fn` | [`canCommit`](../youtube-playback-plox.user.js#L24460) | [24460](../youtube-playback-plox.user.js#L24460) |
-| `fn` | [`clearAllData`](../youtube-playback-plox.user.js#L24489) | [24489](../youtube-playback-plox.user.js#L24489) |
-| `fn` | [`clearCommitGuard`](../youtube-playback-plox.user.js#L24504) | [24504](../youtube-playback-plox.user.js#L24504) |
-| `fn` | [`performClearAllData`](../youtube-playback-plox.user.js#L24524) | [24524](../youtube-playback-plox.user.js#L24524) |
-| `fn` | [`undoClearAll`](../youtube-playback-plox.user.js#L24708) | [24708](../youtube-playback-plox.user.js#L24708) |
-| `fn` | [`undoCommitGuard`](../youtube-playback-plox.user.js#L24711) | [24711](../youtube-playback-plox.user.js#L24711) |
-| `fn` | [`performUndoClearAll`](../youtube-playback-plox.user.js#L24724) | [24724](../youtube-playback-plox.user.js#L24724) |
+| `fn` | [`VideoObserverManager`](../youtube-playback-plox.user.js#L16951) | [16951](../youtube-playback-plox.user.js#L16951) |
+| `module` | [`VideoObserverManager`](../youtube-playback-plox.user.js#L16951) | [16951](../youtube-playback-plox.user.js#L16951) |
+| `fn` | [`resetSessionAndEnqueue`](../youtube-playback-plox.user.js#L16973) | [16973](../youtube-playback-plox.user.js#L16973) |
+| `fn` | [`processMutationsForVideo`](../youtube-playback-plox.user.js#L16993) | [16993](../youtube-playback-plox.user.js#L16993) |
+| `fn` | [`processBatch`](../youtube-playback-plox.user.js#L17021) | [17021](../youtube-playback-plox.user.js#L17021) |
+| `fn` | [`ensurePreviewWatchdog`](../youtube-playback-plox.user.js#L17068) | [17068](../youtube-playback-plox.user.js#L17068) |
+| `fn` | [`clearWatchPlayerWait`](../youtube-playback-plox.user.js#L17101) | [17101](../youtube-playback-plox.user.js#L17101) |
+| `fn` | [`waitForWatchPlayerReactive`](../youtube-playback-plox.user.js#L17123) | [17123](../youtube-playback-plox.user.js#L17123) |
+| `fn` | [`tryProcess`](../youtube-playback-plox.user.js#L17143) | [17143](../youtube-playback-plox.user.js#L17143) |
+| `fn` | [`bootstrap`](../youtube-playback-plox.user.js#L17199) | [17199](../youtube-playback-plox.user.js#L17199) |
+| `fn` | [`scheduleAdRecovery`](../youtube-playback-plox.user.js#L17267) | [17267](../youtube-playback-plox.user.js#L17267) |
+| `fn` | [`cleanup`](../youtube-playback-plox.user.js#L17277) | [17277](../youtube-playback-plox.user.js#L17277) |
+| `fn` | [`onAdWait`](../youtube-playback-plox.user.js#L17288) | [17288](../youtube-playback-plox.user.js#L17288) |
+| `fn` | [`enqueueVideo`](../youtube-playback-plox.user.js#L17320) | [17320](../youtube-playback-plox.user.js#L17320) |
+| `fn` | [`enqueueWithResolver`](../youtube-playback-plox.user.js#L17368) | [17368](../youtube-playback-plox.user.js#L17368) |
+| `fn` | [`requeueMiniplayer`](../youtube-playback-plox.user.js#L17379) | [17379](../youtube-playback-plox.user.js#L17379) |
+| `fn` | [`initObservers`](../youtube-playback-plox.user.js#L17403) | [17403](../youtube-playback-plox.user.js#L17403) |
+| `fn` | [`clearPlayerCache`](../youtube-playback-plox.user.js#L17529) | [17529](../youtube-playback-plox.user.js#L17529) |
+| `fn` | [`cleanup`](../youtube-playback-plox.user.js#L17753) | [17753](../youtube-playback-plox.user.js#L17753) |
+| `fn` | [`clearCache`](../youtube-playback-plox.user.js#L17794) | [17794](../youtube-playback-plox.user.js#L17794) |
 
-## [⚙️ Menu Commands](../youtube-playback-plox.user.js#L24792)
-> [Line 24792](../youtube-playback-plox.user.js#L24792)
-
-| Type | Name | Line |
-|---|---|---|
-| `fn` | [`registerOwnedMenuCommand`](../youtube-playback-plox.user.js#L24801) | [24801](../youtube-playback-plox.user.js#L24801) |
-| `fn` | [`unregisterOwnedMenuCommands`](../youtube-playback-plox.user.js#L24811) | [24811](../youtube-playback-plox.user.js#L24811) |
-| `fn` | [`registerMenuCommands`](../youtube-playback-plox.user.js#L24824) | [24824](../youtube-playback-plox.user.js#L24824) |
-
-## [🔄 Data Migration](../youtube-playback-plox.user.js#L24850)
-> [Line 24850](../youtube-playback-plox.user.js#L24850)
-
-| Type | Name | Line |
-|---|---|---|
-| `fn` | [`normalizeVideoType`](../youtube-playback-plox.user.js#L24859) | [24859](../youtube-playback-plox.user.js#L24859) |
-| `fn` | [`cleanupNonVideoData`](../youtube-playback-plox.user.js#L24881) | [24881](../youtube-playback-plox.user.js#L24881) |
-| `fn` | [`videoKeysGM`](../youtube-playback-plox.user.js#L24908) | [24908](../youtube-playback-plox.user.js#L24908) |
-| `fn` | [`runAutoCleanup`](../youtube-playback-plox.user.js#L25129) | [25129](../youtube-playback-plox.user.js#L25129) |
-| `fn` | [`cleanupCommitGuard`](../youtube-playback-plox.user.js#L25149) | [25149](../youtube-playback-plox.user.js#L25149) |
-
-## [🚀 Init](../youtube-playback-plox.user.js#L25353)
-> [Line 25353](../youtube-playback-plox.user.js#L25353)
+## [Processing Functions](../youtube-playback-plox.user.js#L17824)
+> [Line 17824](../youtube-playback-plox.user.js#L17824)
 
 | Type | Name | Line |
 |---|---|---|
-| `fn` | [`initializeGlobal`](../youtube-playback-plox.user.js#L25366) | [25366](../youtube-playback-plox.user.js#L25366) |
-| `fn` | [`handleNavigation`](../youtube-playback-plox.user.js#L25390) | [25390](../youtube-playback-plox.user.js#L25390) |
-| `fn` | [`init`](../youtube-playback-plox.user.js#L25798) | [25798](../youtube-playback-plox.user.js#L25798) |
+| `fn` | [`isSessionStale`](../youtube-playback-plox.user.js#L17841) | [17841](../youtube-playback-plox.user.js#L17841) |
+| `fn` | [`scheduleIdMismatchRetry`](../youtube-playback-plox.user.js#L17867) | [17867](../youtube-playback-plox.user.js#L17867) |
+| `fn` | [`createSessionTimeout`](../youtube-playback-plox.user.js#L17911) | [17911](../youtube-playback-plox.user.js#L17911) |
+| `fn` | [`clearSessionTimeouts`](../youtube-playback-plox.user.js#L17938) | [17938](../youtube-playback-plox.user.js#L17938) |
+| `fn` | [`SessionOrchestrator`](../youtube-playback-plox.user.js#L17948) | [17948](../youtube-playback-plox.user.js#L17948) |
+| `module` | [`SessionOrchestrator`](../youtube-playback-plox.user.js#L17948) | [17948](../youtube-playback-plox.user.js#L17948) |
+| `fn` | [`clearPendingRecovery`](../youtube-playback-plox.user.js#L17968) | [17968](../youtube-playback-plox.user.js#L17968) |
+| `fn` | [`buildSessionId`](../youtube-playback-plox.user.js#L17973) | [17973](../youtube-playback-plox.user.js#L17973) |
+| `fn` | [`buildIdentityKey`](../youtube-playback-plox.user.js#L17978) | [17978](../youtube-playback-plox.user.js#L17978) |
+| `fn` | [`canTransition`](../youtube-playback-plox.user.js#L17985) | [17985](../youtube-playback-plox.user.js#L17985) |
+| `fn` | [`transitionState`](../youtube-playback-plox.user.js#L17991) | [17991](../youtube-playback-plox.user.js#L17991) |
+| `fn` | [`startSession`](../youtube-playback-plox.user.js#L18009) | [18009](../youtube-playback-plox.user.js#L18009) |
+| `fn` | [`finalizeSession`](../youtube-playback-plox.user.js#L18107) | [18107](../youtube-playback-plox.user.js#L18107) |
+| `fn` | [`handoffSession`](../youtube-playback-plox.user.js#L18171) | [18171](../youtube-playback-plox.user.js#L18171) |
+| `fn` | [`shouldSkipResumeForActivePlayback`](../youtube-playback-plox.user.js#L18217) | [18217](../youtube-playback-plox.user.js#L18217) |
+| `fn` | [`isAwaitingFirstPlayback`](../youtube-playback-plox.user.js#L18249) | [18249](../youtube-playback-plox.user.js#L18249) |
+| `fn` | [`isProgressInCompletionZone`](../youtube-playback-plox.user.js#L18268) | [18268](../youtube-playback-plox.user.js#L18268) |
+| `fn` | [`finishPercent`](../youtube-playback-plox.user.js#L18272) | [18272](../youtube-playback-plox.user.js#L18272) |
+| `fn` | [`isPlayerReportingEnd`](../youtube-playback-plox.user.js#L18285) | [18285](../youtube-playback-plox.user.js#L18285) |
+| `fn` | [`isResumeAtCompletionZone`](../youtube-playback-plox.user.js#L18302) | [18302](../youtube-playback-plox.user.js#L18302) |
+| `fn` | [`finishPercent`](../youtube-playback-plox.user.js#L18313) | [18313](../youtube-playback-plox.user.js#L18313) |
+| `fn` | [`stopAllSessions`](../youtube-playback-plox.user.js#L18325) | [18325](../youtube-playback-plox.user.js#L18325) |
+| `fn` | [`absorbSaveResult`](../youtube-playback-plox.user.js#L18358) | [18358](../youtube-playback-plox.user.js#L18358) |
+| `fn` | [`startProcessingSession`](../youtube-playback-plox.user.js#L18372) | [18372](../youtube-playback-plox.user.js#L18372) |
+| `fn` | [`fastPlaylistId`](../youtube-playback-plox.user.js#L18447) | [18447](../youtube-playback-plox.user.js#L18447) |
+| `fn` | [`handleNaturalEnd`](../youtube-playback-plox.user.js#L18472) | [18472](../youtube-playback-plox.user.js#L18472) |
+| `fn` | [`persistCompletion`](../youtube-playback-plox.user.js#L18481) | [18481](../youtube-playback-plox.user.js#L18481) |
+| `fn` | [`handleSeekingForGradient`](../youtube-playback-plox.user.js#L18512) | [18512](../youtube-playback-plox.user.js#L18512) |
+| `fn` | [`handleSeekedForGradient`](../youtube-playback-plox.user.js#L18522) | [18522](../youtube-playback-plox.user.js#L18522) |
+| `fn` | [`canValidateStandalone`](../youtube-playback-plox.user.js#L18661) | [18661](../youtube-playback-plox.user.js#L18661) |
+| `fn` | [`sessionTick`](../youtube-playback-plox.user.js#L18686) | [18686](../youtube-playback-plox.user.js#L18686) |
+| `fn` | [`isHiddenGhost`](../youtube-playback-plox.user.js#L18820) | [18820](../youtube-playback-plox.user.js#L18820) |
+| `module` | [`PROCESS_MEDIA_VIDEO_CONFIG`](../youtube-playback-plox.user.js#L19031) | [19031](../youtube-playback-plox.user.js#L19031) |
+| `fn` | [`helperVideoId`](../youtube-playback-plox.user.js#L19144) | [19144](../youtube-playback-plox.user.js#L19144) |
+| `fn` | [`processMediaVideo`](../youtube-playback-plox.user.js#L19259) | [19259](../youtube-playback-plox.user.js#L19259) |
+
+## [PlaybackController](../youtube-playback-plox.user.js#L19314)
+> [Line 19314](../youtube-playback-plox.user.js#L19314)
+
+| Type | Name | Line |
+|---|---|---|
+| `fn` | [`mapLiveAbsoluteToWindow`](../youtube-playback-plox.user.js#L19329) | [19329](../youtube-playback-plox.user.js#L19329) |
+| `fn` | [`applySeek`](../youtube-playback-plox.user.js#L19355) | [19355](../youtube-playback-plox.user.js#L19355) |
+| `fn` | [`getExpectedDuration`](../youtube-playback-plox.user.js#L19410) | [19410](../youtube-playback-plox.user.js#L19410) |
+| `fn` | [`isReady`](../youtube-playback-plox.user.js#L19427) | [19427](../youtube-playback-plox.user.js#L19427) |
+| `fn` | [`removeMetadataListener`](../youtube-playback-plox.user.js#L19451) | [19451](../youtube-playback-plox.user.js#L19451) |
+| `fn` | [`removeCanPlayListener`](../youtube-playback-plox.user.js#L19452) | [19452](../youtube-playback-plox.user.js#L19452) |
+| `fn` | [`removeAbortListener`](../youtube-playback-plox.user.js#L19453) | [19453](../youtube-playback-plox.user.js#L19453) |
+| `fn` | [`cleanup`](../youtube-playback-plox.user.js#L19454) | [19454](../youtube-playback-plox.user.js#L19454) |
+| `fn` | [`rejectAsStale`](../youtube-playback-plox.user.js#L19460) | [19460](../youtube-playback-plox.user.js#L19460) |
+| `fn` | [`onReady`](../youtube-playback-plox.user.js#L19464) | [19464](../youtube-playback-plox.user.js#L19464) |
+| `fn` | [`onAbort`](../youtube-playback-plox.user.js#L19473) | [19473](../youtube-playback-plox.user.js#L19473) |
+| `fn` | [`restoreThrottleMarker`](../youtube-playback-plox.user.js#L19691) | [19691](../youtube-playback-plox.user.js#L19691) |
+| `fn` | [`readApiNumber`](../youtube-playback-plox.user.js#L19706) | [19706](../youtube-playback-plox.user.js#L19706) |
+| `fn` | [`cooldownElapsed`](../youtube-playback-plox.user.js#L19861) | [19861](../youtube-playback-plox.user.js#L19861) |
+
+## [📋 Get Cascaded Video Info](../youtube-playback-plox.user.js#L20012)
+> [Line 20012](../youtube-playback-plox.user.js#L20012)
+
+| Type | Name | Line |
+|---|---|---|
+| `fn` | [`getInnerTubeConfig`](../youtube-playback-plox.user.js#L20049) | [20049](../youtube-playback-plox.user.js#L20049) |
+| `fn` | [`fetchInnerTubeJson`](../youtube-playback-plox.user.js#L20064) | [20064](../youtube-playback-plox.user.js#L20064) |
+| `fn` | [`fetchShortsViews`](../youtube-playback-plox.user.js#L20104) | [20104](../youtube-playback-plox.user.js#L20104) |
+| `fn` | [`fetchPlaylistTitle`](../youtube-playback-plox.user.js#L20117) | [20117](../youtube-playback-plox.user.js#L20117) |
+| `fn` | [`getCascadedVideoInfo`](../youtube-playback-plox.user.js#L20127) | [20127](../youtube-playback-plox.user.js#L20127) |
+| `fn` | [`finalizeInfo`](../youtube-playback-plox.user.js#L20172) | [20172](../youtube-playback-plox.user.js#L20172) |
+
+## [📂 Sort UI](../youtube-playback-plox.user.js#L20561)
+> [Line 20561](../youtube-playback-plox.user.js#L20561)
+
+| Type | Name | Line |
+|---|---|---|
+| `fn` | [`createCustomDropdown`](../youtube-playback-plox.user.js#L20579) | [20579](../youtube-playback-plox.user.js#L20579) |
+| `fn` | [`findOption`](../youtube-playback-plox.user.js#L20590) | [20590](../youtube-playback-plox.user.js#L20590) |
+| `fn` | [`openList`](../youtube-playback-plox.user.js#L20666) | [20666](../youtube-playback-plox.user.js#L20666) |
+| `fn` | [`closeList`](../youtube-playback-plox.user.js#L20682) | [20682](../youtube-playback-plox.user.js#L20682) |
+| `fn` | [`onOutsideClick`](../youtube-playback-plox.user.js#L20690) | [20690](../youtube-playback-plox.user.js#L20690) |
+| `fn` | [`createSortSelector`](../youtube-playback-plox.user.js#L20707) | [20707](../youtube-playback-plox.user.js#L20707) |
+| `fn` | [`updateActive`](../youtube-playback-plox.user.js#L20710) | [20710](../youtube-playback-plox.user.js#L20710) |
+
+## [📂 Filters UI](../youtube-playback-plox.user.js#L20763)
+> [Line 20763](../youtube-playback-plox.user.js#L20763)
+
+| Type | Name | Line |
+|---|---|---|
+| `fn` | [`createFilterSelector`](../youtube-playback-plox.user.js#L20772) | [20772](../youtube-playback-plox.user.js#L20772) |
+| `fn` | [`updateActive`](../youtube-playback-plox.user.js#L20775) | [20775](../youtube-playback-plox.user.js#L20775) |
+| `fn` | [`createRangeFilter`](../youtube-playback-plox.user.js#L20820) | [20820](../youtube-playback-plox.user.js#L20820) |
+| `fn` | [`isDefault`](../youtube-playback-plox.user.js#L20823) | [20823](../youtube-playback-plox.user.js#L20823) |
+| `fn` | [`getProgressIcon`](../youtube-playback-plox.user.js#L20829) | [20829](../youtube-playback-plox.user.js#L20829) |
+| `fn` | [`updateActive`](../youtube-playback-plox.user.js#L20850) | [20850](../youtube-playback-plox.user.js#L20850) |
+| `fn` | [`updateFromInputs`](../youtube-playback-plox.user.js#L20971) | [20971](../youtube-playback-plox.user.js#L20971) |
+| `fn` | [`createSearchInput`](../youtube-playback-plox.user.js#L21026) | [21026](../youtube-playback-plox.user.js#L21026) |
+
+## [📂 Video List UI](../youtube-playback-plox.user.js#L21051)
+> [Line 21051](../youtube-playback-plox.user.js#L21051)
+
+| Type | Name | Line |
+|---|---|---|
+| `fn` | [`acquireBodyOverflow`](../youtube-playback-plox.user.js#L21079) | [21079](../youtube-playback-plox.user.js#L21079) |
+| `fn` | [`releaseBodyOverflow`](../youtube-playback-plox.user.js#L21093) | [21093](../youtube-playback-plox.user.js#L21093) |
+| `fn` | [`getVirtualScrollerVideoItems`](../youtube-playback-plox.user.js#L21159) | [21159](../youtube-playback-plox.user.js#L21159) |
+
+## [📁 Update Video List](../youtube-playback-plox.user.js#L21182)
+> [Line 21182](../youtube-playback-plox.user.js#L21182)
+
+| Type | Name | Line |
+|---|---|---|
+| `fn` | [`getSortValue`](../youtube-playback-plox.user.js#L21189) | [21189](../youtube-playback-plox.user.js#L21189) |
+| `fn` | [`prog`](../youtube-playback-plox.user.js#L21201) | [21201](../youtube-playback-plox.user.js#L21201) |
+| `fn` | [`prog`](../youtube-playback-plox.user.js#L21205) | [21205](../youtube-playback-plox.user.js#L21205) |
+| `fn` | [`showLoadingState`](../youtube-playback-plox.user.js#L21222) | [21222](../youtube-playback-plox.user.js#L21222) |
+| `fn` | [`loadVideoItems`](../youtube-playback-plox.user.js#L21285) | [21285](../youtube-playback-plox.user.js#L21285) |
+| `fn` | [`resolvePlaylistTitles`](../youtube-playback-plox.user.js#L21310) | [21310](../youtube-playback-plox.user.js#L21310) |
+| `fn` | [`filterItems`](../youtube-playback-plox.user.js#L21342) | [21342](../youtube-playback-plox.user.js#L21342) |
+| `fn` | [`buildVirtualItems`](../youtube-playback-plox.user.js#L21386) | [21386](../youtube-playback-plox.user.js#L21386) |
+| `fn` | [`flushRowChunk`](../youtube-playback-plox.user.js#L21398) | [21398](../youtube-playback-plox.user.js#L21398) |
+| `fn` | [`headerTitle`](../youtube-playback-plox.user.js#L21419) | [21419](../youtube-playback-plox.user.js#L21419) |
+| `fn` | [`showEmptyState`](../youtube-playback-plox.user.js#L21449) | [21449](../youtube-playback-plox.user.js#L21449) |
+| `fn` | [`showListLoadErrorState`](../youtube-playback-plox.user.js#L21482) | [21482](../youtube-playback-plox.user.js#L21482) |
+| `fn` | [`updateVirtualScroller`](../youtube-playback-plox.user.js#L21503) | [21503](../youtube-playback-plox.user.js#L21503) |
+| `fn` | [`initVirtualScroller`](../youtube-playback-plox.user.js#L21533) | [21533](../youtube-playback-plox.user.js#L21533) |
+| `fn` | [`itemWidth`](../youtube-playback-plox.user.js#L21582) | [21582](../youtube-playback-plox.user.js#L21582) |
+| `fn` | [`resolveGridCols`](../youtube-playback-plox.user.js#L21657) | [21657](../youtube-playback-plox.user.js#L21657) |
+| `fn` | [`destroyVirtualScroller`](../youtube-playback-plox.user.js#L21670) | [21670](../youtube-playback-plox.user.js#L21670) |
+| `fn` | [`disconnectVirtualScrollerObserver`](../youtube-playback-plox.user.js#L21684) | [21684](../youtube-playback-plox.user.js#L21684) |
+| `fn` | [`connectResizeObserver`](../youtube-playback-plox.user.js#L21699) | [21699](../youtube-playback-plox.user.js#L21699) |
+| `fn` | [`updateVideoList`](../youtube-playback-plox.user.js#L21732) | [21732](../youtube-playback-plox.user.js#L21732) |
+| `fn` | [`isCurrentRender`](../youtube-playback-plox.user.js#L21737) | [21737](../youtube-playback-plox.user.js#L21737) |
+| `fn` | [`requestVideoListUpdate`](../youtube-playback-plox.user.js#L21823) | [21823](../youtube-playback-plox.user.js#L21823) |
+| `fn` | [`closeModalVideos`](../youtube-playback-plox.user.js#L21834) | [21834](../youtube-playback-plox.user.js#L21834) |
+| `fn` | [`formatBytes`](../youtube-playback-plox.user.js#L21914) | [21914](../youtube-playback-plox.user.js#L21914) |
+| `fn` | [`calculateScriptStorageUsage`](../youtube-playback-plox.user.js#L21931) | [21931](../youtube-playback-plox.user.js#L21931) |
+| `fn` | [`updateStorageUsageIndicator`](../youtube-playback-plox.user.js#L21959) | [21959](../youtube-playback-plox.user.js#L21959) |
+
+## [🔘 Floating Button](../youtube-playback-plox.user.js#L22094)
+> [Line 22094](../youtube-playback-plox.user.js#L22094)
+
+| Type | Name | Line |
+|---|---|---|
+| `fn` | [`createFloatingButton`](../youtube-playback-plox.user.js#L22097) | [22097](../youtube-playback-plox.user.js#L22097) |
+| `fn` | [`updateVisibility`](../youtube-playback-plox.user.js#L22112) | [22112](../youtube-playback-plox.user.js#L22112) |
+
+## [📂 Show Saved Videos List](../youtube-playback-plox.user.js#L22123)
+> [Line 22123](../youtube-playback-plox.user.js#L22123)
+
+| Type | Name | Line |
+|---|---|---|
+| `fn` | [`showSavedVideosList`](../youtube-playback-plox.user.js#L22126) | [22126](../youtube-playback-plox.user.js#L22126) |
+| `fn` | [`toggleAdvanced`](../youtube-playback-plox.user.js#L22264) | [22264](../youtube-playback-plox.user.js#L22264) |
+| `fn` | [`updateActiveFilterBadge`](../youtube-playback-plox.user.js#L22274) | [22274](../youtube-playback-plox.user.js#L22274) |
+| `fn` | [`handleOverlayClick`](../youtube-playback-plox.user.js#L22344) | [22344](../youtube-playback-plox.user.js#L22344) |
+| `fn` | [`onSavedVideosKeyDown`](../youtube-playback-plox.user.js#L22353) | [22353](../youtube-playback-plox.user.js#L22353) |
+
+## [📂 Video Entry](../youtube-playback-plox.user.js#L22384)
+> [Line 22384](../youtube-playback-plox.user.js#L22384)
+
+| Type | Name | Line |
+|---|---|---|
+| `fn` | [`pickPlaylistVariant`](../youtube-playback-plox.user.js#L22393) | [22393](../youtube-playback-plox.user.js#L22393) |
+| `fn` | [`generatePlaylistColor`](../youtube-playback-plox.user.js#L22420) | [22420](../youtube-playback-plox.user.js#L22420) |
+| `fn` | [`generatePlaylistBorderColor`](../youtube-playback-plox.user.js#L22433) | [22433](../youtube-playback-plox.user.js#L22433) |
+| `fn` | [`handleForceTimeAction`](../youtube-playback-plox.user.js#L22437) | [22437](../youtube-playback-plox.user.js#L22437) |
+| `fn` | [`handleUnlinkPlaylistAction`](../youtube-playback-plox.user.js#L22503) | [22503](../youtube-playback-plox.user.js#L22503) |
+| `fn` | [`handleDeleteEntryAction`](../youtube-playback-plox.user.js#L22525) | [22525](../youtube-playback-plox.user.js#L22525) |
+| `fn` | [`undoDelete`](../youtube-playback-plox.user.js#L22558) | [22558](../youtube-playback-plox.user.js#L22558) |
+| `fn` | [`handleToggleProtectionAction`](../youtube-playback-plox.user.js#L22587) | [22587](../youtube-playback-plox.user.js#L22587) |
+| `fn` | [`cleanTitleForSpotifySearch`](../youtube-playback-plox.user.js#L22628) | [22628](../youtube-playback-plox.user.js#L22628) |
+| `fn` | [`savedVideoActionIdToAttrSuffix`](../youtube-playback-plox.user.js#L22676) | [22676](../youtube-playback-plox.user.js#L22676) |
+| `fn` | [`closeSavedVideoOverflowMenu`](../youtube-playback-plox.user.js#L22682) | [22682](../youtube-playback-plox.user.js#L22682) |
+| `fn` | [`rowElToSavedVideoActionContext`](../youtube-playback-plox.user.js#L22701) | [22701](../youtube-playback-plox.user.js#L22701) |
+| `fn` | [`openSavedVideosRowActionMenu`](../youtube-playback-plox.user.js#L22735) | [22735](../youtube-playback-plox.user.js#L22735) |
+| `fn` | [`applySavedVideoActionDatasetToVideosContainer`](../youtube-playback-plox.user.js#L22787) | [22787](../youtube-playback-plox.user.js#L22787) |
+| `fn` | [`entryButtonsShown`](../youtube-playback-plox.user.js#L22802) | [22802](../youtube-playback-plox.user.js#L22802) |
+| `fn` | [`generateVideoObsidianMarkdown`](../youtube-playback-plox.user.js#L22843) | [22843](../youtube-playback-plox.user.js#L22843) |
+| `fn` | [`formatDate`](../youtube-playback-plox.user.js#L22876) | [22876](../youtube-playback-plox.user.js#L22876) |
+| `fn` | [`formatRelativeDate`](../youtube-playback-plox.user.js#L22882) | [22882](../youtube-playback-plox.user.js#L22882) |
+| `fn` | [`formatDuration`](../youtube-playback-plox.user.js#L22898) | [22898](../youtube-playback-plox.user.js#L22898) |
+| `fn` | [`watchPercent`](../youtube-playback-plox.user.js#L22908) | [22908](../youtube-playback-plox.user.js#L22908) |
+| `fn` | [`progressBar`](../youtube-playback-plox.user.js#L22916) | [22916](../youtube-playback-plox.user.js#L22916) |
+| `fn` | [`escYaml`](../youtube-playback-plox.user.js#L22921) | [22921](../youtube-playback-plox.user.js#L22921) |
+| `fn` | [`escMd`](../youtube-playback-plox.user.js#L22928) | [22928](../youtube-playback-plox.user.js#L22928) |
+| `fn` | [`oneLine`](../youtube-playback-plox.user.js#L22931) | [22931](../youtube-playback-plox.user.js#L22931) |
+| `fn` | [`formatDescription`](../youtube-playback-plox.user.js#L22935) | [22935](../youtube-playback-plox.user.js#L22935) |
+| `fn` | [`normHistory`](../youtube-playback-plox.user.js#L22981) | [22981](../youtube-playback-plox.user.js#L22981) |
+| `module` | [`normHistory`](../youtube-playback-plox.user.js#L22981) | [22981](../youtube-playback-plox.user.js#L22981) |
+| `fn` | [`validEvents`](../youtube-playback-plox.user.js#L22995) | [22995](../youtube-playback-plox.user.js#L22995) |
+| `fn` | [`createModeSelector`](../youtube-playback-plox.user.js#L23269) | [23269](../youtube-playback-plox.user.js#L23269) |
+| `fn` | [`sync`](../youtube-playback-plox.user.js#L23270) | [23270](../youtube-playback-plox.user.js#L23270) |
+| `fn` | [`createViewModeSelector`](../youtube-playback-plox.user.js#L23302) | [23302](../youtube-playback-plox.user.js#L23302) |
+| `fn` | [`syncGridOptionsVisibility`](../youtube-playback-plox.user.js#L23319) | [23319](../youtube-playback-plox.user.js#L23319) |
+| `fn` | [`isGrid`](../youtube-playback-plox.user.js#L23320) | [23320](../youtube-playback-plox.user.js#L23320) |
+| `fn` | [`syncViewModeBtn`](../youtube-playback-plox.user.js#L23336) | [23336](../youtube-playback-plox.user.js#L23336) |
+| `fn` | [`isGrid`](../youtube-playback-plox.user.js#L23337) | [23337](../youtube-playback-plox.user.js#L23337) |
+| `fn` | [`syncExpModeBtn`](../youtube-playback-plox.user.js#L23386) | [23386](../youtube-playback-plox.user.js#L23386) |
+| `fn` | [`createOverflowToggle`](../youtube-playback-plox.user.js#L23417) | [23417](../youtube-playback-plox.user.js#L23417) |
+| `fn` | [`makeToolbarGroup`](../youtube-playback-plox.user.js#L23456) | [23456](../youtube-playback-plox.user.js#L23456) |
+| `fn` | [`makeDisplayToggle`](../youtube-playback-plox.user.js#L23478) | [23478](../youtube-playback-plox.user.js#L23478) |
+| `fn` | [`mountSavedVideosModalActionsToolbar`](../youtube-playback-plox.user.js#L23512) | [23512](../youtube-playback-plox.user.js#L23512) |
+| `fn` | [`syncSectionExpanded`](../youtube-playback-plox.user.js#L23535) | [23535](../youtube-playback-plox.user.js#L23535) |
+| `fn` | [`makeToggleRow`](../youtube-playback-plox.user.js#L23549) | [23549](../youtube-playback-plox.user.js#L23549) |
+| `fn` | [`makeModeRow`](../youtube-playback-plox.user.js#L23695) | [23695](../youtube-playback-plox.user.js#L23695) |
+| `fn` | [`setupModalEventDelegation`](../youtube-playback-plox.user.js#L23845) | [23845](../youtube-playback-plox.user.js#L23845) |
+| `fn` | [`applyThumbnailToImage`](../youtube-playback-plox.user.js#L23901) | [23901](../youtube-playback-plox.user.js#L23901) |
+| `fn` | [`removeLoadListener`](../youtube-playback-plox.user.js#L23910) | [23910](../youtube-playback-plox.user.js#L23910) |
+| `fn` | [`removeErrorListener`](../youtube-playback-plox.user.js#L23911) | [23911](../youtube-playback-plox.user.js#L23911) |
+| `fn` | [`finish`](../youtube-playback-plox.user.js#L23917) | [23917](../youtube-playback-plox.user.js#L23917) |
+| `fn` | [`loadCandidate`](../youtube-playback-plox.user.js#L23932) | [23932](../youtube-playback-plox.user.js#L23932) |
+| `fn` | [`createVideoGridRow`](../youtube-playback-plox.user.js#L23967) | [23967](../youtube-playback-plox.user.js#L23967) |
+| `fn` | [`thumbClass`](../youtube-playback-plox.user.js#L23984) | [23984](../youtube-playback-plox.user.js#L23984) |
+| `fn` | [`scheduleHeightUpdate`](../youtube-playback-plox.user.js#L24033) | [24033](../youtube-playback-plox.user.js#L24033) |
+| `fn` | [`rowItemsElements`](../youtube-playback-plox.user.js#L24080) | [24080](../youtube-playback-plox.user.js#L24080) |
+| `fn` | [`createVideoEntry`](../youtube-playback-plox.user.js#L24094) | [24094](../youtube-playback-plox.user.js#L24094) |
+| `fn` | [`createButtonForId`](../youtube-playback-plox.user.js#L24323) | [24323](../youtube-playback-plox.user.js#L24323) |
+| `fn` | [`qaButtons`](../youtube-playback-plox.user.js#L24346) | [24346](../youtube-playback-plox.user.js#L24346) |
+| `fn` | [`actButtons`](../youtube-playback-plox.user.js#L24347) | [24347](../youtube-playback-plox.user.js#L24347) |
+
+## [🗑️ Clear All Data](../youtube-playback-plox.user.js#L24405)
+> [Line 24405](../youtube-playback-plox.user.js#L24405)
+
+| Type | Name | Line |
+|---|---|---|
+| `fn` | [`restoreDeletedRecordIfUnchanged`](../youtube-playback-plox.user.js#L24424) | [24424](../youtube-playback-plox.user.js#L24424) |
+| `fn` | [`canCommit`](../youtube-playback-plox.user.js#L24425) | [24425](../youtube-playback-plox.user.js#L24425) |
+| `fn` | [`clearAllData`](../youtube-playback-plox.user.js#L24454) | [24454](../youtube-playback-plox.user.js#L24454) |
+| `fn` | [`clearCommitGuard`](../youtube-playback-plox.user.js#L24469) | [24469](../youtube-playback-plox.user.js#L24469) |
+| `fn` | [`performClearAllData`](../youtube-playback-plox.user.js#L24489) | [24489](../youtube-playback-plox.user.js#L24489) |
+| `fn` | [`undoClearAll`](../youtube-playback-plox.user.js#L24673) | [24673](../youtube-playback-plox.user.js#L24673) |
+| `fn` | [`undoCommitGuard`](../youtube-playback-plox.user.js#L24676) | [24676](../youtube-playback-plox.user.js#L24676) |
+| `fn` | [`performUndoClearAll`](../youtube-playback-plox.user.js#L24689) | [24689](../youtube-playback-plox.user.js#L24689) |
+
+## [⚙️ Menu Commands](../youtube-playback-plox.user.js#L24757)
+> [Line 24757](../youtube-playback-plox.user.js#L24757)
+
+| Type | Name | Line |
+|---|---|---|
+| `fn` | [`registerOwnedMenuCommand`](../youtube-playback-plox.user.js#L24766) | [24766](../youtube-playback-plox.user.js#L24766) |
+| `fn` | [`unregisterOwnedMenuCommands`](../youtube-playback-plox.user.js#L24776) | [24776](../youtube-playback-plox.user.js#L24776) |
+| `fn` | [`registerMenuCommands`](../youtube-playback-plox.user.js#L24789) | [24789](../youtube-playback-plox.user.js#L24789) |
+
+## [🔄 Data Migration](../youtube-playback-plox.user.js#L24815)
+> [Line 24815](../youtube-playback-plox.user.js#L24815)
+
+| Type | Name | Line |
+|---|---|---|
+| `fn` | [`normalizeVideoType`](../youtube-playback-plox.user.js#L24824) | [24824](../youtube-playback-plox.user.js#L24824) |
+| `fn` | [`cleanupNonVideoData`](../youtube-playback-plox.user.js#L24846) | [24846](../youtube-playback-plox.user.js#L24846) |
+| `fn` | [`videoKeysGM`](../youtube-playback-plox.user.js#L24873) | [24873](../youtube-playback-plox.user.js#L24873) |
+| `fn` | [`runAutoCleanup`](../youtube-playback-plox.user.js#L25094) | [25094](../youtube-playback-plox.user.js#L25094) |
+| `fn` | [`cleanupCommitGuard`](../youtube-playback-plox.user.js#L25114) | [25114](../youtube-playback-plox.user.js#L25114) |
+
+## [🚀 Init](../youtube-playback-plox.user.js#L25318)
+> [Line 25318](../youtube-playback-plox.user.js#L25318)
+
+| Type | Name | Line |
+|---|---|---|
+| `fn` | [`initializeGlobal`](../youtube-playback-plox.user.js#L25331) | [25331](../youtube-playback-plox.user.js#L25331) |
+| `fn` | [`handleNavigation`](../youtube-playback-plox.user.js#L25355) | [25355](../youtube-playback-plox.user.js#L25355) |
+| `fn` | [`init`](../youtube-playback-plox.user.js#L25763) | [25763](../youtube-playback-plox.user.js#L25763) |
 

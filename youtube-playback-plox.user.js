@@ -16913,6 +16913,10 @@ ytd-miniplayer-player-container:not(:has(.ytp-time-wrapper-delhi)) {
             const watchdogId = setInterval(() => {
                 if (session.isFinalized) return clear(session.videoEl);
                 if (session.sessionToken !== (activeProcessingSessions.get(session.videoEl)?.sessionToken)) return clear(session.videoEl);
+                // The fallback exists for sessions that never start. Once a real
+                // save landed, the session is alive and the context re-check is
+                // pure per-watchdog overhead (measured: ~1 event/s after saves).
+                if (session.hasRealSave) return clear(session.videoEl);
                 if (!RouteContextResolver.isContextLocked(session.videoEl, session.type)) return clear(session.videoEl);
                 if ((Date.now() - startedAt) > ttlMs || tries >= retries) return clear(session.videoEl);
                 tries++;

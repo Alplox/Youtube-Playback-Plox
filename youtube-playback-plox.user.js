@@ -4171,6 +4171,8 @@ const { log: logLog, info: logInfo, warn: logWarn, error: logError } = window.My
        the list below. 16px = the bar's own vertical padding. */
     min-height: calc(max(20px, 1.5em) + 16px);
     white-space: nowrap;
+    /* Counts and byte values change often: equal-width digits avoid jitter. */
+    font-variant-numeric: tabular-nums;
 }
 /* Icon + label (e.g. the loading spinner): inline-flex keeps them centered on
    the same line instead of sharing a baseline, which dropped the text to the
@@ -4179,10 +4181,16 @@ const { log: logLog, info: logInfo, warn: logWarn, error: logError } = window.My
     display: inline-flex;
     align-items: center;
     gap: 6px;
+    transition: opacity 0.15s ease;
 
     svg {
         flex-shrink: 0;
     }
+}
+/* A refresh keeps the previous count visible instead of swapping it for the
+   loading label; dimming is the only change until the new count lands. */
+.ypp-stats-count.is-loading {
+    opacity: 0.6;
 }
 .ypp-settingsContent {
     display: flex;
@@ -21235,9 +21243,12 @@ ytd-miniplayer-player-container:not(:has(.ytp-time-wrapper-delhi)) {
      * storage write (`scriptStorageUsageCache === null`).
      * @param {HTMLElement} statsEl - Stats bar (#ypp-virtual-stats).
      * @param {string} countHtml - Left-side label (count or loading spinner).
+     * @param {{ dimWhileLoading?: boolean }} [options] - With `dimWhileLoading`,
+     *        an existing label is kept (dimmed) instead of being swapped for the
+     *        loading text, so a refresh does not move the text twice.
      * @returns {void}
      */
-    function updateStatsBar(statsEl, countHtml) {
+    function updateStatsBar(statsEl, countHtml, { dimWhileLoading = false } = {}) {
         if (!statsEl) return;
         statsEl.style.display = 'flex';
 
@@ -21246,7 +21257,12 @@ ytd-miniplayer-player-container:not(:has(.ytp-time-wrapper-delhi)) {
             countEl = createElement('span', { className: 'ypp-stats-count' });
             statsEl.prepend(countEl);
         }
-        setInnerHTML(countEl, countHtml);
+        countEl.classList.toggle('is-loading', dimWhileLoading && countEl.textContent.trim().length > 0);
+        // Keep the previous count visible while refreshing: swapping it for
+        // "Loading..." made the label jump twice per filter/search change.
+        if (!countEl.classList.contains('is-loading')) {
+            setInnerHTML(countEl, countHtml);
+        }
 
         let usageEl = statsEl.querySelector('#ypp-storage-usage');
         if (!usageEl) {
@@ -21323,7 +21339,7 @@ ytd-miniplayer-player-container:not(:has(.ytp-time-wrapper-delhi)) {
             statsEl = createElement('div', { className: 'ypp-virtual-stats', id: 'ypp-virtual-stats' });
             container.appendChild(statsEl);
         }
-        updateStatsBar(statsEl, `${SVG_ICONS.spinner} ${t('loading')}...`);
+        updateStatsBar(statsEl, `${SVG_ICONS.spinner} ${t('loading')}...`, { dimWhileLoading: true });
         return loadingIndicator;
     }
 

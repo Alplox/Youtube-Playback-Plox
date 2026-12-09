@@ -125,6 +125,9 @@
 // @grant        GM_registerMenuCommand
 // @grant        GM_xmlhttpRequest
 // @grant        GM_addStyle
+// @connect      raw.githubusercontent.com
+// @connect      cdn.jsdelivr.net
+// @connect      api.github.com
 // @run-at       document-end
 // @namespace    youtube-playback-plox
 // @license      MIT

@@ -126,6 +126,9 @@
 // @grant        GM_unregisterMenuCommand
 // @grant        GM_xmlhttpRequest
 // @grant        GM_addStyle
+// @connect      raw.githubusercontent.com
+// @connect      cdn.jsdelivr.net
+// @connect      api.github.com
 // @run-at       document-end
 // @namespace    youtube-playback-plox
 // @license      MIT
@@ -622,10 +625,6 @@ const { log: logLog, info: logInfo, warn: logWarn, error: logError } = window.My
     /** @type {MutationObserver|null} Theme change observer for cleanup */
     let themeObserver = null;
 
-    /** @type {Object|null} Cached batch storage data (to avoid masives JSON.parse on render*/
-    let cachedBatchStorageData = null;
-    /** @type {boolean} Whether the batch storage cache is valid */
-    let isBatchStorageCacheValid = false;
     /** @type {number} Monotonic revision incremented by durable cache invalidations. */
     let storageCacheRevision = 0;
     /** @type {Function|null} Debounced update function */
@@ -3252,6 +3251,9 @@ const { log: logLog, info: logInfo, warn: logWarn, error: logError } = window.My
     border-radius: 12px;
     width: 90%;
     max-width: 800px;
+    /* Fixed height: the modal never resizes while the skeleton is replaced by the
+       list (or on filter refreshes). The list container fills the remaining space. */
+    height: 85vh;
     max-height: 85vh;
     color: var(--ypp-text);
     z-index: var(--ypp-z-modal);
@@ -4133,13 +4135,6 @@ const { log: logLog, info: logInfo, warn: logWarn, error: logError } = window.My
     display: flex;
     flex-direction: column;
 }
-#video-list-container.ypp-list-loading {
-    /* While the listing resolves there is no scroller holding the height, so the
-       container would collapse and shrink the modal. Reserve it up front: the
-       skeleton is only an overlay and must never drive layout.
-       .ypp-virtual-stats keeps its own z-index (10) so the spinner stays on top. */
-    min-height: min(60vh, 560px);
-}
 #ypp-virtual-scroller-container {
     flex-grow: 1;
     overflow-y: auto;
@@ -4170,6 +4165,24 @@ const { log: logLog, info: logInfo, warn: logWarn, error: logError } = window.My
     display: flex;
     justify-content: space-between;
     align-items: center;
+    box-sizing: border-box;
+    /* Single-line bar with a stable height: the async storage-usage content
+       (text + 16px refresh icon) must never resize it and steal height from
+       the list below. 16px = the bar's own vertical padding. */
+    min-height: calc(max(20px, 1.5em) + 16px);
+    white-space: nowrap;
+}
+/* Icon + label (e.g. the loading spinner): inline-flex keeps them centered on
+   the same line instead of sharing a baseline, which dropped the text to the
+   bottom edge of the 16px SVG. Same pattern as .ypp-btn. */
+.ypp-stats-count {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    svg {
+        flex-shrink: 0;
+    }
 }
 .ypp-settingsContent {
     display: flex;
@@ -4424,6 +4437,7 @@ const { log: logLog, info: logInfo, warn: logWarn, error: logError } = window.My
     /* Modal container */
     .ypp-videosContainer {
         width: 95% !important;
+        height: 90vh !important;
         max-height: 90vh !important;
     }
     /* Main rows (List and Grid dropdowns) */
@@ -5253,6 +5267,23 @@ const { log: logLog, info: logInfo, warn: logWarn, error: logError } = window.My
     background: var(--ypp-bg-secondary);
     padding: 2px 6px;
     border-radius: var(--ypp-spacing-sm);
+    box-sizing: border-box;
+    /* Reserve the filled footprint from the first paint: when
+       updateStorageUsageIndicator() lands, the span goes from empty (4px of
+       padding) to a text line plus the 16px refresh icon. 1.5em covers a text
+       line taller than the icon. */
+    min-height: max(20px, 1.5em);
+}
+/* Text placeholder while the async usage lands: same skeleton language as the
+   list rows, so the pill reads as "loading" instead of an empty box. It is
+   removed automatically when updateStorageUsageIndicator() fills the span. */
+.ypp-storage-usage:empty::before {
+    content: '';
+    width: 120px;
+    height: 12px;
+    border-radius: 4px;
+    background: var(--ypp-border);
+    animation: ypp-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
 .ypp-storage-damage {
     display: flex;
@@ -6742,7 +6773,6 @@ ytd-miniplayer-player-container:not(:has(.ytp-time-wrapper-delhi)) {
                     }
                 }
             }
-            isBatchStorageCacheValid = false;
             scriptStorageUsageCache = null;
         });
         GlobalDisposables.add(() => storageChangeChannel.close());
@@ -6986,8 +7016,6 @@ ytd-miniplayer-player-container:not(:has(.ytp-time-wrapper-delhi)) {
                     repairedKeys.forEach((key) => quarantinedRecords.delete(key));
                     invalidateSessionSavedData(new Set(repairedKeys));
                     storageCache.clear();
-                    isBatchStorageCacheValid = false;
-                    cachedBatchStorageData = null;
                     broadcastStorageChange('*', false, null, false, repairedKeys);
                     logInfo('StorageAsync', `Converted ${repairedKeys.length} damaged record(s) back to the current format`);
                 } catch (error) {
@@ -7481,7 +7509,6 @@ ytd-miniplayer-player-container:not(:has(.ytp-time-wrapper-delhi)) {
                                 // may have committed after this read.
                                 rememberGMFallbackKey(key);
                                 storageCache.delete(key);
-                                isBatchStorageCacheValid = false;
                                 invalidateSessionSavedData(key);
                                 if (storageRevisionRetryNeeded(key, startingRevision, retryCount)) return get(key, { retryCount: retryCount + 1, skipQueue });
                                 return null;
@@ -7520,7 +7547,6 @@ ytd-miniplayer-player-container:not(:has(.ytp-time-wrapper-delhi)) {
                         if (hasAmbiguousTombstone || fallbackValue !== null || selected.usedFallback) rememberGMFallbackKey(key);
                         else knownGMFallbackKeys.delete(key);
                         storageCache.set(key, JSON.stringify(selected.record));
-                        if (hasAmbiguousTombstone) isBatchStorageCacheValid = false;
                         return selected.record;
                     }
 
@@ -7536,7 +7562,7 @@ ytd-miniplayer-player-container:not(:has(.ytp-time-wrapper-delhi)) {
                         rememberGMFallbackKey(key);
                         // The mirror supplied a readable record, so the
                         // primary row is no longer a lost/unknown entry.
-                        if (quarantinedRecords.delete(key)) isBatchStorageCacheValid = false;
+                        quarantinedRecords.delete(key);
                         storageCache.set(key, JSON.stringify(fallbackValue));
                         return fallbackValue;
                     }
@@ -7572,7 +7598,6 @@ ytd-miniplayer-player-container:not(:has(.ytp-time-wrapper-delhi)) {
                     // newer cross-tab write.
                     rememberGMFallbackKey(key);
                     storageCache.delete(key);
-                    isBatchStorageCacheValid = false;
                     invalidateSessionSavedData(key);
                     if (storageRevisionRetryNeeded(key, startingRevision, retryCount)) return get(key, { retryCount: retryCount + 1, skipQueue });
                     return null;
@@ -7599,7 +7624,7 @@ ytd-miniplayer-player-container:not(:has(.ytp-time-wrapper-delhi)) {
                 if (fallbackValue !== null) {
                     rememberGMFallbackKey(key);
                     // A readable mirror record supersedes the quarantine.
-                    if (quarantinedRecords.delete(key)) isBatchStorageCacheValid = false;
+                    quarantinedRecords.delete(key);
                     // A primary row that stores no value at all (legacy/partial
                     // write) is provably empty, so the readable mirror can
                     // repair it without losing anything.
@@ -7697,7 +7722,6 @@ ytd-miniplayer-player-container:not(:has(.ytp-time-wrapper-delhi)) {
                     quarantinedRecords.delete(key);
                     storageCache.set(key, effectiveSerialized);
                     invalidateSessionSavedData(key);
-                    isBatchStorageCacheValid = false;
                     broadcastStorageChange(key, hasGMFallback);
                     return { serialized: effectiveSerialized, record: JSON.parse(effectiveSerialized) };
                 } catch (error) {
@@ -7718,7 +7742,6 @@ ytd-miniplayer-player-container:not(:has(.ytp-time-wrapper-delhi)) {
             quarantinedRecords.delete(key);
             storageCache.set(key, effectiveSerialized);
             invalidateSessionSavedData(key);
-            isBatchStorageCacheValid = false;
             broadcastStorageChange(key, true);
             return { serialized: effectiveSerialized, record: JSON.parse(effectiveSerialized) };
             });
@@ -7815,7 +7838,6 @@ ytd-miniplayer-player-container:not(:has(.ytp-time-wrapper-delhi)) {
                             storageCache.set(key, reconciledByKey.get(key) || serialized);
                         }
                         invalidateSessionSavedData(new Set(serializedEntries.map(({ key }) => key)));
-                        isBatchStorageCacheValid = false;
                         const fallbackKeys = reconciliation.inventoryComplete
                             ? serializedEntries
                                 .map(({ key }) => key)
@@ -7868,7 +7890,6 @@ ytd-miniplayer-player-container:not(:has(.ytp-time-wrapper-delhi)) {
                         storageCache.set(key, serialized);
                     }
                     invalidateSessionSavedData(new Set(gmCanonical.map(({ key }) => key)));
-                    isBatchStorageCacheValid = false;
                     if (gmApplied.length > 0) {
                         broadcastStorageChange(
                             '*',
@@ -7997,7 +8018,6 @@ ytd-miniplayer-player-container:not(:has(.ytp-time-wrapper-delhi)) {
                             locallyDeletedKeys.delete(key);
                             storageCache.delete(key);
                             invalidateSessionSavedData(key);
-                            isBatchStorageCacheValid = false;
                             broadcastStorageChange(key, true);
                             throw conflict;
                         }
@@ -8010,7 +8030,6 @@ ytd-miniplayer-player-container:not(:has(.ytp-time-wrapper-delhi)) {
                         else locallyDeletedKeys.delete(key);
                         storageCache.delete(key);
                         invalidateSessionSavedData(key);
-                        isBatchStorageCacheValid = false;
                         broadcastStorageChange(key, true, null, hasTombstone);
                         const wrappedError = error instanceof Error ? error : new Error(String(error));
                         wrappedError.durableDeleted = true;
@@ -8050,7 +8069,6 @@ ytd-miniplayer-player-container:not(:has(.ytp-time-wrapper-delhi)) {
             }
             storageCache.delete(key);
             invalidateSessionSavedData(key);
-            isBatchStorageCacheValid = false;
             const deletionHasTombstone = gmTombstoneKeys.has(key);
             broadcastStorageChange(key, deletionHasTombstone, null, deletionHasTombstone);
             try {
@@ -8102,8 +8120,6 @@ ytd-miniplayer-player-container:not(:has(.ytp-time-wrapper-delhi)) {
             if (repairedKeys.length > 0) {
                 invalidateSessionSavedData(new Set(repairedKeys));
                 storageCache.clear();
-                isBatchStorageCacheValid = false;
-                cachedBatchStorageData = null;
                 broadcastStorageChange('*', false, null, false, repairedKeys);
                 logInfo('StorageAsync', `Storage repair converted ${repairedKeys.length} row(s)`);
             }
@@ -8147,8 +8163,6 @@ ytd-miniplayer-player-container:not(:has(.ytp-time-wrapper-delhi)) {
                     emptyRowKeys.forEach((key) => quarantinedRecords.delete(key));
                     invalidateSessionSavedData(deletedSet);
                     storageCache.clear();
-                    isBatchStorageCacheValid = false;
-                    cachedBatchStorageData = null;
                     broadcastStorageChange('*', false, null, true, null, emptyRowKeys);
                     purged.push(...emptyRowKeys);
                     logInfo('StorageAsync', `Repair removed ${emptyRowKeys.length} empty row(s) in one transaction`);
@@ -8183,8 +8197,6 @@ ytd-miniplayer-player-container:not(:has(.ytp-time-wrapper-delhi)) {
             }
             if (purged.length > 0) {
                 storageCache.clear();
-                isBatchStorageCacheValid = false;
-                cachedBatchStorageData = null;
                 logInfo('StorageAsync', `Repair removed ${purged.length} unreadable row(s)`);
             }
             return { purged, failed };
@@ -21215,11 +21227,46 @@ ytd-miniplayer-player-container:not(:has(.ytp-time-wrapper-delhi)) {
     }
 
     /**
+     * Updates the stats bar in place, preserving the storage-usage pill.
+     * Every list refresh used to rebuild the whole bar (pill included) and
+     * re-run the usage estimate even when storage had not changed, so the pill
+     * flickered on each filter/search change. The pill is only (re)filled when
+     * it has no content yet or the usage cache was invalidated by a real
+     * storage write (`scriptStorageUsageCache === null`).
+     * @param {HTMLElement} statsEl - Stats bar (#ypp-virtual-stats).
+     * @param {string} countHtml - Left-side label (count or loading spinner).
+     * @returns {void}
+     */
+    function updateStatsBar(statsEl, countHtml) {
+        if (!statsEl) return;
+        statsEl.style.display = 'flex';
+
+        let countEl = statsEl.querySelector('.ypp-stats-count');
+        if (!countEl) {
+            countEl = createElement('span', { className: 'ypp-stats-count' });
+            statsEl.prepend(countEl);
+        }
+        setInnerHTML(countEl, countHtml);
+
+        let usageEl = statsEl.querySelector('#ypp-storage-usage');
+        if (!usageEl) {
+            usageEl = createElement('span', { id: 'ypp-storage-usage', className: 'ypp-storage-usage' });
+            statsEl.appendChild(usageEl);
+        }
+        if ((!usageEl.hasChildNodes() || scriptStorageUsageCache === null) && !isCalculatingStorageUsage) {
+            // The indicator reads the whole durable snapshot and serializes it:
+            // awaiting it delayed the first rendered item by ~700 ms with 2k
+            // records (measured on youtube.com). It fills its own span when
+            // ready; the list must not wait for it.
+            updateStorageUsageIndicator().catch((err) => logWarn('StorageUI', 'Storage usage indicator failed', err));
+        }
+    }
+
+    /**
      * Shows the skeleton loading overlay for the video list.
-     * The skeleton is ALWAYS an absolute overlay: while loading, the container
-     * height comes from the `.ypp-list-loading` class, never from the placeholder.
-     * A skeleton in normal flow would make the modal height depend on the
-     * placeholder, producing a collapse/re-expand pulse once the real list lands.
+     * The skeleton is ALWAYS an absolute overlay: the modal has a fixed height
+     * and the list container fills its slot, so the placeholder never drives
+     * layout (a skeleton in normal flow would change the list height instead).
      * @param {HTMLElement} container - listContainer
      * @returns {HTMLElement} loadingIndicator element
      */
@@ -21271,14 +21318,12 @@ ytd-miniplayer-player-container:not(:has(.ytp-time-wrapper-delhi)) {
         if (!loadingIndicator.parentElement) container.appendChild(loadingIndicator);
         loadingIndicator.style.display = 'flex';
 
-        if (!container.querySelector('#ypp-virtual-stats')) {
-            container.appendChild(createElement('div', { className: 'ypp-virtual-stats', id: 'ypp-virtual-stats' }));
+        let statsEl = container.querySelector('#ypp-virtual-stats');
+        if (!statsEl) {
+            statsEl = createElement('div', { className: 'ypp-virtual-stats', id: 'ypp-virtual-stats' });
+            container.appendChild(statsEl);
         }
-        const statsEl = DOMHelpers.get('list:virtualStats', () => document.querySelector('#ypp-virtual-stats'), 200);
-        if (statsEl) {
-            statsEl.style.display = 'flex';
-            setInnerHTML(statsEl, `${SVG_ICONS.spinner} ${t('loading')}...`);
-        }
+        updateStatsBar(statsEl, `${SVG_ICONS.spinner} ${t('loading')}...`);
         return loadingIndicator;
     }
 
@@ -21471,10 +21516,7 @@ ytd-miniplayer-player-container:not(:has(.ytp-time-wrapper-delhi)) {
         emptyMsg.style.display = 'block';
 
         const statsEl = DOMHelpers.get('list:virtualStats', () => document.querySelector('#ypp-virtual-stats'), 200);
-        if (statsEl) {
-            setInnerHTML(statsEl, `<span>0 ${t('videos')}</span><span id="ypp-storage-usage" class="ypp-storage-usage"></span>`);
-            try { updateStorageUsageIndicator().catch(err => { logWarn('StorageUI', 'Error on updateStorageUsageIndicator', err); }); } catch (_) { logWarn('StorageUI', 'Error calling updateStorageUsageIndicator', _); }
-        }
+        updateStatsBar(statsEl, `0 ${t('videos')}`);
     }
 
     /**
@@ -21506,15 +21548,9 @@ ytd-miniplayer-player-container:not(:has(.ytp-time-wrapper-delhi)) {
      */
     function updateVirtualScroller(scroller, virtualItems, count, scrollTop, itemGap) {
         const statsEl = DOMHelpers.get('list:virtualStats', () => document.querySelector('#ypp-virtual-stats'), 200);
-        if (statsEl) {
-            setInnerHTML(statsEl, `
-                <span>${count} ${t('videos')}</span>
-                <span id="ypp-storage-usage" class="ypp-storage-usage"></span>
-            `);
-        }
-        const loadingIndicator = DOMHelpers.get('list:skeletonContainer', () => document.querySelector('.ypp-skeleton-container'), 200);
-        if (loadingIndicator) loadingIndicator.style.display = 'none';
-        scroller.container?.closest('#video-list-container')?.classList.remove('ypp-list-loading');
+        updateStatsBar(statsEl, `${count} ${t('videos')}`);
+        // The skeleton is hidden by the scroller's onRender once this update
+        // finishes rendering, so it does not flash away one row early.
         scroller.itemGap = itemGap;
         scroller.updateItems(virtualItems);
         requestAnimationFrame(() => {
@@ -21522,7 +21558,6 @@ ytd-miniplayer-player-container:not(:has(.ytp-time-wrapper-delhi)) {
             const el = DOMHelpers.get('vsc:container', () => document.getElementById('ypp-virtual-scroller-container'), 5000);
             if (el) el.scrollTop = scrollTop;
         });
-        try { updateStorageUsageIndicator().catch((err) => logWarn('StorageUI', 'Storage usage indicator failed', err)); } catch (err) { logWarn('StorageUI', 'Storage usage indicator failed', err); }
     }
 
     /**
@@ -21535,28 +21570,15 @@ ytd-miniplayer-player-container:not(:has(.ytp-time-wrapper-delhi)) {
      * @returns {Promise<{scroller: import('./virtual-scroller.js').VirtualScroller, scrollerContainer: HTMLElement}>}
      */
     async function initVirtualScroller(container, virtualItems, count, itemGap, isCurrent = () => true) {
-        // Keep the skeleton overlay and the reserved container height until the
-        // scroller exists: clearing them first would collapse the modal.
+        // Keep the skeleton overlay until the scroller exists: clearing it
+        // first would paint a half-rendered list.
         const loadingIndicator = container.querySelector('.ypp-skeleton-container');
-        const statsHtml = `<span>${count} ${t('videos')}</span><span id="ypp-storage-usage" class="ypp-storage-usage"></span>`;
-        const existingStatsBar = container.querySelector('#ypp-virtual-stats');
-        if (existingStatsBar) {
-            existingStatsBar.style.display = 'flex';
-            setInnerHTML(existingStatsBar, statsHtml);
-        } else {
-            container.appendChild(createElement('div', {
-                className: 'ypp-virtual-stats',
-                id: 'ypp-virtual-stats',
-                html: statsHtml
-            }));
+        let statsEl = container.querySelector('#ypp-virtual-stats');
+        if (!statsEl) {
+            statsEl = createElement('div', { className: 'ypp-virtual-stats', id: 'ypp-virtual-stats' });
+            container.appendChild(statsEl);
         }
-
-        DOMHelpers.removeExact('ui:storageUsage');
-        // The usage indicator reads the whole durable snapshot and serializes it:
-        // awaiting it delayed the first rendered item by ~700 ms with 2k records
-        // (measured on youtube.com). It fills its own span when ready; the list
-        // must not wait for it.
-        updateStorageUsageIndicator().catch((err) => logWarn('StorageUI', 'Storage usage indicator failed', err));
+        updateStatsBar(statsEl, `${count} ${t('videos')}`);
         if (!isCurrent() || listContainer !== container || !container.isConnected) return null;
 
         // A destroyed scroller leaves its container element behind: drop it so the
@@ -21569,6 +21591,15 @@ ytd-miniplayer-player-container:not(:has(.ytp-time-wrapper-delhi)) {
             styles: { flexGrow: '1', overflow: 'auto', position: 'relative' }
         });
         container.appendChild(scrollerContainer);
+
+        // The loading placeholder is released when a render pass completes, not
+        // when the scroller is constructed: the scroller yields between entries,
+        // so hiding it earlier painted one row and popped the rest in afterwards.
+        const releaseLoadingState = () => {
+            if (!container.isConnected) return;
+            if (loadingIndicator) loadingIndicator.style.display = 'none';
+            container.classList.remove('ypp-list-loading');
+        };
 
         const scroller = new VirtualScroller({
             container: scrollerContainer,
@@ -21615,6 +21646,7 @@ ytd-miniplayer-player-container:not(:has(.ytp-time-wrapper-delhi)) {
                 element._yppDisposables?.dispose?.();
             },
             onRender: () => {
+                releaseLoadingState();
                 if (virtualScroller) {
                     let totalVideos = 0;
                     virtualScroller.items.forEach(i => {
@@ -21622,17 +21654,13 @@ ytd-miniplayer-player-container:not(:has(.ytp-time-wrapper-delhi)) {
                         else if (i.type !== 'playlist-header') totalVideos++;
                     });
                     const parentStats = DOMHelpers.get('list:virtualStats', () => document.querySelector('#ypp-virtual-stats'), 200);
-                    if (parentStats && parentStats.firstElementChild) {
-                        parentStats.firstElementChild.textContent = `${totalVideos} ${t('videos')}`;
+                    const countEl = parentStats?.querySelector('.ypp-stats-count');
+                    if (countEl) {
+                        countEl.textContent = `${totalVideos} ${t('videos')}`;
                     }
                 }
             }
         });
-
-        // The scroller now owns the container height: the loading placeholder and
-        // the reserved height can be released without collapsing the modal.
-        if (loadingIndicator) loadingIndicator.style.display = 'none';
-        container.classList.remove('ypp-list-loading');
 
         return { scroller, scrollerContainer };
     }

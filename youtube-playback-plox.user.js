@@ -4567,6 +4567,11 @@ const { log: logLog, info: logInfo, warn: logWarn, error: logError } = window.My
     transform: translateY(-2px);
     box-shadow: 0 4px 12px rgba(0,0,0,0.15);
 }
+/* With "Always expand items" there is no chevron cap at the bottom, so the
+   card itself clips its content to the rounded corners. */
+.ypp-grid-item.is-always-expanded {
+    overflow: hidden;
+}
 .ypp-grid-item .ypp-thumb-wrapper {
     width: 100%;
     height: auto;
@@ -24012,19 +24017,27 @@ ytd-miniplayer-player-container:not(:has(.ytp-time-wrapper-delhi)) {
         loadCandidate(cached || maxResWebp);
     }
 
+    /**
+     * Renders one virtual grid row and wires each item's expansion.
+     * When "Always expand items" is enabled, the chevron trigger and the
+     * click-to-collapse handler are skipped: the row is rebuilt fully expanded.
+     * @param {{items: Array, expandedItemIds: Set<string>, gridCols: number}} rowItem - Virtual grid row descriptor.
+     * @returns {Promise<HTMLElement>} Row element.
+     */
     async function createVideoGridRow(rowItem) {
         const rowEl = createElement('div', { className: 'ypp-grid-row' });
         const rowDisposables = new DisposableStore();
         rowEl._yppDisposables = rowDisposables;
         // Correctly set CSS variable (styles object in createElement doesn't support variables)
         rowEl.style.setProperty('--row-cols', String(rowItem.gridCols || 3));
+        const alwaysExpanded = cachedSavedVideosModalSettings?.displayOptions?.gridAlwaysExpanded === true;
 
         for (const item of rowItem.items) {
             const videoId = item.info.videoId || item.videoId;
             const isExpanded = rowItem.expandedItemIds?.has(videoId);
 
             const gridItem = createElement('div', {
-                className: `ypp-grid-item ${isExpanded ? 'is-expanded' : ''}`,
+                className: `ypp-grid-item ${isExpanded ? 'is-expanded' : ''}${alwaysExpanded ? ' is-always-expanded' : ''}`,
                 attributes: { 'data-video-id': videoId }
             });
 
@@ -24056,14 +24069,16 @@ ytd-miniplayer-player-container:not(:has(.ytp-time-wrapper-delhi)) {
 
             applyThumbnailToImage(imgEl, videoId, skeletonEl, rowDisposables);
 
-            // Dropdown chevron trigger
-            const chevron = createElement('div', {
-                className: 'ypp-grid-chevron',
-                html: SVG_ICONS.chevronDown,
-                attributes: { title: t('displayOptions') } // Reuse translation or just as hint
-            });
+            // Dropdown chevron trigger (omitted when every item is always expanded)
+            if (!alwaysExpanded) {
+                const chevron = createElement('div', {
+                    className: 'ypp-grid-chevron',
+                    html: SVG_ICONS.chevronDown,
+                    attributes: { title: t('displayOptions') } // Reuse translation or just as hint
+                });
 
-            gridItem.appendChild(chevron);
+                gridItem.appendChild(chevron);
+            }
 
             // Dropdown info container
             const dropdown = createElement('div', { className: 'ypp-grid-dropdown-info' });
@@ -24073,65 +24088,67 @@ ytd-miniplayer-player-container:not(:has(.ytp-time-wrapper-delhi)) {
             dropdown.appendChild(collapseWrap);
             gridItem.appendChild(dropdown);
 
-            // Toggle expansion
-            let heightUpdateTimer = null;
-            rowDisposables.add(() => {
-                if (heightUpdateTimer !== null) clearTimeout(heightUpdateTimer);
-            });
-            const scheduleHeightUpdate = () => {
-                if (virtualScroller) {
-                    clearTimeout(heightUpdateTimer);
-                    heightUpdateTimer = setTimeout(() => {
+            // Toggle expansion (no-op affordance when items cannot be collapsed)
+            if (!alwaysExpanded) {
+                let heightUpdateTimer = null;
+                rowDisposables.add(() => {
+                    if (heightUpdateTimer !== null) clearTimeout(heightUpdateTimer);
+                });
+                const scheduleHeightUpdate = () => {
+                    if (virtualScroller) {
+                        clearTimeout(heightUpdateTimer);
+                        heightUpdateTimer = setTimeout(() => {
+                            heightUpdateTimer = null;
+                            if (virtualScroller) virtualScroller.updateHeights();
+                        }, 320);
+                    }
+                };
+                addDisposableListener(dropdown, 'transitionend', (e) => {
+                    if (e.propertyName === 'grid-template-rows' && heightUpdateTimer) {
+                        clearTimeout(heightUpdateTimer);
                         heightUpdateTimer = null;
                         if (virtualScroller) virtualScroller.updateHeights();
-                    }, 320);
-                }
-            };
-            addDisposableListener(dropdown, 'transitionend', (e) => {
-                if (e.propertyName === 'grid-template-rows' && heightUpdateTimer) {
-                    clearTimeout(heightUpdateTimer);
-                    heightUpdateTimer = null;
-                    if (virtualScroller) virtualScroller.updateHeights();
-                }
-            }, {}, rowDisposables);
-
-            addDisposableListener(gridItem, 'click', (e) => {
-                if (e.target.closest('.ypp-video-checkbox, a, button, .ypp-saved-video-entry-action')) return;
-
-                const expMode = cachedSavedVideosModalSettings?.displayOptions?.gridExpansionMode || 'single';
-                if (expMode === 'row') {
-                    const allInRow = rowItem.items.map(i => i.info.videoId || i.videoId);
-                    const anyExpanded = allInRow.some(id => rowItem.expandedItemIds.has(id));
-                    for (const id of allInRow) {
-                        rowItem.expandedItemIds.delete(id);
-                        expandedGridVideoIds.delete(id);
                     }
-                    if (!anyExpanded) {
+                }, {}, rowDisposables);
+
+                addDisposableListener(gridItem, 'click', (e) => {
+                    if (e.target.closest('.ypp-video-checkbox, a, button, .ypp-saved-video-entry-action')) return;
+
+                    const expMode = cachedSavedVideosModalSettings?.displayOptions?.gridExpansionMode || 'single';
+                    if (expMode === 'row') {
+                        const allInRow = rowItem.items.map(i => i.info.videoId || i.videoId);
+                        const anyExpanded = allInRow.some(id => rowItem.expandedItemIds.has(id));
                         for (const id of allInRow) {
-                            rowItem.expandedItemIds.add(id);
-                            expandedGridVideoIds.add(id);
+                            rowItem.expandedItemIds.delete(id);
+                            expandedGridVideoIds.delete(id);
+                        }
+                        if (!anyExpanded) {
+                            for (const id of allInRow) {
+                                rowItem.expandedItemIds.add(id);
+                                expandedGridVideoIds.add(id);
+                            }
+                        }
+                    } else {
+                        const wasExpanded = rowItem.expandedItemIds.has(videoId);
+                        for (const id of rowItem.items.map(i => i.info.videoId || i.videoId)) {
+                            rowItem.expandedItemIds.delete(id);
+                            expandedGridVideoIds.delete(id);
+                        }
+                        if (!wasExpanded) {
+                            rowItem.expandedItemIds.add(videoId);
+                            expandedGridVideoIds.add(videoId);
                         }
                     }
-                } else {
-                    const wasExpanded = rowItem.expandedItemIds.has(videoId);
-                    for (const id of rowItem.items.map(i => i.info.videoId || i.videoId)) {
-                        rowItem.expandedItemIds.delete(id);
-                        expandedGridVideoIds.delete(id);
-                    }
-                    if (!wasExpanded) {
-                        rowItem.expandedItemIds.add(videoId);
-                        expandedGridVideoIds.add(videoId);
-                    }
-                }
 
-                const liveRow = e.currentTarget.closest('.ypp-grid-row');
-                const rowItemsElements = (liveRow || rowEl).querySelectorAll('.ypp-grid-item');
-                rowItemsElements.forEach(el => {
-                    el.classList.toggle('is-expanded', rowItem.expandedItemIds.has(el.dataset.videoId));
-                });
+                    const liveRow = e.currentTarget.closest('.ypp-grid-row');
+                    const rowItemsElements = (liveRow || rowEl).querySelectorAll('.ypp-grid-item');
+                    rowItemsElements.forEach(el => {
+                        el.classList.toggle('is-expanded', rowItem.expandedItemIds.has(el.dataset.videoId));
+                    });
 
-                scheduleHeightUpdate();
-            }, {}, rowDisposables);
+                    scheduleHeightUpdate();
+                }, {}, rowDisposables);
+            }
 
             rowEl.appendChild(gridItem);
         }

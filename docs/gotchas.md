@@ -94,6 +94,28 @@ Rules of thumb:
 - A `ReferenceError` raised while evaluating arguments lands in the surrounding `catch` and looks like an unrelated failure - check the logged error name before assuming the operation itself is at fault.
 - `node scripts/scope-check.mjs` (part of `pnpm run audit` and of CI) parses the file with acorn + eslint-scope and fails on any reference that does not resolve in scope. Names probed with `typeof x !== 'undefined'` (optional integrations such as `youtubeHelperApi`) are allow-listed; extend it with `--allow name1,name2` if a new optional global shows up.
 
+#### A synchronous `try/catch` cannot catch an `async` failure (v0.0.13-1)
+
+`try { someAsyncFn(); } catch (e) { ... }` only covers errors thrown before the
+promise is returned. A rejection from `someAsyncFn()` lands in
+`unhandledrejection` (and the global tracker drops it when the stack cannot be
+attributed to this script), so the `catch` body is dead code. Every call to an
+`async` function whose failure matters must use `await` inside the `try` or
+`.catch(...)` on the returned promise. This applies to menu commands, the
+deferred `showSettingsUI()` path, periodic jobs such as `checkGitHubBackup()`,
+and fallback paths such as `processMediaVideo()`.
+
+`logWarn`/`logError` always print, but `logLog`/`logInfo` are no-ops while
+`level = L.silent` (logger system). Catch blocks that must leave a production
+trace need `logWarn`, not a debug-level log.
+
+Arguments are evaluated before the no-op call, so a hot debug message such as
+`logLog('PlaybackController', \`... ${formatTime(t)} ...\`)` still pays for the
+formatting every tick. Pass a thunk instead —
+`logLog('PlaybackController', () => \`... ${formatTime(t)} ...\`)` — because
+`resolveArgs()` invokes functions only when the level actually prints. Apply
+the same rule to telemetry payloads built inside `logInfo` calls.
+
 #### Unreadable records are quarantined, not fatal (v0.0.13)
 
 `Malformed IndexedDB value for key "<id>"` / `Malformed IndexedDB JSON for key "<id>"` means a row in `savedVideos` exists but its value cannot be read (not a string, not a serializable object, or not valid JSON). Before 0.0.13 that single row failed the whole `getAll()` transaction, so `keys()` returned `Cannot enumerate a complete video key set from durable storage` (saved-videos modal shows only the error state) and `getSyncData()` failed, killing every export and GitHub backup for the whole database.
@@ -471,8 +493,11 @@ const isSamePageContext = lastHandledPageType === null || newPageType === lastHa
 - **Visibility without list rebuild**: Primary row buttons are toggled via `data-ypp-act-*` on `.ypp-videosContainer` and CSS; changing a toggle does not call `updateVideoList()`. The ⋯ button is hidden with `data-ypp-overflow-menu="off"` when the user disables **More actions (⋯) button** in the collapsible panel.
 - **Collapsible panel**: The slot/opacity/overflow controls live in a section that starts collapsed (`toolbarSectionExpanded: false` by default) so the search row stays compact during normal browsing.
 - **Grid row spacing**: Vertical spacing in Grid View is owned by `VirtualScroller.itemGap`, not by hidden margins/padding on `.ypp-grid-row`. Row heights should use rendered DOM measurements when available and estimated heights only before a row has been rendered.
-- **Modal height is content-driven**: `.ypp-videosContainer` has `max-height: 85vh` but no `height`, so any moment where `#video-list-container` is empty shrinks the modal. The list container must always have a height owner: the `VirtualScroller` when a list is rendered, or the `.ypp-list-loading` min-height while loading.
-- **The skeleton is always an overlay**: `showLoadingState()` renders `.ypp-skeleton-container` as `position: absolute` in every case (first render included) and reserves the height with the `.ypp-list-loading` class. A skeleton in normal flow makes the modal height depend on the placeholder, producing a collapse/re-expand pulse; `initVirtualScroller()` therefore hides the overlay and drops the class only *after* the scroller container is attached — never before its `await updateStorageUsageIndicator()`.
+- **"Always expand items" removes the collapse affordance**: with `gridAlwaysExpanded` on, `buildVirtualItems()` marks every item expanded, so `createVideoGridRow()` skips the chevron trigger and the click-to-collapse listener instead of rendering a control that would only collapse until the next refresh. The item gets `.is-always-expanded` (which clips content to the card's rounded corners, previously capped by the chevron); toggling the option rebuilds the list and restores both.
+- **Modal height is fixed**: `.ypp-videosContainer` now sets `height: 85vh` (`90vh` under 600px), so the modal never resizes when the skeleton is replaced by the list, when filters change, or when the list is empty. `#video-list-container` just fills the remaining flex space; do not reintroduce a content-driven height (the old `.ypp-list-loading` min-height reservation is gone) or the skeleton-to-list transition will pulse again.
+- **The stats bar height is reserved too**: `.ypp-virtual-stats` keeps a stable single-line height (`min-height: calc(max(20px, 1.5em) + 16px)`, `white-space: nowrap`) and `.ypp-storage-usage` reserves its filled footprint (`min-height: max(20px, 1.5em)`) because `updateStorageUsageIndicator()` fills it asynchronously with text plus a 16 px icon. Without the reservation the bar grows a few pixels after opening and steals them from the list. The empty pill shows a pulsing text skeleton (`:empty::before`).
+- **The stats bar is updated in place**: `updateStatsBar()` owns the bar's two stable children (`.ypp-stats-count` and `#ypp-storage-usage`) and never rebuilds the pill. Filter/search refreshes do not touch storage, so re-running the usage estimate there only made the pill flicker; the indicator now runs only when the pill is empty or `scriptStorageUsageCache` was invalidated by a real write (the storage layer nulls it on every durable mutation). Do not go back to `setInnerHTML()` on the whole bar.
+- **The skeleton is always an overlay**: `showLoadingState()` renders `.ypp-skeleton-container` as `position: absolute` in every case (first render included). A skeleton in normal flow would change the list height instead of overlaying it; `initVirtualScroller()` therefore hides the overlay only *after* the scroller container is attached and its first render pass completed.
 - **A destroyed scroller leaves its element behind**: `VirtualScroller.destroy()` only removes the spacer, so `#ypp-virtual-scroller-container` can survive. `initVirtualScroller()` removes any stale one (plus `DOMHelpers.removeExact('vsc:container')`) before appending the new container, otherwise the list ends up with two elements sharing that id.
 - **Playlist header copy/open are icon-only with a fixed box**: `#ypp-playlist-copy-link-btn` / `#ypp-playlist-open-link-btn` use `.ypp-playlist-icon-btn` (30×30) inside `.ypp-playlist-creation-header` (not `.ypp-playlist-header`, which is the saved-list row header). `copyToClipboard()` swaps only the icon and an `is-copied`/`is-error` tint plus `title`/`aria-label` — never text or `className` — so feedback cannot reflow the footer. Rapid re-copies clear the pending restore timeout first; the restore guards `button.isConnected` because footer rebuilds drop the node.
 - **Dismiss buttons share one corner by convention, not by JS**: in every modal footer the dismiss action (Cancel/Close) is the last child pinned to inline-end — `.ypp-playlist-actions > :last-child` and `.ypp-footer-row-bottom > :last-child` use `margin-inline-start: auto`, the management danger section uses the same logical property, and `.ypp-settings-footer` uses `justify-content: flex-end`. All footer rows wrap (`flex-wrap`), so on narrow viewports buttons reflow to a second line instead of clipping; the dismiss control stays trailing on whatever line it lands on. Do not center single-line footer rows: with icon+text labels in long locales they overflow and cut the trailing button. When adding a new footer, append its dismiss control last and let the CSS pin it.
@@ -559,11 +584,12 @@ const isSamePageContext = lastHandledPageType === null || newPageType === lastHa
 
 ## Dev tooling: pnpm (v0.0.13)
 
-- **Single package manager**: commands are `pnpm install`, `pnpm run <script>` (`lint`, `lint:syntax`, `validate:translations`, `structure`, `audit`). Do not use `npm install`/`npm run`; mixing managers desyncs lockfiles.
+- **Single package manager**: commands are `pnpm install`, `pnpm run <script>` (`lint`, `lint:syntax`, `validate:translations`, `structure`, `structure:check`, `audit`). Do not use `npm install`/`npm run`; mixing managers desyncs lockfiles.
 - **`pnpm-lock.yaml` is versioned, `node_modules/` is not**: CI runs `pnpm install --frozen-lockfile`, so any `package.json` change without a regenerated lockfile fails the build by design.
 - **Zero-dependency lockfile is expected**: the repo ships no npm dependencies (only `node scripts/*.mjs`), so `pnpm-lock.yaml` contains just `lockfileVersion` + an empty importer. Do not delete it as "empty".
 - **Pinned toolchain**: `packageManager: pnpm@11.20.0` + `engines: node>=22.13` + `.npmrc` `engine-strict=true`. With Corepack enabled (`corepack enable`), the correct pnpm activates automatically.
 - **Node must be 22.13+ (CI uses 24)**: pnpm 11 loads the built-in `node:sqlite`, so on Node 20 every pnpm command dies with `ERR_UNKNOWN_BUILTIN_MODULE` — including the `pnpm store path` that `actions/setup-node`'s `cache: pnpm` runs. A workflow asking for `node-version: '20'` while pinning `pnpm@11.x` fails at the Node setup step, before `pnpm install`. Keep the workflow Node >= 22.13 (24 recommended, matches local dev) whenever the pinned pnpm is 11+.
+- **The structure doc must stay reproducible**: `generate-structure.mjs` used to stamp `new Date()` into `docs/userscript-structure.md`, which made the CI staleness check fail on the calendar, not on the code (a doc regenerated yesterday is "stale" today, and every line that carries a line number makes the diff look huge). The header is now `Auto-generated from … · version X` with no date, and `--check` only reports real drift (it also normalizes CRLF, so a Windows checkout does not produce false positives). Locally: `pnpm run structure` rewrites, `pnpm run structure:check` verifies (it is part of `pnpm run audit`). In CI the doc is regenerated and committed back on `main`; on PRs the job fails with `pnpm run structure`, because a fork branch cannot be pushed from the workflow.
 
 ## Mobile support: m.youtube.com (v0.0.13)
 
@@ -647,3 +673,17 @@ const isSamePageContext = lastHandledPageType === null || newPageType === lastHa
 - **The action layout relies on wrapping, not on shrinking the message**: the message `<span>` gets `flex: 1 1 100%` and the action row `flex: 1 1 100%`, so buttons always occupy their own row. Removing those basis values brings back the original bug: the inline buttons squeeze the text column until `overflow: hidden` clips it (most visible with two long localized labels, e.g. Spanish "Descargar copia de respaldo" + "Deshacer").
 - **`.ypp-toast` is `content-box`, `.ypp-toast.has-actions` is `border-box` on purpose**: the plain toast caps content at 300px and the padding is outside it. The action layout must include its larger right padding (44px, reserved for the pinned close button) in the viewport cap, otherwise the toast overflows the left edge on narrow phones.
 - **`min-width: 0` + `overflow-wrap: anywhere` on the message span** is what allows unbreakable strings (URLs, file names) to wrap instead of being clipped by the toast's `overflow: hidden`.
+
+## Hot-path optimizations (2026-12-06)
+
+### Theme memo and `applyTheme`
+
+`isYouTubeDarkTheme()` memoizes its `getComputedStyle()` result for 1 s because the progress-bar color calls it on every save tick. `applyTheme()` is the reaction to the actual `dark` attribute change: it must call `computeYouTubeDarkTheme()` (bypassing the memo) and replace the cached value. Otherwise a theme toggle inside the memo window would re-apply the previous theme and no further event would correct it.
+
+### Paused tick skip
+
+`sessionTick` returns before `PlaybackController.saveStatus()` when the element is paused, not seeking, and the clock did not move. The kill switch (ad, id change, hidden miniplayer/preview ghost) still runs first. A seek made while paused changes `currentTime`, so it still reaches the save; manual saves use their own path and are unaffected.
+
+### Save in flight
+
+A tick backs off while `session.isSaving` (10 s cap measured from `saveStartedAt`). This only avoids duplicated pre-save checks: `saveStatus()` remains the authority that rejects concurrent writes, and `finalizeSession()` still clears the interval.
